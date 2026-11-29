@@ -35,6 +35,15 @@ def _meta_field(erp, doctype: str, fieldname: str):
     return next((f for f in m["fields"] if f.get("fieldname") == fieldname), None), m
 
 
+def _is_single(erp, doctype) -> bool:
+    """True when the DocType is a Single (settings-style) type: it has no table, so listing it raises a database error."""
+    try:
+        d = erp.get_doc("DocType", doctype)
+        return bool(d and int(d.get("issingle") or 0))
+    except Exception:  # noqa: BLE001 - unknown: fall back to the normal list probe
+        return False
+
+
 def _truthy(v) -> int:
     return 1 if str(v).strip().lower() in ("1", "true", "yes") else 0
 
@@ -52,7 +61,7 @@ def verify_changeset(cs, erp) -> list[Check]:
         if dt and dt not in seen and not (op.op == "create_doctype" and op.is_child_table):
             seen.add(dt)
             try:
-                if op.op == "set_setting":  # a Single DocType has no table to list: read the document
+                if op.op == "set_setting" or _is_single(erp, dt):  # a Single DocType has no table to list: read the document
                     erp.get_doc(dt, dt)
                 else:
                     erp.list_docs(dt, fields=["name"], limit=1)
