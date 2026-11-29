@@ -344,6 +344,25 @@ PERMISSIONS = [
    "create"
   ],
   "role": "URC Demand User"
+ },
+ {
+  "doctype": "Version",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "Auditor"
+ },
+ {
+  "doctype": "Version",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
  }
 ]
 
