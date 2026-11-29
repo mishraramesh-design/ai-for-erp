@@ -2928,6 +2928,20 @@
    "risk": "high",
    "session": "2d2722a73383",
    "title": "Replace Purchase Order Acknowledgement workflow"
+  },
+  {
+   "change_set": "01M8M0ANVJVGPWFQYF8VS97GWN",
+   "created_by": "run:868f3dd81ef2",
+   "operations": [
+    "Grant role \"Auditor\" on Version (level 0): read, report, export",
+    "Grant role \"Accounts Manager\" on Version (level 0): read, report"
+   ],
+   "requirements": [
+    100301
+   ],
+   "risk": "high",
+   "session": "868f3dd81ef2",
+   "title": "Grant Version access to Auditor and Accounts Manager"
   }
  ]
 }

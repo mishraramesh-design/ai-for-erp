@@ -1370,3 +1370,8 @@ QD on field "custom_demand_cycle" of Material Request
 - Requirement 100300: Replace the existing Purchase Order workflow using exactly this single operation, copied verbatim, including "rebuild": true and every "allow_self_approval": true: {"op":"create_workflow","rebuild":true,"name":"Purchase Order Acknowledgemen
   - Create workflow "Purchase Order Acknowledgement" on Purchase Order: 3 states, 3 transitions
 
+## Grant Version access to Auditor and Accounts Manager  (`01M8M0ANVJVGPWFQYF8VS97GWN`, risk high)
+- Requirement 100301: Audit trail access (RFP audit requirement ALL-02): the Auditor and Accounts Manager roles must be able to read the Version doctype so they can see who changed what and when. Use exactly one operation: {"op":"add_permission","doctype":"Versi
+  - Grant role "Auditor" on Version (level 0): read, report, export
+  - Grant role "Accounts Manager" on Version (level 0): read, report
+
