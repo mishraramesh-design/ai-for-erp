@@ -276,3 +276,17 @@ def test_single_doctype_is_not_reported_as_missing_table(env):
     assert snap.table_ok("Selling Settings")
     cs = mk([{"op": "set_setting", "doctype": "Selling Settings", "field": "allow_multiple_items", "value": 1}])
     assert "doctype_broken" not in codes(cs, snap)
+
+
+def test_verify_health_probe_reads_single_doctype_instead_of_listing():
+    from studio.verify import _is_single
+
+    class E:
+        def __init__(self, single): self.single = single
+        def get_doc(self, dt, name): return {"issingle": 1 if self.single else 0}
+    assert _is_single(E(True), "Bank Reconciliation Tool") is True
+    assert _is_single(E(False), "Supplier") is False
+
+    class Boom:
+        def get_doc(self, dt, name): raise RuntimeError("down")
+    assert _is_single(Boom(), "X") is False
