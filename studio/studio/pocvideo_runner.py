@@ -102,7 +102,7 @@ def card(pw, tag: str, title: str, sub: str) -> Path:
 
 
 # Browser-side helpers: Frappe's own client calls, so the screens show exactly what the user would get.
-INSERT = "async(doc)=>await frappe.xcall('frappe.client.insert',{doc})"
+INSERT = "async(doc)=>{try{return await frappe.xcall('frappe.client.insert',{doc})}catch(e){throw new Error('insert failed: '+(e&&(e.message||e._server_messages||JSON.stringify(e))||'unknown').toString().slice(0,300))}}"
 APPLY = "async([doc,action])=>{await frappe.xcall('frappe.model.workflow.apply_workflow',{doc,action});await cur_frm.reload_doc();return cur_frm.doc.workflow_state}"
 FIRST = "async(dt)=>(await frappe.xcall('frappe.client.get_list',{doctype:dt,fields:['name'],limit_page_length:1}))[0].name"
 GET = "async([dt,n])=>await frappe.xcall('frappe.client.get',{doctype:dt,name:n})"
@@ -207,12 +207,12 @@ def pooja(pw) -> Path:
     r.go("/app/sales-invoice", "Sales invoices to the URCs, with Output GST and outstanding amounts", 6.5)
 
     def expense():
-        first = r.js(FIRST, "Purchase Invoice")
+        first = r.js("async()=>(await frappe.xcall('frappe.client.get_list',{doctype:'Purchase Invoice',fields:['name'],filters:[['docstatus','=',1],['company','=','AI-Test']],limit_page_length:1}))[0].name")
         tp = r.js(GET, ["Purchase Invoice", first]); it = tp["items"][0]
         d = r.js(INSERT, {"doctype": "Purchase Invoice", "supplier": tp["supplier"], "company": "AI-Test", "posting_date": TODAY, "bill_date": TODAY,
                           "bill_no": f"VIDEO-FIN09-{int(time.time())}", "credit_to": tp["credit_to"], "currency": tp["currency"],
                           "items": [{"item_name": "Office expense", "description": "Office expense", "qty": 1, "rate": 1000, "uom": it["uom"], "stock_uom": it["stock_uom"],
-                                     "conversion_factor": 1, "expense_account": it["expense_account"], "cost_center": it["cost_center"]}]})
+                                     "conversion_factor": 1, "expense_account": it.get("expense_account"), "cost_center": it.get("cost_center")}]})
         created.append(("Purchase Invoice", d["name"]))
         r.go(f"/app/purchase-invoice/{d['name']}", "An expense invoice of 1,000 is saved as Draft: the Accounts User can only send it for approval, not post it", 6)
         st = r.js(APPLY, [r.js("cur_frm.doc"), "Submit for AM Approval"])
