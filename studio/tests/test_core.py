@@ -290,3 +290,43 @@ def test_verify_health_probe_reads_single_doctype_instead_of_listing():
     class Boom:
         def get_doc(self, dt, name): raise RuntimeError("down")
     assert _is_single(Boom(), "X") is False
+
+
+def test_pocvideo_needs_password_then_runs_and_publishes_video(tmp_path):
+    import sys, time
+    from studio.pocvideo import PocVideo, PocVideoError
+    from studio.vault import Vault
+    v = Vault(tmp_path, "k")
+    cmd = [sys.executable, "-c", "import os;open(os.environ['POC_FINAL'],'wb').write(b'mp4data');print('done')"]
+    pv = PocVideo(tmp_path, v, cmd=cmd)
+    assert pv.status()["state"] == "idle" and not pv.password_set()
+    try:
+        pv.start("http://x", "adm")
+        raise AssertionError("start must refuse without a saved password")
+    except PocVideoError:
+        pass
+    pv.set_password("pw123")
+    assert pv.password_set() and "pw123" not in (tmp_path / "settings.json").read_text()
+    pv.start("http://x", "adm")
+    for _ in range(50):
+        if pv.status()["state"] != "running":
+            break
+        time.sleep(0.1)
+    st = pv.status()
+    assert st["state"] == "done" and st["video_ready"] and st["video_bytes"] == 7
+    assert any("done" in line for line in st["log"])
+
+
+def test_pocvideo_reports_failure_when_recorder_fails(tmp_path):
+    import sys, time
+    from studio.pocvideo import PocVideo
+    from studio.vault import Vault
+    v = Vault(tmp_path, "k")
+    pv = PocVideo(tmp_path, v, cmd=[sys.executable, "-c", "import sys;sys.exit(3)"])
+    pv.set_password("pw")
+    pv.start("http://x", "")
+    for _ in range(50):
+        if pv.status()["state"] != "running":
+            break
+        time.sleep(0.1)
+    assert pv.status()["state"] == "failed" and not pv.status()["video_ready"]

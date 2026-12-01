@@ -9,7 +9,7 @@ from typing import Optional
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from pydantic import BaseModel
 
 from fastapi import File, Form, UploadFile
@@ -20,6 +20,7 @@ from .interview import InterviewStore, approve as iv_approve, brd_markdown, turn
 from .kernel import Deps, Kernel, RunStore
 from .ledger import Ledger
 from .models import ConfigStore, Router, UsageLog, apply_profile
+from .pocvideo import PocVideo, PocVideoError
 from .prepare import STEPS, prepare
 from .requirements import RequirementStore
 from .snapshot import Snapshot
@@ -598,6 +599,45 @@ def create_app(data_dir: str | None = None) -> FastAPI:
 
     class IvApprove(BaseModel):
         ids: list[str] = []
+
+    # ---- PoC walkthrough video: records the live ERPNext as each persona and returns an MP4
+    poc = PocVideo(data, vault)
+    app.state.poc = poc
+
+    class PocPassword(BaseModel):
+        password: str
+
+    @app.get("/api/pocvideo")
+    def poc_status(_: str = Depends(authed)) -> dict:
+        return poc.status()
+
+    @app.post("/api/pocvideo/password")
+    def poc_password(body: PocPassword, _: str = Depends(authed)) -> dict:
+        if not body.password.strip():
+            raise HTTPException(400, "Enter the shared PoC password.")
+        poc.set_password(body.password)
+        return {"ok": True}
+
+    @app.post("/api/pocvideo/start")
+    def poc_start(_: str = Depends(authed)) -> dict:
+        erp_pw = vault.dec(vault.load().get("erp", {}).get("admin_password", "") or "")
+        try:
+            poc.start(os.environ.get("POC_ERP_URL", "http://frontend:8080"), erp_pw)
+        except PocVideoError as ex:
+            raise HTTPException(409, str(ex))
+        return poc.status()
+
+    @app.post("/api/pocvideo/cancel")
+    def poc_cancel(_: str = Depends(authed)) -> dict:
+        poc.cancel()
+        return poc.status()
+
+    @app.get("/api/pocvideo/download")
+    def poc_download(_: str = Depends(authed)) -> FileResponse:
+        p = poc.video_path()
+        if not p:
+            raise HTTPException(404, "No video yet. Start a recording first.")
+        return FileResponse(p, media_type="video/mp4", filename="CSD_PoC_Walkthrough.mp4")
 
     @app.get("/api/interviews")
     def iv_list(_: str = Depends(authed)) -> list:

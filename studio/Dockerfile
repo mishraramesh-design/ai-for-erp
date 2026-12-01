@@ -3,6 +3,10 @@ ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /srv
 COPY studio/requirements.txt .
 RUN pip install -r requirements.txt
+# PoC video recorder: headless Chromium and ffmpeg (used only by the "PoC video" button)
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+ && playwright install --with-deps chromium && rm -rf /var/lib/apt/lists/*
 COPY studio/studio ./studio
 COPY studio/ui ./ui
 # Compose and bridge-app sources travel inside the image so the provisioner can ship them to the target server
