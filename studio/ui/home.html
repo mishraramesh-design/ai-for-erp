@@ -52,7 +52,7 @@ ul.lines{margin:6px 0 0;padding-left:18px}
 </style></head><body>
 <header><div class="brand">◆ ERPNext Studio</div><span class="chip" id="ver"></span><div class="sp"></div><button id="out">Sign out</button></header>
 <div class="app"><nav>
-<a data-t="overview">Overview</a><a data-t="interview">Workshop</a><a data-t="reqs">Requirements</a><a data-t="runs">Runs</a><a data-t="export">Export</a><a href="/workbench">Workbench <span class="chip">preview</span></a>
+<a data-t="overview">Overview</a><a data-t="interview">Workshop</a><a data-t="reqs">Requirements</a><a data-t="runs">Runs</a><a data-t="export">Export</a><a data-t="pocvideo">PoC video</a><a href="/workbench">Workbench <span class="chip">preview</span></a>
 <small>Setup</small><a data-t="models">Models</a><a data-t="erp">ERPNext</a></nav>
 <main id="m"></main></div>
 <script>
@@ -201,6 +201,24 @@ V.run.after=(id)=>{
   document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await api(`/api/changesets/${b.dataset.undo}/undo`,{method:'POST',body:{}});clearTimeout(timer);tick()});
   const cx=$('#cx');if(cx)cx.onclick=async e=>{e.preventDefault();await api(`/api/runs/${id}/cancel`,{method:'POST',body:{}});clearTimeout(timer);tick()}}
  bind();const lg=$('#lg');if(lg)lg.scrollTop=lg.scrollHeight;tick()};
+
+/* ---------------------------------------------------------------- PoC video */
+V.pocvideo=async()=>{const s=await api('/api/pocvideo');const run=s.state==='running';
+ const log=(s.log||[]).map(esc).join('\n');
+ return `<h2>PoC video</h2><p class="sub">One click records the live ERPNext as each of the nine personas and gives you an MP4 with captions. It signs in as the PoC users, shows their runbook steps, and removes the records it creates.</p>
+  <div class="card"><b>1. Shared password of the PoC users</b> <span class="muted">· ${s.password_set?'saved (encrypted)':'not saved yet'}. Type it here yourself; it is stored encrypted in the Studio and never shown again.</span>
+   <div class="row"><input id="pcpw" type="password" autocomplete="off" placeholder="${s.password_set?'leave empty to keep':'password'}"><button id="pcsave">Save</button><span id="pcmsg" class="muted"></span></div></div>
+  <div class="card"><b>2. Record</b> <span class="muted">· takes about 10 to 15 minutes. You can leave this page; come back and refresh.</span>
+   <div class="row"><button class="p" id="pcgo" ${run||!s.password_set?'disabled':''}>${run?'Recording…':'Create the video'}</button>${run?'<button id="pccx">Stop</button>':''}
+    ${s.video_ready?`<a class="btn" href="/api/pocvideo/download">Download MP4 (${(s.video_bytes/1048576).toFixed(1)} MB)</a>`:''}<button id="pcrf">Refresh</button></div>
+   <div style="margin-top:8px">${tag(s.state||'idle',s.state==='done'?'ok':s.state==='failed'?'bad':s.state==='running'?'run':'')} <span class="muted">${esc(s.note||'')}</span></div>
+   ${log?`<pre style="max-height:240px;overflow:auto;background:var(--surface2);padding:8px;border-radius:6px;font-size:12px;margin-top:8px">${log}</pre>`:''}</div>`};
+V.pocvideo.after=()=>{const again=()=>go('pocvideo');
+ $('#pcsave').onclick=async()=>{const v=$('#pcpw').value;if(!v){$('#pcmsg').textContent='Nothing to save';return}const r=await api('/api/pocvideo/password',{method:'POST',body:{password:v}});$('#pcmsg').textContent=r.detail||'Saved';if(!r.detail)again()};
+ $('#pcgo').onclick=async()=>{const r=await api('/api/pocvideo/start',{method:'POST',body:{}});if(r.detail){$('#pcmsg').textContent=r.detail;return}again()};
+ const cx=$('#pccx');if(cx)cx.onclick=async()=>{await api('/api/pocvideo/cancel',{method:'POST',body:{}});again()};
+ $('#pcrf').onclick=again;
+ if((document.querySelector('#pcgo')||{}).textContent==='Recording…'){timer=setTimeout(again,15000)}};
 
 /* ---------------------------------------------------------------- export */
 let XP={pr:null,drift:null,msg:''};
