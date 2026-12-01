@@ -1375,3 +1375,8 @@ QD on field "custom_demand_cycle" of Material Request
   - Grant role "Auditor" on Version (level 0): read, report, export
   - Grant role "Accounts Manager" on Version (level 0): read, report
 
+## Grant Bank Reconciliation Tool access to Accounts roles  (`01M8R3MCDRZX0CAF79RHNMJ9KR`, risk high)
+- Requirement 100302: Bank reconciliation access (RFP bank reconciliation requirement FIN-08): the Accounts Manager and Accounts User roles must be able to open and use the Bank Reconciliation Tool, a Single doctype that currently allows only System Manager. Use
+  - Grant role "Accounts Manager" on Bank Reconciliation Tool (level 0): read, write, create
+  - Grant role "Accounts User" on Bank Reconciliation Tool (level 0): read, write, create
+

@@ -363,6 +363,26 @@ PERMISSIONS = [
    "report"
   ],
   "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Bank Reconciliation Tool",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Bank Reconciliation Tool",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create"
+  ],
+  "role": "Accounts User"
  }
 ]
 
