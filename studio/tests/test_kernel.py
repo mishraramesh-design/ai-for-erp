@@ -175,6 +175,11 @@ def test_run_survives_restart_and_undo(env, tmp_path):
     wait_for(k, run, ("done",))
     k2 = Kernel(RunStore(tmp_path / "runs"), k.deps_factory)  # a fresh process reads the same history
     again = k2.get(run.id)
+    for _ in range(100):  # status flips before the final write lands on disk
+        if again.status == "done" and len(again.events) == len(run.events):
+            break
+        time.sleep(0.05)
+        again = k2.get(run.id)
     assert again.status == "done" and len(again.events) == len(run.events) and again.groups["g1"]["cs_id"]
     cs_id = again.groups["g1"]["cs_id"]
     assert k2.undo(cs_id, "ramesh")["ok"]
