@@ -5439,6 +5439,426 @@ PERMISSIONS = [
    "report"
   ],
   "role": "Auditor"
+ },
+ {
+  "doctype": "PRGO Allocation Summary",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "Supplier Registration",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Supplier Registration",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Supplier Registration",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Supplier Registration",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Supplier Registration",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Supplier Registration",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Quality Manager"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Payment Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Bin",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Bin",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Bin",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Bin",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot User"
+ },
+ {
+  "doctype": "Supplementary Demand Statement",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Supplementary Demand Statement",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Supplementary Demand Statement",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot User"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Quality Manager"
+ },
+ {
+  "doctype": "PNC Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "PNC Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "PNC Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "PNC Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Quality Manager"
+ },
+ {
+  "doctype": "BoA Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "BoA Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "BoA Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "BoA Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Quality Manager"
+ },
+ {
+  "doctype": "Case",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Case",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Case",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "Case",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Quality Manager"
  }
 ]
 

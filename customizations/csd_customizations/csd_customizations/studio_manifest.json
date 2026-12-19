@@ -4280,6 +4280,102 @@
    "risk": "low",
    "session": "4d4f858b4e1b",
    "title": "Explicit operations for 100376"
+  },
+  {
+   "change_set": "01MA7T3HC5PFDVJ9S8SGJ8NJ36",
+   "created_by": "run:595e3b556b0d",
+   "operations": [
+    "Create number card \"PRGOs awaiting committee\": Count on PRGO",
+    "Create number card \"Supplier applications pending\": Count on Supplier Registration",
+    "Create number card \"Product requests pending\": Count on Product Introduction Request",
+    "Create number card \"Extension requests pending\": Count on PO Extension Request",
+    "Create number card \"Gate entries on hold\": Count on Gate Entry",
+    "Create number card \"Form-2 awaiting approval\": Count on Purchase Receipt",
+    "Create number card \"Supplementary demands pending\": Count on Supplementary Demand Statement",
+    "Create workspace \"PRGO and Allocation Home\" with 5 number card(s), 0 chart(s) and 8 shortcut(s)",
+    "Create workspace \"Approver Home\" with 3 number card(s), 0 chart(s) and 8 shortcut(s)",
+    "Create workspace \"Storekeeper Home\" with 2 number card(s), 0 chart(s) and 8 shortcut(s)",
+    "Create workspace \"Depot Manager Home\" with 3 number card(s), 0 chart(s) and 7 shortcut(s)",
+    "Create workspace \"Supplier Management Home\" with 2 number card(s), 0 chart(s) and 7 shortcut(s)",
+    "Create workspace \"Bills and Payments Home\" with 2 number card(s), 0 chart(s) and 7 shortcut(s)",
+    "Create workspace \"CSD Masters Hub\" with 0 number card(s), 0 chart(s) and 14 shortcut(s)"
+   ],
+   "requirements": [
+    100377
+   ],
+   "risk": "low",
+   "session": "595e3b556b0d",
+   "title": "Explicit operations for 100377"
+  },
+  {
+   "change_set": "01MA7T553XGX2JSRGFGY0G63S2",
+   "created_by": "run:cf0161076dec",
+   "operations": [
+    "Grant role \"Depot Manager\" on PRGO Allocation Summary (level 0): read, report",
+    "Grant role \"CS Directorate\" on Purchase Order (level 0): read, report",
+    "Grant role \"PRGO Committee\" on Supplier Registration (level 0): read, report",
+    "Grant role \"GM\" on Supplier Registration (level 0): read, report",
+    "Grant role \"IFA\" on Supplier Registration (level 0): read, report",
+    "Grant role \"Stores Branch Reviewer\" on Supplier Registration (level 0): read, report",
+    "Grant role \"MS Branch\" on Supplier Registration (level 0): read, report",
+    "Grant role \"Quality Manager\" on Supplier Registration (level 0): read, report",
+    "Grant role \"PRGO Committee\" on Product Introduction Request (level 0): read, report",
+    "Grant role \"Purchase Manager\" on Product Introduction Request (level 0): read, report",
+    "Grant role \"GM\" on Product Introduction Request (level 0): read, report",
+    "Grant role \"IFA\" on Product Introduction Request (level 0): read, report",
+    "Grant role \"MS Branch\" on Product Introduction Request (level 0): read, report",
+    "Grant role \"IFA\" on Payment Order (level 0): read, report",
+    "Grant role \"GM\" on Payment Order (level 0): read, report",
+    "Grant role \"DGM\" on Payment Order (level 0): read, report",
+    "Grant role \"JGM-I\" on Payment Order (level 0): read, report",
+    "Grant role \"CS Directorate\" on Payment Order (level 0): read, report",
+    "Grant role \"AGM\" on Payment Order (level 0): read, report",
+    "Grant role \"AAO Bills\" on Payment Order (level 0): read, report",
+    "Grant role \"AAO Coordinator\" on Payment Order (level 0): read, report",
+    "Grant role \"Fund Controller\" on Payment Order (level 0): read, report",
+    "Grant role \"Chief Store Keeper\" on Bin (level 0): read, report",
+    "Grant role \"Storekeeper\" on Bin (level 0): read, report",
+    "Grant role \"Depot Manager\" on Bin (level 0): read, report",
+    "Grant role \"Depot User\" on Bin (level 0): read, report",
+    "Grant role \"Chief Store Keeper\" on Supplementary Demand Statement (level 0): read, report",
+    "Grant role \"Storekeeper\" on Supplementary Demand Statement (level 0): read, report",
+    "Grant role \"Depot User\" on Supplementary Demand Statement (level 0): read, report",
+    "Grant role \"Quality Manager\" on Supplier (level 0): read, report",
+    "Grant role \"MS Branch\" on PNC Meeting (level 0): read, report",
+    "Grant role \"Stores Branch Reviewer\" on PNC Meeting (level 0): read, report",
+    "Grant role \"Purchase Manager\" on PNC Meeting (level 0): read, report",
+    "Grant role \"Quality Manager\" on PNC Meeting (level 0): read, report",
+    "Grant role \"MS Branch\" on BoA Meeting (level 0): read, report",
+    "Grant role \"Stores Branch Reviewer\" on BoA Meeting (level 0): read, report",
+    "Grant role \"Purchase Manager\" on BoA Meeting (level 0): read, report",
+    "Grant role \"Quality Manager\" on BoA Meeting (level 0): read, report",
+    "Grant role \"MS Branch\" on Case (level 0): read, report",
+    "Grant role \"Stores Branch Reviewer\" on Case (level 0): read, report",
+    "Grant role \"Purchase Manager\" on Case (level 0): read, report",
+    "Grant role \"Quality Manager\" on Case (level 0): read, report"
+   ],
+   "requirements": [
+    100378
+   ],
+   "risk": "high",
+   "session": "cf0161076dec",
+   "title": "Explicit operations for 100378"
+  },
+  {
+   "change_set": "01MA7TWN9D5ZXE0MEY6FR18WJM",
+   "created_by": "run:4862c97441f6",
+   "operations": [
+    "Insert 2 starter record(s) into Web Page",
+    "Insert 15 starter record(s) into Translation",
+    "Insert 1 starter record(s) into User Permission",
+    "Insert 1 starter record(s) into Auto Email Report"
+   ],
+   "requirements": [
+    100385
+   ],
+   "risk": "medium",
+   "session": "4862c97441f6",
+   "title": "Explicit operations for 100385"
   }
  ]
 }
