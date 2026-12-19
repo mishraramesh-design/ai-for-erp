@@ -622,5 +622,14 @@
   "reference_doctype": "Depot Demand Validation",
   "script": "doc.variance = (doc.validated_qty or 0) - (doc.demanded_qty or 0)\nif doc.workflow_state == 'Forwarded to RM':\n    if not doc.signature_checked:\n        frappe.throw('Confirm that the depot manager signature was checked before forwarding to the Regional Manager.')\n    if not doc.validated_qty:\n        frappe.throw('Enter the validated quantity before forwarding to the Regional Manager.')\nif doc.workflow_state == 'Returned for Correction' and not doc.return_reason:\n    frappe.throw('Enter the reason for returning this demand for correction.')",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "URC Registration - sandbox OTP and duplicate check",
+  "reference_doctype": "URC Registration",
+  "script": "if doc.otp:\n    if doc.otp != '123456':\n        frappe.throw('The one-time code is not correct. In this demonstration use the sandbox code 123456.')\n    doc.otp_verified = 1\n    doc.otp = ''\nif not doc.otp_verified:\n    frappe.throw('Enter the one-time code. In this demonstration use the sandbox code 123456.')\nif doc.gstin and len(doc.gstin) != 15:\n    frappe.throw('GSTIN must be 15 characters.')\nif frappe.db.exists('URC Registration', {'gstin': doc.gstin, 'name': ['!=', doc.name]}):\n    frappe.throw('A URC with this GSTIN is already registered.')\nif frappe.db.exists('URC Registration', {'pan': doc.pan, 'name': ['!=', doc.name]}):\n    frappe.throw('A URC with this PAN is already registered.')\nif doc.workflow_state == 'Rejected' and not doc.verifier_remarks:\n    frappe.throw('Enter the reason for rejecting this registration.')",
+  "script_type": "DocType Event"
  }
 ]

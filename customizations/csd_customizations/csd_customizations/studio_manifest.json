@@ -3959,6 +3959,56 @@
    "risk": "low",
    "session": "3d32e3ebd9bc",
    "title": "Explicit operations for 100365"
+  },
+  {
+   "change_set": "01MA7ME9K1WP3BD3FABKM12NG3",
+   "created_by": "run:5791aa9e9f8d",
+   "operations": [
+    "Create DocType \"Integration Endpoint\" in module Custom with 9 fields and 3 role permission(s)",
+    "Create number card \"Failed integration calls\": Count on Integration Request",
+    "Create number card \"Email queue errors\": Count on Email Queue",
+    "Create number card \"Integrations not connected\": Count on Integration Endpoint",
+    "Create number card \"Integrations down\": Count on Integration Endpoint",
+    "Insert 10 starter record(s) into Integration Endpoint",
+    "Create workspace \"Integration Monitor\" with 4 number card(s), 0 chart(s) and 4 shortcut(s)"
+   ],
+   "requirements": [
+    100366
+   ],
+   "risk": "medium",
+   "session": "5791aa9e9f8d",
+   "title": "Explicit operations for 100366"
+  },
+  {
+   "change_set": "01MA7MFR0HV5VHM20BVRED0RFG",
+   "created_by": "run:fc9dda0d4fd4",
+   "operations": [
+    "Create DocType \"URC Registration\" in module Custom with 11 fields and 2 role permission(s)",
+    "Add server script \"URC Registration - sandbox OTP and duplicate check\" on URC Registration (before save)",
+    "Create workflow \"URC Registration Flow\" on URC Registration: 4 states, 4 transitions",
+    "Create portal web form \"Register as a URC\" (/urc-registration) on URC Registration with 9 field(s)"
+   ],
+   "requirements": [
+    100367
+   ],
+   "risk": "high",
+   "session": "fc9dda0d4fd4",
+   "title": "Explicit operations for 100367"
+  },
+  {
+   "change_set": "01MA7MP2DFBVHZEG7JMX9JARQT",
+   "created_by": "run:3249d545c160",
+   "operations": [
+    "Add Check field \"Turn off the sandbox one-time code (use real e-mail or SMS codes)\" (custom_sandbox_otp_off) to System Settings",
+    "Set System Settings › enable_two_factor_auth = 1",
+    "Set System Settings › two_factor_method = Email"
+   ],
+   "requirements": [
+    100369
+   ],
+   "risk": "high",
+   "session": "3249d545c160",
+   "title": "Explicit operations for 100369"
   }
  ]
 }

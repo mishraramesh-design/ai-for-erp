@@ -404,5 +404,57 @@
   "show_percentage_stats": 1,
   "stats_time_interval": "Daily",
   "type": "Document Type"
+ },
+ {
+  "color": "#d92d20",
+  "doctype": "Number Card",
+  "document_type": "Integration Request",
+  "filters_json": "[[\"Integration Request\", \"status\", \"=\", \"Failed\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Failed integration calls",
+  "name": "Failed integration calls",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "color": "#d92d20",
+  "doctype": "Number Card",
+  "document_type": "Email Queue",
+  "filters_json": "[[\"Email Queue\", \"status\", \"=\", \"Error\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Email queue errors",
+  "name": "Email queue errors",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "color": "#b54708",
+  "doctype": "Number Card",
+  "document_type": "Integration Endpoint",
+  "filters_json": "[[\"Integration Endpoint\", \"status\", \"=\", \"Stand-in (not connected)\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Integrations not connected",
+  "name": "Integrations not connected",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "color": "#d92d20",
+  "doctype": "Number Card",
+  "document_type": "Integration Endpoint",
+  "filters_json": "[[\"Integration Endpoint\", \"status\", \"=\", \"Down\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Integrations down",
+  "name": "Integrations down",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
  }
 ]

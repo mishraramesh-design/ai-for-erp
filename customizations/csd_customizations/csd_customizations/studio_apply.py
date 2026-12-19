@@ -3717,6 +3717,16 @@ SETTINGS = [
   "doctype": "System Settings",
   "field": "session_expiry",
   "value": "02:00"
+ },
+ {
+  "doctype": "System Settings",
+  "field": "enable_two_factor_auth",
+  "value": 1
+ },
+ {
+  "doctype": "System Settings",
+  "field": "two_factor_method",
+  "value": "Email"
  }
 ]
 
