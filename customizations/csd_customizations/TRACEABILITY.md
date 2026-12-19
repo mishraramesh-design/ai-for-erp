@@ -2236,3 +2236,72 @@ QD on field "custom_demand_cycle" of Material Request
   - Create role "CSD Portal User"
   - Create role "URC Officer-in-Charge"
 
+## Explicit operations for 100377  (`01MA7T3HC5PFDVJ9S8SGJ8NJ36`, risk low)
+- Requirement 100377: Role home screens complete against the manual (H04, H05, H07, H08, H09, H10, H17, H21): control-tower tiles, Depot Manager and Supplier Management homes, admin hub entries. [[studio-ops]][{"op":"create_number_card","label":"PRGOs awaiting c
+  - Create number card "PRGOs awaiting committee": Count on PRGO
+  - Create number card "Supplier applications pending": Count on Supplier Registration
+  - Create number card "Product requests pending": Count on Product Introduction Request
+  - Create number card "Extension requests pending": Count on PO Extension Request
+  - Create number card "Gate entries on hold": Count on Gate Entry
+  - Create number card "Form-2 awaiting approval": Count on Purchase Receipt
+  - Create number card "Supplementary demands pending": Count on Supplementary Demand Statement
+  - Create workspace "PRGO and Allocation Home" with 5 number card(s), 0 chart(s) and 8 shortcut(s)
+  - Create workspace "Approver Home" with 3 number card(s), 0 chart(s) and 8 shortcut(s)
+  - Create workspace "Storekeeper Home" with 2 number card(s), 0 chart(s) and 8 shortcut(s)
+  - Create workspace "Depot Manager Home" with 3 number card(s), 0 chart(s) and 7 shortcut(s)
+  - Create workspace "Supplier Management Home" with 2 number card(s), 0 chart(s) and 7 shortcut(s)
+  - Create workspace "Bills and Payments Home" with 2 number card(s), 0 chart(s) and 7 shortcut(s)
+  - Create workspace "CSD Masters Hub" with 0 number card(s), 0 chart(s) and 14 shortcut(s)
+
+## Explicit operations for 100378  (`01MA7T553XGX2JSRGFGY0G63S2`, risk high)
+- Requirement 100378: Read access so the completed home screens open for their roles (H04, H05, H07, H08, H09, H10, H17). [[studio-ops]][{"op":"add_permission","doctype":"PRGO Allocation Summary","role":"Depot Manager","read":true,"report":true},{"op":"add_permi
+  - Grant role "Depot Manager" on PRGO Allocation Summary (level 0): read, report
+  - Grant role "CS Directorate" on Purchase Order (level 0): read, report
+  - Grant role "PRGO Committee" on Supplier Registration (level 0): read, report
+  - Grant role "GM" on Supplier Registration (level 0): read, report
+  - Grant role "IFA" on Supplier Registration (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on Supplier Registration (level 0): read, report
+  - Grant role "MS Branch" on Supplier Registration (level 0): read, report
+  - Grant role "Quality Manager" on Supplier Registration (level 0): read, report
+  - Grant role "PRGO Committee" on Product Introduction Request (level 0): read, report
+  - Grant role "Purchase Manager" on Product Introduction Request (level 0): read, report
+  - Grant role "GM" on Product Introduction Request (level 0): read, report
+  - Grant role "IFA" on Product Introduction Request (level 0): read, report
+  - Grant role "MS Branch" on Product Introduction Request (level 0): read, report
+  - Grant role "IFA" on Payment Order (level 0): read, report
+  - Grant role "GM" on Payment Order (level 0): read, report
+  - Grant role "DGM" on Payment Order (level 0): read, report
+  - Grant role "JGM-I" on Payment Order (level 0): read, report
+  - Grant role "CS Directorate" on Payment Order (level 0): read, report
+  - Grant role "AGM" on Payment Order (level 0): read, report
+  - Grant role "AAO Bills" on Payment Order (level 0): read, report
+  - Grant role "AAO Coordinator" on Payment Order (level 0): read, report
+  - Grant role "Fund Controller" on Payment Order (level 0): read, report
+  - Grant role "Chief Store Keeper" on Bin (level 0): read, report
+  - Grant role "Storekeeper" on Bin (level 0): read, report
+  - Grant role "Depot Manager" on Bin (level 0): read, report
+  - Grant role "Depot User" on Bin (level 0): read, report
+  - Grant role "Chief Store Keeper" on Supplementary Demand Statement (level 0): read, report
+  - Grant role "Storekeeper" on Supplementary Demand Statement (level 0): read, report
+  - Grant role "Depot User" on Supplementary Demand Statement (level 0): read, report
+  - Grant role "Quality Manager" on Supplier (level 0): read, report
+  - Grant role "MS Branch" on PNC Meeting (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on PNC Meeting (level 0): read, report
+  - Grant role "Purchase Manager" on PNC Meeting (level 0): read, report
+  - Grant role "Quality Manager" on PNC Meeting (level 0): read, report
+  - Grant role "MS Branch" on BoA Meeting (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on BoA Meeting (level 0): read, report
+  - Grant role "Purchase Manager" on BoA Meeting (level 0): read, report
+  - Grant role "Quality Manager" on BoA Meeting (level 0): read, report
+  - Grant role "MS Branch" on Case (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on Case (level 0): read, report
+  - Grant role "Purchase Manager" on Case (level 0): read, report
+  - Grant role "Quality Manager" on Case (level 0): read, report
+
+## Explicit operations for 100385  (`01MA7TWN9D5ZXE0MEY6FR18WJM`, risk medium)
+- Requirement 100385: Portal homes, sign-in rules and administration (H01, H02, C4, C9, A1, L1, L8): supplier and URC home pages as role home, Hindi labels, depot restriction example, scheduled report. [[studio-ops]][{"op":"seed_records","doctype":"Web Page","ke
+  - Insert 2 starter record(s) into Web Page
+  - Insert 15 starter record(s) into Translation
+  - Insert 1 starter record(s) into User Permission
+  - Insert 1 starter record(s) into Auto Email Report
+

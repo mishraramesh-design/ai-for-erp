@@ -456,5 +456,89 @@
   "show_percentage_stats": 1,
   "stats_time_interval": "Daily",
   "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "PRGO",
+  "filters_json": "[[\"PRGO\", \"workflow_state\", \"=\", \"Committee Review\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "PRGOs awaiting committee",
+  "name": "PRGOs awaiting committee",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Supplier Registration",
+  "filters_json": "[[\"Supplier Registration\", \"workflow_state\", \"in\", \"Submitted,Under Verification\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Supplier applications pending",
+  "name": "Supplier applications pending",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Product Introduction Request",
+  "filters_json": "[[\"Product Introduction Request\", \"workflow_state\", \"not in\", \"Approved,Rejected\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Product requests pending",
+  "name": "Product requests pending",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "PO Extension Request",
+  "filters_json": "[[\"PO Extension Request\", \"workflow_state\", \"=\", \"Requested\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Extension requests pending",
+  "name": "Extension requests pending",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Gate Entry",
+  "filters_json": "[[\"Gate Entry\", \"workflow_state\", \"=\", \"On Hold\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Gate entries on hold",
+  "name": "Gate entries on hold",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Purchase Receipt",
+  "filters_json": "[[\"Purchase Receipt\", \"workflow_state\", \"=\", \"Pending Depot Manager\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Form-2 awaiting approval",
+  "name": "Form-2 awaiting approval",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Supplementary Demand Statement",
+  "filters_json": "[[\"Supplementary Demand Statement\", \"workflow_state\", \"=\", \"Pending Regional Approval\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Supplementary demands pending",
+  "name": "Supplementary demands pending",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
  }
 ]
