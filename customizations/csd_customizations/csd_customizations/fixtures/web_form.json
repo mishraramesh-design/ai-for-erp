@@ -1046,30 +1046,19 @@
   "allow_edit": 0,
   "allow_multiple": 1,
   "anonymous": 0,
-  "apply_document_permissions": 1,
+  "apply_document_permissions": 0,
   "button_label": "Submit",
   "doc_type": "Supplier Registration",
   "doctype": "Web Form",
-  "introduction_text": "Register your company as a supplier. Enter your GSTIN, PAN, contact details and registration fee payment reference, and attach your documents.",
+  "introduction_text": "Register your company as a supplier. Enter your GSTIN, PAN, contact details and registration fee payment reference.",
   "is_standard": 0,
-  "list_columns": [
-   {
-    "fieldname": "company_name",
-    "fieldtype": "Data",
-    "label": "Company name"
-   },
-   {
-    "fieldname": "gstin",
-    "fieldtype": "Data",
-    "label": "GSTIN"
-   }
-  ],
-  "login_required": 1,
+  "list_columns": [],
+  "login_required": 0,
   "module": "Custom",
   "name": "register-as-a-supplier",
   "published": 1,
   "route": "supplier-registration",
-  "show_list": 1,
+  "show_list": 0,
   "success_message": "Your registration has been received and will be verified.",
   "title": "Register as a supplier",
   "web_form_fields": [
@@ -1159,15 +1148,6 @@
     "fieldname": "ifsc",
     "fieldtype": "Data",
     "label": "IFSC",
-    "options": "",
-    "read_only": 0,
-    "reqd": 0
-   },
-   {
-    "default": "",
-    "fieldname": "registration_documents",
-    "fieldtype": "Attach",
-    "label": "Registration documents",
     "options": "",
     "read_only": 0,
     "reqd": 0

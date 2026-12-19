@@ -28,12 +28,20 @@ PERMISSIONS = [
  },
  {
   "doctype": "Purchase Order",
-  "off": [],
+  "off": [
+   "write",
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "share"
+  ],
   "permlevel": 0,
   "rights": [
    "read",
-   "write",
    "report",
+   "export",
    "print",
    "email"
   ],

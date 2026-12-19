@@ -6868,5 +6868,172 @@
   "sort_order": "DESC",
   "title_field": "company_name",
   "track_changes": 1
+ },
+ {
+  "autoname": "naming_series:",
+  "custom": 1,
+  "doctype": "DocType",
+  "fields": [
+   {
+    "default": "DDV-.YYYY.-.####-.#####",
+    "fieldname": "naming_series",
+    "fieldtype": "Select",
+    "label": "Series",
+    "no_copy": 1,
+    "options": "DDV-.YYYY.-.####-.#####",
+    "print_hide": 1,
+    "reqd": 1,
+    "set_only_once": 1
+   },
+   {
+    "fieldname": "depot",
+    "fieldtype": "Link",
+    "hidden": 0,
+    "in_list_view": 1,
+    "in_standard_filter": 0,
+    "label": "Depot",
+    "options": "Warehouse",
+    "read_only": 0,
+    "reqd": 1,
+    "unique": 0
+   },
+   {
+    "fieldname": "material_request",
+    "fieldtype": "Link",
+    "hidden": 0,
+    "in_list_view": 1,
+    "in_standard_filter": 0,
+    "label": "Demand (Material Request)",
+    "options": "Material Request",
+    "read_only": 0,
+    "reqd": 1,
+    "unique": 0
+   },
+   {
+    "fieldname": "demanded_qty",
+    "fieldtype": "Float",
+    "hidden": 0,
+    "in_list_view": 0,
+    "in_standard_filter": 0,
+    "label": "Demanded quantity",
+    "read_only": 0,
+    "reqd": 1,
+    "unique": 0
+   },
+   {
+    "fieldname": "validated_qty",
+    "fieldtype": "Float",
+    "hidden": 0,
+    "in_list_view": 0,
+    "in_standard_filter": 0,
+    "label": "Validated quantity",
+    "read_only": 0,
+    "reqd": 0,
+    "unique": 0
+   },
+   {
+    "fieldname": "variance",
+    "fieldtype": "Float",
+    "hidden": 0,
+    "in_list_view": 0,
+    "in_standard_filter": 0,
+    "label": "Variance",
+    "read_only": 1,
+    "reqd": 0,
+    "unique": 0
+   },
+   {
+    "fieldname": "signature_checked",
+    "fieldtype": "Check",
+    "hidden": 0,
+    "in_list_view": 0,
+    "in_standard_filter": 0,
+    "label": "Signature of the depot manager checked",
+    "read_only": 0,
+    "reqd": 0,
+    "unique": 0
+   },
+   {
+    "fieldname": "remarks",
+    "fieldtype": "Small Text",
+    "hidden": 0,
+    "in_list_view": 0,
+    "in_standard_filter": 0,
+    "label": "Remarks",
+    "read_only": 0,
+    "reqd": 0,
+    "unique": 0
+   },
+   {
+    "fieldname": "return_reason",
+    "fieldtype": "Small Text",
+    "hidden": 0,
+    "in_list_view": 0,
+    "in_standard_filter": 0,
+    "label": "Reason for returning for correction",
+    "read_only": 0,
+    "reqd": 0,
+    "unique": 0
+   }
+  ],
+  "is_submittable": 0,
+  "issingle": 0,
+  "istable": 0,
+  "module": "Custom",
+  "name": "Depot Demand Validation",
+  "permissions": [
+   {
+    "amend": 0,
+    "cancel": 0,
+    "create": 1,
+    "delete": 0,
+    "email": 0,
+    "export": 0,
+    "permlevel": 0,
+    "print": 1,
+    "read": 1,
+    "report": 1,
+    "role": "Depot Invoice Section",
+    "share": 0,
+    "submit": 0,
+    "write": 1
+   },
+   {
+    "amend": 0,
+    "cancel": 0,
+    "create": 1,
+    "delete": 0,
+    "email": 0,
+    "export": 0,
+    "permlevel": 0,
+    "print": 1,
+    "read": 1,
+    "report": 1,
+    "role": "Depot Manager",
+    "share": 0,
+    "submit": 0,
+    "write": 1
+   },
+   {
+    "amend": 0,
+    "cancel": 0,
+    "create": 0,
+    "delete": 0,
+    "email": 0,
+    "export": 0,
+    "permlevel": 0,
+    "print": 1,
+    "read": 1,
+    "report": 1,
+    "role": "Regional Manager",
+    "share": 0,
+    "submit": 0,
+    "write": 1
+   }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "title_field": "depot",
+  "track_changes": 1
  }
 ]

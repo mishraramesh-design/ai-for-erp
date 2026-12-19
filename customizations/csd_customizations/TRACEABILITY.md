@@ -1966,3 +1966,25 @@ QD on field "custom_demand_cycle" of Material Request
   - Create workflow "Supplier Registration Flow" on Supplier Registration: 4 states, 4 transitions
   - Create portal web form "Register as a supplier" (/supplier-registration) on Supplier Registration with 12 field(s)
 
+## Explicit operations for 100359  (`01MA7GA86GFBWG90V4K9T2VZTG`, risk high)
+- Requirement 100359: Supplier access to Purchase Orders is view-only (manual 5.2): a supplier may read, print and export own orders but not change them. [[studio-ops]][{"op":"add_permission","doctype":"Purchase Order","role":"Supplier","read":true,"print":true,
+  - Grant role "Supplier" on Purchase Order (level 0): read, report, export, print, email
+
+## Explicit operations for 100360  (`01MA7GF2S0WMGW5AWE8VYSVHNC`, risk high)
+- Requirement 100360: Open supplier registration page: anyone can register without signing in (manual 1.1). [[studio-ops]][{"op":"create_web_form","title":"Register as a supplier","route":"supplier-registration","doctype":"Supplier Registration","public":true,"i
+  - Create portal web form "Register as a supplier" (/supplier-registration) on Supplier Registration with 11 field(s)
+
+## Explicit operations for 100362  (`01MA7H1Y7TKCYY4CNQ3K79617K`, risk high)
+- Requirement 100362: Apply the open supplier registration page on the refreshed Studio (manual 1.1), second attempt. [[studio-ops]][{"op":"create_web_form","title":"Register as a supplier","route":"supplier-registration","doctype":"Supplier Registration","publi
+  - Create portal web form "Register as a supplier" (/supplier-registration) on Supplier Registration with 11 field(s)
+
+## Explicit operations for 100363  (`01MA7HAAP3MX91VPZ1X60J9CAC`, risk high)
+- Requirement 100363: Depot validation of demand (manual 3.2): the depot invoice section checks the demand signature, records variance, validates, returns for correction or forwards to the Regional Manager. [[studio-ops]][{"op":"create_doctype","name":"Depot Dem
+  - Create DocType "Depot Demand Validation" in module Custom with 8 fields and 3 role permission(s)
+  - Add server script "Depot demand validation rules" on Depot Demand Validation (before save)
+  - Create workflow "Depot Demand Validation Flow" on Depot Demand Validation: 4 states, 5 transitions
+
+## Explicit operations for 100364  (`01MA7HJJZBHPDRFP9G9GV428J5`, risk medium)
+- Requirement 100364: System messages in plain language (manual C12, FRS 1869): a user guide article that explains each rule message and what to do next. [[studio-ops]][{"op":"seed_records","doctype":"Help Article","records":[{"title":"System messages and what t
+  - Insert 1 starter record(s) into Help Article
+
