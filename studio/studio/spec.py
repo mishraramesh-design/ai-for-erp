@@ -376,6 +376,8 @@ RISK_LEVELS = ("low", "medium", "high")
 
 def risk_of(ops: list) -> str:
     m = max((RISK[o.op] for o in ops), default=0)
+    if any(o.op == "set_setting" and o.doctype in ("System Settings", "Website Settings") for o in ops):
+        m = max(m, 2)  # sign-in and site-wide rules can lock people out: a person approves
     if len(ops) > 15:
         m = max(m, 1)
     return RISK_LEVELS[m]
