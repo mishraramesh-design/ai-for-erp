@@ -130,6 +130,7 @@ class AddPermission(_Op):
     print: bool = False
     email: bool = False
     share: bool = False
+    exact: bool = False  # also switch OFF every right not listed (use to take a right away, e.g. create)
 
 
 class DocFieldSpec(_Op):
