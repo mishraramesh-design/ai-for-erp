@@ -123,7 +123,9 @@ def _docs(chosen: list) -> tuple[dict, list, list, list]:
                 perms[(op.doctype, op.role, op.permlevel)] = {
                     "doctype": op.doctype, "role": op.role, "permlevel": op.permlevel,
                     "rights": [r for r in ("read", "write", "create", "delete", "submit", "cancel", "amend", "report",
-                                           "export", "print", "email", "share") if getattr(op, r)]}
+                                           "export", "print", "email", "share") if getattr(op, r)],
+                    "off": [r for r in ("read", "write", "create", "delete", "submit", "cancel", "amend", "report",
+                                        "export", "print", "email", "share") if not getattr(op, r)] if getattr(op, "exact", False) else []}
             elif t == "create_doctype":
                 p = doctype_payload(op)
                 put("DocType", op.name, {k: v for k, v in p.items() if k not in ("name", "doctype")})
@@ -164,6 +166,8 @@ def _apply_module(perms: list, sets: list) -> str:
         "        pm.add(p['doctype'], p['role'], p['permlevel'])\n"
         "        for right in p['rights']:\n"
         "            pm.update(p['doctype'], p['role'], p['permlevel'], right, 1)\n"
+        "        for right in p.get('off', []):\n"
+        "            pm.update(p['doctype'], p['role'], p['permlevel'], right, 0)\n"
         "    for s in SETTINGS:\n"
         "        if frappe.db.exists('DocType', s['doctype']):\n"
         "            frappe.db.set_single_value(s['doctype'], s['field'], s['value'])\n"

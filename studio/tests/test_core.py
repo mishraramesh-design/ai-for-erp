@@ -374,3 +374,13 @@ def test_explicit_ops_are_planned_without_a_model(env):
     bad = SimpleNamespace(id=8, text='x [[studio-ops]][{"op":"create_role"}][[/studio-ops]]')
     out = agents.plan_batch([bad], snap, llm=None)
     assert out.changeset is None and "role_name" in out.reply
+
+
+def test_exact_permission_switches_unlisted_rights_off():
+    from studio.spec import AddPermission
+    from studio.exporter import _apply_module
+    op = AddPermission(doctype="PRGO", role="IFA", read=True, write=True, exact=True)
+    assert op.exact and not op.create
+    src = _apply_module([{"doctype": "PRGO", "role": "IFA", "permlevel": 0,
+                          "rights": ["read", "write"], "off": ["create", "delete"]}], [])
+    assert "'off'" in src and "right, 0" in src

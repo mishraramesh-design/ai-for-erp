@@ -123,6 +123,10 @@ def verify_changeset(cs, erp) -> list[Check]:
                     missing = [k for k in ("read", "write", "create", "delete", "submit", "cancel", "amend", "report", "export", "print", "email", "share")
                                if getattr(op, k) and not _truthy(hit.get(k))]
                     add(i, "requested rights are on", not missing, f"missing: {', '.join(missing)}" if missing else "")
+                    if getattr(op, "exact", False):
+                        extra = [k for k in ("read", "write", "create", "delete", "submit", "cancel", "amend", "report", "export", "print", "email", "share")
+                                 if not getattr(op, k) and _truthy(hit.get(k))]
+                        add(i, "other rights are off", not extra, f"still on: {', '.join(extra)}" if extra else "")
             elif t == "create_doctype":
                 d = erp.get_doc("DocType", op.name)
                 add(i, f"DocType '{op.name}' exists", d is not None)
