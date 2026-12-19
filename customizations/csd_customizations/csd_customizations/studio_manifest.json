@@ -3760,6 +3760,59 @@
    "risk": "high",
    "session": "38986c21a6c8",
    "title": "Explicit operations for 100350"
+  },
+  {
+   "change_set": "01MA7DHWJZNJVPT3ME0PZGGS3Y",
+   "created_by": "run:fd5db3681412",
+   "operations": [
+    "Grant role \"Supplier\" on Item Group (level 0): read"
+   ],
+   "requirements": [
+    100351
+   ],
+   "risk": "high",
+   "session": "fd5db3681412",
+   "title": "Explicit operations for 100351"
+  },
+  {
+   "change_set": "01MA7DRX9VH5GYSYTH7XW1TFJ0",
+   "created_by": "run:45ffcaa76911",
+   "operations": [
+    "Create DocType \"URC Loan Request\" in module Custom with 8 fields and 3 role permission(s)"
+   ],
+   "requirements": [
+    100352
+   ],
+   "risk": "low",
+   "session": "45ffcaa76911",
+   "title": "Explicit operations for 100352"
+  },
+  {
+   "change_set": "01MA7DY8SEHWKX4P5ZCJAW23J8",
+   "created_by": "run:5b568b3cf87b",
+   "operations": [
+    "Add Link field \"Linked Purchase Invoice\" (purchase_invoice) to Supplier Invoice Submission after purchase_receipt, options: Purchase Invoice",
+    "Add server script \"Supplier Invoice Submission - status\" on Supplier Invoice Submission (before save)"
+   ],
+   "requirements": [
+    100353
+   ],
+   "risk": "medium",
+   "session": "5b568b3cf87b",
+   "title": "Explicit operations for 100353"
+  },
+  {
+   "change_set": "01MA7DY8SHNQJF5RD8EQ5RMPJQ",
+   "created_by": "run:5b568b3cf87b",
+   "operations": [
+    "Insert 1 starter record(s) into Accounting Period"
+   ],
+   "requirements": [
+    100354
+   ],
+   "risk": "medium",
+   "session": "5b568b3cf87b",
+   "title": "Explicit operations for 100354"
   }
  ]
 }

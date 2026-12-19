@@ -3662,6 +3662,15 @@ PERMISSIONS = [
    "read"
   ],
   "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Supplier"
  }
 ]
 
