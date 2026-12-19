@@ -1940,3 +1940,29 @@ QD on field "custom_demand_cycle" of Material Request
 - Requirement 100354: Month close demonstration (manual 12.1): close April 2026 for Journal Entries. [[studio-ops]][{"op":"seed_records","doctype":"Accounting Period","key_field":"period_name","update_existing":true,"records":[{"period_name":"2026-04 - A","close
   - Insert 1 starter record(s) into Accounting Period
 
+## Explicit operations for 100356  (`01MA7ESNAS9FNBVEQRA6VP6HX0`, risk high)
+- Requirement 100356: Budget consolidation, IFA concurrence and MoD approval (manual 8.3, 8.4) and HO imprest consolidation (manual 10.2). [[studio-ops]][{"op":"create_workflow","name":"Budget Proposal Approval","doctype":"Budget Proposal","rebuild":true,"states
+  - Create child table "Imprest Consolidation Line" in module Custom with 3 fields
+  - Create DocType "Imprest Consolidation" in module Custom with 4 fields and 3 role permission(s)
+  - Add server script "Imprest Consolidation - total and disbursement" on Imprest Consolidation (before save)
+  - Create workflow "Budget Proposal Approval" on Budget Proposal: 6 states, 8 transitions
+  - Create workflow "Imprest Consolidation Flow" on Imprest Consolidation: 4 states, 4 transitions
+  - Create report "Budget Consolidation" on Budget Proposal with 5 columns
+
+## Explicit operations for 100357  (`01MA7EWKBGAY366JVHH9RTPGND`, risk low)
+- Requirement 100357: More role home screens, document library and My Tasks (manual H01-H03, H12, H15, H16, H18, H19, C3, C8). [[studio-ops]][{"op":"create_workspace","title":"Supplier Home","module":"Buying","shortcuts":[{"label":"My purchase orders","doctype":
+  - Create workspace "Supplier Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "URC Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Depot Invoice Home" with 0 number card(s), 0 chart(s) and 4 shortcut(s)
+  - Create workspace "Cash and Imprest Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Directorate and Audit Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "My Tasks" with 0 number card(s), 0 chart(s) and 3 shortcut(s)
+  - Create workspace "Document Library" with 0 number card(s), 0 chart(s) and 2 shortcut(s)
+
+## Explicit operations for 100358  (`01MA7EYWPRAKT1DRHRQNTWPK3Y`, risk high)
+- Requirement 100358: Supplier registration and document verification (manual 1.1, 1.2): a registration form with GSTIN, PAN, documents and fee reference; verification of GSTIN, PAN and documents (sandbox look-ups) before approval. [[studio-ops]][{"op":"create_d
+  - Create DocType "Supplier Registration" in module Custom with 17 fields and 3 role permission(s)
+  - Add server script "Supplier Registration - verification and fee" on Supplier Registration (before save)
+  - Create workflow "Supplier Registration Flow" on Supplier Registration: 4 states, 4 transitions
+  - Create portal web form "Register as a supplier" (/supplier-registration) on Supplier Registration with 12 field(s)
+

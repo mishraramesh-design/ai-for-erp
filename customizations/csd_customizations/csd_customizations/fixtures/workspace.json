@@ -814,5 +814,290 @@
    }
   ],
   "title": "Approver Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supplier Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My purchase orders\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Submit an invoice\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My invoices\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Request an extension\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Introduce a product\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My product requests\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Supplier Home",
+  "module": "Buying",
+  "name": "Supplier Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "My purchase orders",
+    "link_to": "Purchase Order",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "Submit an invoice",
+    "link_to": "Supplier Invoice Submission",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "My invoices",
+    "link_to": "Supplier Invoice Submission",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "Request an extension",
+    "link_to": "PO Extension Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "Introduce a product",
+    "link_to": "Product Introduction Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "My product requests",
+    "link_to": "Product Introduction Request",
+    "type": "DocType"
+   }
+  ],
+  "title": "Supplier Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>URC Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Apply for a loan\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My loans\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Temporary credit\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment advices\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My demand\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "URC Home",
+  "module": "Selling",
+  "name": "URC Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "New",
+    "label": "Apply for a loan",
+    "link_to": "URC Loan Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "My loans",
+    "link_to": "URC Loan Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Temporary credit",
+    "link_to": "Temporary Credit Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Payment advices",
+    "link_to": "URC Payment Advice",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "My demand",
+    "link_to": "Material Request",
+    "type": "DocType"
+   }
+  ],
+  "title": "URC Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Depot Invoice Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier invoices submitted\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase invoices\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Depot Invoice Home",
+  "module": "Accounts",
+  "name": "Depot Invoice Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Supplier invoices submitted",
+    "link_to": "Supplier Invoice Submission",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bills for approval",
+    "link_to": "BFA",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Purchase invoices",
+    "link_to": "Purchase Invoice",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Payment entries",
+    "link_to": "Payment Entry",
+    "type": "DocType"
+   }
+  ],
+  "title": "Depot Invoice Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Cash and Imprest Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Imprest consolidation\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Journal entries\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank transactions\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Cash and Imprest Home",
+  "module": "Accounts",
+  "name": "Cash and Imprest Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Fund requisitions",
+    "link_to": "Fund Requisition",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Imprest consolidation",
+    "link_to": "Imprest Consolidation",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Journal entries",
+    "link_to": "Journal Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Payment entries",
+    "link_to": "Payment Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank transactions",
+    "link_to": "Bank Transaction",
+    "type": "DocType"
+   }
+  ],
+  "title": "Cash and Imprest Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Directorate and Audit Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PRGO\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund allocations\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit trail\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Directorate and Audit Home",
+  "module": "Accounts",
+  "name": "Directorate and Audit Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "PRGO",
+    "link_to": "PRGO",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Budget proposals",
+    "link_to": "Budget Proposal",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Fund allocations",
+    "link_to": "Fund Allocation",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Correction requests",
+    "link_to": "Correction Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Audit trail",
+    "link_to": "Version",
+    "type": "DocType"
+   }
+  ],
+  "title": "Directorate and Audit Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>My Tasks</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My pending approvals\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My to-dos\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Notifications\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "My Tasks",
+  "module": "Setup",
+  "name": "My Tasks",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "My pending approvals",
+    "link_to": "Workflow Action",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "My to-dos",
+    "link_to": "ToDo",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Notifications",
+    "link_to": "Notification Log",
+    "type": "DocType"
+   }
+  ],
+  "title": "My Tasks"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Document Library</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"All documents\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier documents\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Document Library",
+  "module": "Setup",
+  "name": "Document Library",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "All documents",
+    "link_to": "File",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier documents",
+    "link_to": "Supplier Document",
+    "type": "DocType"
+   }
+  ],
+  "title": "Document Library"
  }
 ]

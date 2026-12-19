@@ -408,5 +408,40 @@
   "doctype": "Workflow Action Master",
   "name": "Approve Allocation",
   "workflow_action_name": "Approve Allocation"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Budget (MoD)",
+  "workflow_action_name": "Approve Budget (MoD)"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Concur",
+  "workflow_action_name": "Concur"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Disbursement",
+  "workflow_action_name": "Approve Disbursement"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Mark Disbursed",
+  "workflow_action_name": "Mark Disbursed"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Registration",
+  "workflow_action_name": "Approve Registration"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Reject Registration",
+  "workflow_action_name": "Reject Registration"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Start Verification",
+  "workflow_action_name": "Start Verification"
  }
 ]

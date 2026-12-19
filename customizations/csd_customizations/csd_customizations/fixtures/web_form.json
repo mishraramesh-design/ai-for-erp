@@ -1041,5 +1041,146 @@
     "reqd": 0
    }
   ]
+ },
+ {
+  "allow_edit": 0,
+  "allow_multiple": 1,
+  "anonymous": 0,
+  "apply_document_permissions": 1,
+  "button_label": "Submit",
+  "doc_type": "Supplier Registration",
+  "doctype": "Web Form",
+  "introduction_text": "Register your company as a supplier. Enter your GSTIN, PAN, contact details and registration fee payment reference, and attach your documents.",
+  "is_standard": 0,
+  "list_columns": [
+   {
+    "fieldname": "company_name",
+    "fieldtype": "Data",
+    "label": "Company name"
+   },
+   {
+    "fieldname": "gstin",
+    "fieldtype": "Data",
+    "label": "GSTIN"
+   }
+  ],
+  "login_required": 1,
+  "module": "Custom",
+  "name": "register-as-a-supplier",
+  "published": 1,
+  "route": "supplier-registration",
+  "show_list": 1,
+  "success_message": "Your registration has been received and will be verified.",
+  "title": "Register as a supplier",
+  "web_form_fields": [
+   {
+    "default": "",
+    "fieldname": "company_name",
+    "fieldtype": "Data",
+    "label": "Company name",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "supplier_type",
+    "fieldtype": "Select",
+    "label": "Type",
+    "options": "Company\nIndividual\nPartnership",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "gstin",
+    "fieldtype": "Data",
+    "label": "GSTIN",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "pan",
+    "fieldtype": "Data",
+    "label": "PAN",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "contact_name",
+    "fieldtype": "Data",
+    "label": "Contact person",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "contact_email",
+    "fieldtype": "Data",
+    "label": "Contact email",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "contact_phone",
+    "fieldtype": "Data",
+    "label": "Contact phone",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "address",
+    "fieldtype": "Small Text",
+    "label": "Registered address",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "bank_account_no",
+    "fieldtype": "Data",
+    "label": "Bank account number",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "ifsc",
+    "fieldtype": "Data",
+    "label": "IFSC",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "registration_documents",
+    "fieldtype": "Attach",
+    "label": "Registration documents",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "fee_reference",
+    "fieldtype": "Data",
+    "label": "Registration fee payment reference",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   }
+  ]
  }
 ]
