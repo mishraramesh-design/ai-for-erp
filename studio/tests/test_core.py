@@ -88,6 +88,17 @@ def test_validator_rejects_invented_things(env):
     assert has_errors(validate(cs, snap))
 
 
+def test_system_settings_are_limited_and_high_risk(env):
+    erp, snap, *_ = env
+    bad = mk([{"op": "set_setting", "doctype": "System Settings", "field": "enable_scheduler", "value": 0}])
+    assert any(i.code == "setting_field_not_allowed" for i in validate(bad, snap))
+    low = mk([{"op": "set_setting", "doctype": "System Settings", "field": "allow_consecutive_login_attempts", "value": 0}])
+    assert any(i.code == "setting_range" for i in validate(low, snap))
+    ok = mk([{"op": "set_setting", "doctype": "System Settings", "field": "session_expiry", "value": "02:00"}])
+    assert ok.risk() == "high"
+    assert not any(i.code in ("setting_not_allowed", "setting_field_not_allowed") for i in validate(ok, snap))
+
+
 def test_server_script_checks(env):
     erp, snap, *_ = env
     bad = mk([{"op": "add_server_validation", "doctype": "Sales Order", "name": "bad import", "script": "import os\nos.system('ls')"}])
@@ -330,3 +341,36 @@ def test_pocvideo_reports_failure_when_recorder_fails(tmp_path):
             break
         time.sleep(0.1)
     assert pv.status()["state"] == "failed" and not pv.status()["video_ready"]
+
+
+def test_models_available_lists_ids_and_flags_retired(tmp_path, monkeypatch):
+    from studio.models import ConfigStore, Router, UsageLog
+    import io, json, urllib.request
+    store = ConfigStore(tmp_path / "m.json")
+    c = store.get().model_copy(deep=True)
+    from studio.models import Provider
+    c.providers = [Provider(id="main", name="m", kind="openai", base_url="https://x.test/v1", api_key="k")]
+    store.update(c.model_dump(mode="json"))
+    r = Router(store, UsageLog(tmp_path / "u.jsonl"))
+    class Resp(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout=0: Resp(json.dumps({"data": [{"id": "b-model"}, {"id": "a-model"}]}).encode()))
+    out = r.available("main")
+    assert out == {"ok": True, "models": ["a-model", "b-model"]}
+    assert Router(ConfigStore(tmp_path / "none.json"), UsageLog(tmp_path / "u2.jsonl")).available("main")["ok"] is False
+
+
+def test_explicit_ops_are_planned_without_a_model(env):
+    from types import SimpleNamespace
+    from studio import agent as agents
+    erp, snap, *_ = env
+    r = SimpleNamespace(id=7, text='Make a role. [[studio-ops]][{"op":"create_role","role_name":"Fund Controller"}][[/studio-ops]]')
+    assert agents.explicit_ops("no block") is None
+    assert agents.explicit_ops("[[studio-ops]]not json[[/studio-ops]]")[1]
+    res = agents.plan_batch([r], snap, llm=None, created_by="t", session_id="s")  # llm=None: a model call would crash
+    assert res.changeset.source == "explicit" and res.changeset.requirement_ids == [7] and res.llm_calls == 0
+    assert [o.op for o in res.changeset.ops] == ["create_role"]
+    bad = SimpleNamespace(id=8, text='x [[studio-ops]][{"op":"create_role"}][[/studio-ops]]')
+    out = agents.plan_batch([bad], snap, llm=None)
+    assert out.changeset is None and "role_name" in out.reply

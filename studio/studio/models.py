@@ -265,6 +265,25 @@ class Router:
             return {"ok": False, "error": str(e)}
 
 
+    def available(self, provider_id: str) -> dict:
+        """Model names the provider's key can use, so a retired model name is spotted and replaced without guessing."""
+        import json as _json
+        import urllib.request
+        cfg = self.store.get()
+        prov = cfg.provider(provider_id)
+        if not prov or not prov.api_key:
+            return {"ok": False, "error": "Save an API key first.", "models": []}
+        url = prov.base_url.rstrip("/") + "/models"
+        headers = {"x-api-key": prov.api_key, "anthropic-version": "2023-06-01"} if prov.kind == "anthropic" else {"Authorization": f"Bearer {prov.api_key}"}
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:
+                data = _json.loads(r.read().decode("utf-8"))
+        except Exception as e:  # noqa: BLE001 - report plainly, never raise into the screen
+            return {"ok": False, "error": f"Could not list models: {str(e)[:160]}", "models": []}
+        ids = sorted({str(m.get("id")) for m in (data.get("data") or []) if isinstance(m, dict) and m.get("id")})
+        return {"ok": True, "models": ids}
+
+
 class RoleLlm:
     """What an agent holds: complete_json(system, user), bound to one role, one project and one run."""
 

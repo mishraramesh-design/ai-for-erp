@@ -33,7 +33,16 @@ SETTING_DOCTYPES = {
     "Selling Settings", "Buying Settings", "Stock Settings", "Accounts Settings", "HR Settings",
     "Manufacturing Settings", "CRM Settings", "Support Settings", "Projects Settings",
     "CSD Desk Theme",  # desk look and feel: field "css" holds the whole stylesheet, "enabled" switches it on
+    "System Settings", "Website Settings",  # only the fields listed in SETTING_FIELDS_ONLY
 }
+# Settings DocTypes where only named fields may be changed: they carry the sign-in, session and site-wide rules.
+SETTING_FIELDS_ONLY = {
+    "System Settings": {"session_expiry", "allow_consecutive_login_attempts", "allow_login_after_fail", "enable_password_policy",
+                        "minimum_password_score", "language", "time_zone", "enable_two_factor_auth", "two_factor_method"},
+    "Website Settings": {"banner_html", "disable_signup", "home_page"},
+}
+SETTING_RANGES = {("System Settings", "allow_consecutive_login_attempts"): (1, 50), ("System Settings", "allow_login_after_fail"): (0, 86400),
+                  ("System Settings", "minimum_password_score"): (0, 4)}
 SETTING_FIELD_TYPES = {"Data", "Int", "Float", "Currency", "Percent", "Check", "Select", "Link", "Small Text",
                        "Text", "Date", "Duration", "Code"}
 
@@ -407,6 +416,18 @@ def validate(cs: ChangeSet, snap) -> list:
             if op.doctype not in SETTING_DOCTYPES:
                 add("error", "setting_not_allowed", f'"{op.doctype}" is not on the configuration allow-list: {", ".join(sorted(SETTING_DOCTYPES))}.', i)
                 continue
+            only = SETTING_FIELDS_ONLY.get(op.doctype)
+            if only is not None and op.field not in only:
+                add("error", "setting_field_not_allowed", f'On {op.doctype} only these fields may be set: {", ".join(sorted(only))}.', i)
+                continue
+            rng = SETTING_RANGES.get((op.doctype, op.field))
+            if rng:
+                try:
+                    if not rng[0] <= float(op.value) <= rng[1]:
+                        add("error", "setting_range", f"{op.field} must be between {rng[0]} and {rng[1]}.", i)
+                        continue
+                except (TypeError, ValueError):
+                    pass  # the type check below reports it
             m = snap.meta(op.doctype)
             if not m or not m.get("issingle"):
                 add("error", "not_single", f'"{op.doctype}" was not found as a settings DocType on this site.', i)

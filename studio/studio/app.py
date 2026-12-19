@@ -2,6 +2,7 @@
 
 import hmac
 import os
+import re
 import threading
 import time
 from pathlib import Path
@@ -135,12 +136,22 @@ def create_app(data_dir: str | None = None) -> FastAPI:
         cfg_store.update(c.model_dump(mode="json"))
         return models_public()
 
+    @app.get("/api/models/available")
+    def models_available(_: str = Depends(authed)) -> dict:
+        m = models_public()
+        out = router.available("main")
+        out["in_use"] = [x for x in {m["cheap"], m["strong"]} if x]
+        out["missing"] = [x for x in out["in_use"] if out.get("ok") and x not in out["models"]]
+        return out
+
     @app.post("/api/models/test")
     def test_models(_: str = Depends(authed)) -> dict:
         m = models_public()
         if not m["key_set"] or not m["cheap"]:
             return {"ok": False, "error": "Save an API key and a model name first."}
         r = router.test("main", m["cheap"])
+        if not r["ok"] and re.search(r"deprecat|does not exist|not found|decommission|retired", r["error"], re.I):
+            r["error"] += " The model name looks retired: open /api/models/available (Models screen, 'Available models') and pick a current one."
         if r["ok"] and m["strong"] and m["strong"] != m["cheap"]:
             r2 = router.test("main", m["strong"])
             if not r2["ok"]:

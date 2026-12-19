@@ -87,7 +87,7 @@ def _field_row(f, first_idx_flag: bool = False) -> dict:
         "unique": b(f.unique), "in_list_view": b(f.in_list_view), "in_standard_filter": b(f.in_standard_filter),
         "read_only": b(f.read_only), "hidden": b(f.hidden),
     }
-    for k in ("options", "default", "description", "depends_on", "fetch_from"):
+    for k in ("options", "default", "description", "depends_on", "fetch_from", "mandatory_depends_on"):
         v = norm_default(f.fieldtype, f.default) if k == "default" else getattr(f, k)
         if v not in (None, ""):
             row[k] = v

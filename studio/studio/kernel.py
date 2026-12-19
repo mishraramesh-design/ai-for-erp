@@ -459,7 +459,10 @@ class Kernel:
         llm = d.llm_for("analyst", run.id)
         if not run.policy.use_analyst or not d.roles_enabled("analyst"):
             return Outcome("skipped", "analyst not used")
-        res = agents.analyst(reqs, d.snap, llm, native_poc=run.policy.native_poc)
+        explicit = [r for r in reqs if agents.explicit_ops(r.text) is not None]  # operations written out: nothing to classify
+        reqs = [r for r in reqs if r not in explicit]
+        res = agents.analyst(reqs, d.snap, llm, native_poc=run.policy.native_poc) if reqs else {}
+        reqs = reqs + explicit
         keep, counts = [], {}
         for r in reqs:
             a = res.get(r.id, {"class": "configure", "reason": "", "approach": "", "question": ""})
@@ -527,6 +530,8 @@ class Kernel:
         cs = d.ledger.get(g["cs_id"])
         if not run.policy.use_reviewer or not d.roles_enabled("reviewer") or not cs or not cs.requirement_ids:
             return Outcome("skipped", "reviewer not used")
+        if cs.source == "explicit":
+            return Outcome("skipped", "operations were written out by a person; nothing to re-check against the text")
         verdicts = agents.reviewer(self._reqs(g, d), cs, d.llm_for("reviewer", run.id), native_poc=run.policy.native_poc)
         bad = {i: v for i, v in verdicts.items() if v["verdict"] != "pass"}
         self._log(run, t.id, "ok" if not bad else "warn",

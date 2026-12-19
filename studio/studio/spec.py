@@ -147,6 +147,7 @@ class DocFieldSpec(_Op):
     read_only: bool = False
     hidden: bool = False
     fetch_from: Optional[str] = None
+    mandatory_depends_on: Optional[str] = None  # e.g. eval:doc.workflow_state=='On Hold'
 
 
 class PermSpec(_Op):
@@ -376,6 +377,8 @@ RISK_LEVELS = ("low", "medium", "high")
 
 def risk_of(ops: list) -> str:
     m = max((RISK[o.op] for o in ops), default=0)
+    if any(o.op == "set_setting" and o.doctype in ("System Settings", "Website Settings") for o in ops):
+        m = max(m, 2)  # sign-in and site-wide rules can lock people out: a person approves
     if len(ops) > 15:
         m = max(m, 1)
     return RISK_LEVELS[m]
@@ -448,7 +451,7 @@ class ChangeSet(BaseModel):
     title: str = ""
     intent: str = ""
     summary: str = ""
-    source: Literal["rule", "pattern", "replicate", "llm", "plan"] = "llm"
+    source: Literal["rule", "pattern", "replicate", "llm", "plan", "explicit"] = "llm"
     ops: list[Op]
     status: Literal["proposed", "applying", "applied", "failed", "undoing", "undone", "discarded"] = "proposed"
     created_at: float = Field(default_factory=time.time)
