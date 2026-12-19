@@ -8,6 +8,7 @@ import frappe
 PERMISSIONS = [
  {
   "doctype": "Supplier",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -17,6 +18,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Bank Account",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -26,6 +28,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Purchase Order",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -38,6 +41,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Quotation",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -49,6 +53,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Change Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -59,6 +64,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Change Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -68,6 +74,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Change Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -77,6 +84,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Change Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -86,6 +94,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Bank Guarantee",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -95,6 +104,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Document",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -105,6 +115,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Document",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -121,6 +132,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Material Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -131,6 +143,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Product Registration",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -143,6 +156,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Material Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -154,6 +168,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Material Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -167,6 +182,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Delivery Note",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -182,6 +198,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Material Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -192,6 +209,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Material Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -201,6 +219,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Material Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -210,6 +229,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Material Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -219,6 +239,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Promotional Scheme",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -227,6 +248,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Promotional Scheme",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -235,6 +257,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Promotional Scheme",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -243,6 +266,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Promotional Scheme",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -253,6 +277,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Fee Schedule",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -261,6 +286,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Fee Schedule",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -269,6 +295,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Fee Schedule",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -277,6 +304,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Scorecard",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -285,6 +313,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Supplier Product Registration",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -295,6 +324,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "SCM Market Intelligence",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -303,6 +333,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Liquor Demand Forecast",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -311,6 +342,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Liquor Forecast Settings",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -319,6 +351,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "URC Payment Advice",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read"
@@ -327,6 +360,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Temporary Credit Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -337,6 +371,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "URC Loan Request",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -347,6 +382,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Version",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -357,6 +393,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Version",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -366,6 +403,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Bank Reconciliation Tool",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -376,6 +414,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Bank Reconciliation Tool",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -386,6 +425,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Purchase Receipt",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -399,6 +439,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Purchase Receipt",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -411,6 +452,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Quality Inspection",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -424,6 +466,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Quality Inspection",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -437,6 +480,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Quality Inspection Template",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -446,6 +490,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Quality Inspection Template",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -455,6 +500,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Item",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -464,24 +510,25 @@ PERMISSIONS = [
  },
  {
   "doctype": "Warehouse",
+  "off": [],
   "permlevel": 0,
   "rights": [
-   "read",
-   "report"
+   "read"
   ],
   "role": "Storekeeper"
  },
  {
   "doctype": "Warehouse",
+  "off": [],
   "permlevel": 0,
   "rights": [
-   "read",
-   "report"
+   "read"
   ],
   "role": "Chief Store Keeper"
  },
  {
   "doctype": "Stock Entry",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -495,6 +542,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Stock Entry",
+  "off": [],
   "permlevel": 0,
   "rights": [
    "read",
@@ -503,6 +551,3117 @@ PERMISSIONS = [
    "report"
   ],
   "role": "Storekeeper"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Fiscal Year",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Cost Center",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Supplier",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Purchase Order",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Account",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "PRGO Allocation Summary",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "PRGO Allocation Summary",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "BFA",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "BFA",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "BFA",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "BoA Meeting",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "BoA Meeting",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "PNC Meeting",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "PNC Meeting",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "PO Extension Request",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "PO Extension Request",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Gate Entry",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "email",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print"
+  ],
+  "role": "Stock Manager"
+ },
+ {
+  "doctype": "Gate Entry",
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "export",
+   "email",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "print"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "GL Section"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Sales Journal"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Address",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Contact",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Officer-in-Charge"
  }
 ]
 
@@ -553,6 +3712,8 @@ def run():
         pm.add(p['doctype'], p['role'], p['permlevel'])
         for right in p['rights']:
             pm.update(p['doctype'], p['role'], p['permlevel'], right, 1)
+        for right in p.get('off', []):
+            pm.update(p['doctype'], p['role'], p['permlevel'], right, 0)
     for s in SETTINGS:
         if frappe.db.exists('DocType', s['doctype']):
             frappe.db.set_single_value(s['doctype'], s['field'], s['value'])

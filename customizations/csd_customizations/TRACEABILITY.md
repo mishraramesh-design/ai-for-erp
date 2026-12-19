@@ -1555,3 +1555,371 @@ QD on field "custom_demand_cycle" of Material Request
   - Create workspace "Bills and Payments Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
   - Create workspace "Approver Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
 
+## Explicit operations for 100342  (`01MA78WYGAF060AX327ZF2VDTD`, risk high)
+- Requirement 100342: Read access to Fiscal Year and Cost Center for the manual's roles so link fields and home screens work (persona test finding, 19 Dec). [[studio-ops]][{"op":"add_permission","doctype":"Fiscal Year","role":"IFA","permlevel":0,"read":true},{"o
+  - Grant role "IFA" on Fiscal Year (level 0): read
+  - Grant role "IFA" on Cost Center (level 0): read
+  - Grant role "CDA" on Fiscal Year (level 0): read
+  - Grant role "CDA" on Cost Center (level 0): read
+  - Grant role "GM" on Fiscal Year (level 0): read
+  - Grant role "GM" on Cost Center (level 0): read
+  - Grant role "JGM-I" on Fiscal Year (level 0): read
+  - Grant role "JGM-I" on Cost Center (level 0): read
+  - Grant role "DGM" on Fiscal Year (level 0): read
+  - Grant role "DGM" on Cost Center (level 0): read
+  - Grant role "DGM Finance" on Fiscal Year (level 0): read
+  - Grant role "DGM Finance" on Cost Center (level 0): read
+  - Grant role "AGM" on Fiscal Year (level 0): read
+  - Grant role "AGM" on Cost Center (level 0): read
+  - Grant role "Chief Store Keeper" on Fiscal Year (level 0): read
+  - Grant role "Chief Store Keeper" on Cost Center (level 0): read
+  - Grant role "Storekeeper" on Fiscal Year (level 0): read
+  - Grant role "Storekeeper" on Cost Center (level 0): read
+  - Grant role "Depot Cashier" on Fiscal Year (level 0): read
+  - Grant role "Depot Cashier" on Cost Center (level 0): read
+  - Grant role "Fund Controller" on Fiscal Year (level 0): read
+  - Grant role "Fund Controller" on Cost Center (level 0): read
+  - Grant role "AAO Bills" on Fiscal Year (level 0): read
+  - Grant role "AAO Bills" on Cost Center (level 0): read
+  - Grant role "AAO Coordinator" on Fiscal Year (level 0): read
+  - Grant role "AAO Coordinator" on Cost Center (level 0): read
+  - Grant role "Cash Book" on Fiscal Year (level 0): read
+  - Grant role "Cash Book" on Cost Center (level 0): read
+  - Grant role "GL Section" on Fiscal Year (level 0): read
+  - Grant role "GL Section" on Cost Center (level 0): read
+  - Grant role "HO Imprest" on Fiscal Year (level 0): read
+  - Grant role "HO Imprest" on Cost Center (level 0): read
+  - Grant role "Budget Section" on Fiscal Year (level 0): read
+  - Grant role "Budget Section" on Cost Center (level 0): read
+  - Grant role "PNC Member" on Fiscal Year (level 0): read
+  - Grant role "PNC Member" on Cost Center (level 0): read
+  - Grant role "BoA Member" on Fiscal Year (level 0): read
+  - Grant role "BoA Member" on Cost Center (level 0): read
+  - Grant role "Screening Committee" on Fiscal Year (level 0): read
+  - Grant role "Screening Committee" on Cost Center (level 0): read
+  - Grant role "PRGO Committee" on Fiscal Year (level 0): read
+  - Grant role "PRGO Committee" on Cost Center (level 0): read
+  - Grant role "MS Branch" on Fiscal Year (level 0): read
+  - Grant role "MS Branch" on Cost Center (level 0): read
+  - Grant role "Sales Journal" on Fiscal Year (level 0): read
+  - Grant role "Sales Journal" on Cost Center (level 0): read
+  - Grant role "Depot Accounts" on Fiscal Year (level 0): read
+  - Grant role "Depot Accounts" on Cost Center (level 0): read
+  - Grant role "Depot Invoice Section" on Fiscal Year (level 0): read
+  - Grant role "Depot Invoice Section" on Cost Center (level 0): read
+  - Grant role "Stores Branch Reviewer" on Fiscal Year (level 0): read
+  - Grant role "Stores Branch Reviewer" on Cost Center (level 0): read
+  - Grant role "Stores Section Head" on Fiscal Year (level 0): read
+  - Grant role "Stores Section Head" on Cost Center (level 0): read
+  - Grant role "URC Officer-in-Charge" on Fiscal Year (level 0): read
+  - Grant role "URC Officer-in-Charge" on Cost Center (level 0): read
+
+## Explicit operations for 100343  (`01MA790NE43K9DSD9N6C2HC52P`, risk high)
+- Requirement 100343: Read access to Item Group and Warehouse for the manual's roles so link fields and home screens work (persona test finding, 19 Dec). [[studio-ops]][{"op":"add_permission","doctype":"Item Group","role":"IFA","permlevel":0,"read":true},{"op":"
+  - Grant role "IFA" on Item Group (level 0): read
+  - Grant role "IFA" on Warehouse (level 0): read
+  - Grant role "CDA" on Item Group (level 0): read
+  - Grant role "CDA" on Warehouse (level 0): read
+  - Grant role "GM" on Item Group (level 0): read
+  - Grant role "GM" on Warehouse (level 0): read
+  - Grant role "JGM-I" on Item Group (level 0): read
+  - Grant role "JGM-I" on Warehouse (level 0): read
+  - Grant role "DGM" on Item Group (level 0): read
+  - Grant role "DGM" on Warehouse (level 0): read
+  - Grant role "DGM Finance" on Item Group (level 0): read
+  - Grant role "DGM Finance" on Warehouse (level 0): read
+  - Grant role "AGM" on Item Group (level 0): read
+  - Grant role "AGM" on Warehouse (level 0): read
+  - Grant role "Chief Store Keeper" on Item Group (level 0): read
+  - Grant role "Chief Store Keeper" on Warehouse (level 0): read
+  - Grant role "Storekeeper" on Item Group (level 0): read
+  - Grant role "Storekeeper" on Warehouse (level 0): read
+  - Grant role "Depot Cashier" on Item Group (level 0): read
+  - Grant role "Depot Cashier" on Warehouse (level 0): read
+  - Grant role "Fund Controller" on Item Group (level 0): read
+  - Grant role "Fund Controller" on Warehouse (level 0): read
+  - Grant role "AAO Bills" on Item Group (level 0): read
+  - Grant role "AAO Bills" on Warehouse (level 0): read
+  - Grant role "AAO Coordinator" on Item Group (level 0): read
+  - Grant role "AAO Coordinator" on Warehouse (level 0): read
+  - Grant role "Cash Book" on Item Group (level 0): read
+  - Grant role "Cash Book" on Warehouse (level 0): read
+  - Grant role "GL Section" on Item Group (level 0): read
+  - Grant role "GL Section" on Warehouse (level 0): read
+  - Grant role "HO Imprest" on Item Group (level 0): read
+  - Grant role "HO Imprest" on Warehouse (level 0): read
+  - Grant role "Budget Section" on Item Group (level 0): read
+  - Grant role "Budget Section" on Warehouse (level 0): read
+  - Grant role "PNC Member" on Item Group (level 0): read
+  - Grant role "PNC Member" on Warehouse (level 0): read
+  - Grant role "BoA Member" on Item Group (level 0): read
+  - Grant role "BoA Member" on Warehouse (level 0): read
+  - Grant role "Screening Committee" on Item Group (level 0): read
+  - Grant role "Screening Committee" on Warehouse (level 0): read
+  - Grant role "PRGO Committee" on Item Group (level 0): read
+  - Grant role "PRGO Committee" on Warehouse (level 0): read
+  - Grant role "MS Branch" on Item Group (level 0): read
+  - Grant role "MS Branch" on Warehouse (level 0): read
+  - Grant role "Sales Journal" on Item Group (level 0): read
+  - Grant role "Sales Journal" on Warehouse (level 0): read
+  - Grant role "Depot Accounts" on Item Group (level 0): read
+  - Grant role "Depot Accounts" on Warehouse (level 0): read
+  - Grant role "Depot Invoice Section" on Item Group (level 0): read
+  - Grant role "Depot Invoice Section" on Warehouse (level 0): read
+  - Grant role "Stores Branch Reviewer" on Item Group (level 0): read
+  - Grant role "Stores Branch Reviewer" on Warehouse (level 0): read
+  - Grant role "Stores Section Head" on Item Group (level 0): read
+  - Grant role "Stores Section Head" on Warehouse (level 0): read
+  - Grant role "URC Officer-in-Charge" on Item Group (level 0): read
+  - Grant role "URC Officer-in-Charge" on Warehouse (level 0): read
+
+## Explicit operations for 100344  (`01MA7963SFJDP89WAYR2B3TFJ1`, risk high)
+- Requirement 100344: Read access to Supplier and Purchase Order for the manual's roles so link fields and home screens work (persona test finding, 19 Dec). [[studio-ops]][{"op":"add_permission","doctype":"Supplier","role":"IFA","permlevel":0,"read":true},{"op":
+  - Grant role "IFA" on Supplier (level 0): read
+  - Grant role "IFA" on Purchase Order (level 0): read
+  - Grant role "CDA" on Supplier (level 0): read
+  - Grant role "CDA" on Purchase Order (level 0): read
+  - Grant role "GM" on Supplier (level 0): read
+  - Grant role "GM" on Purchase Order (level 0): read
+  - Grant role "JGM-I" on Supplier (level 0): read
+  - Grant role "JGM-I" on Purchase Order (level 0): read
+  - Grant role "DGM" on Supplier (level 0): read
+  - Grant role "DGM" on Purchase Order (level 0): read
+  - Grant role "DGM Finance" on Supplier (level 0): read
+  - Grant role "DGM Finance" on Purchase Order (level 0): read
+  - Grant role "AGM" on Supplier (level 0): read
+  - Grant role "AGM" on Purchase Order (level 0): read
+  - Grant role "Chief Store Keeper" on Supplier (level 0): read
+  - Grant role "Chief Store Keeper" on Purchase Order (level 0): read
+  - Grant role "Storekeeper" on Supplier (level 0): read
+  - Grant role "Storekeeper" on Purchase Order (level 0): read
+  - Grant role "Depot Cashier" on Supplier (level 0): read
+  - Grant role "Depot Cashier" on Purchase Order (level 0): read
+  - Grant role "Fund Controller" on Supplier (level 0): read
+  - Grant role "Fund Controller" on Purchase Order (level 0): read
+  - Grant role "AAO Bills" on Supplier (level 0): read
+  - Grant role "AAO Bills" on Purchase Order (level 0): read
+  - Grant role "AAO Coordinator" on Supplier (level 0): read
+  - Grant role "AAO Coordinator" on Purchase Order (level 0): read
+  - Grant role "Cash Book" on Supplier (level 0): read
+  - Grant role "Cash Book" on Purchase Order (level 0): read
+  - Grant role "GL Section" on Supplier (level 0): read
+  - Grant role "GL Section" on Purchase Order (level 0): read
+  - Grant role "HO Imprest" on Supplier (level 0): read
+  - Grant role "HO Imprest" on Purchase Order (level 0): read
+  - Grant role "Budget Section" on Supplier (level 0): read
+  - Grant role "Budget Section" on Purchase Order (level 0): read
+  - Grant role "PNC Member" on Supplier (level 0): read
+  - Grant role "PNC Member" on Purchase Order (level 0): read
+  - Grant role "BoA Member" on Supplier (level 0): read
+  - Grant role "BoA Member" on Purchase Order (level 0): read
+  - Grant role "Screening Committee" on Supplier (level 0): read
+  - Grant role "Screening Committee" on Purchase Order (level 0): read
+  - Grant role "PRGO Committee" on Supplier (level 0): read
+  - Grant role "PRGO Committee" on Purchase Order (level 0): read
+  - Grant role "MS Branch" on Supplier (level 0): read
+  - Grant role "MS Branch" on Purchase Order (level 0): read
+  - Grant role "Sales Journal" on Supplier (level 0): read
+  - Grant role "Sales Journal" on Purchase Order (level 0): read
+  - Grant role "Depot Accounts" on Supplier (level 0): read
+  - Grant role "Depot Accounts" on Purchase Order (level 0): read
+  - Grant role "Depot Invoice Section" on Supplier (level 0): read
+  - Grant role "Depot Invoice Section" on Purchase Order (level 0): read
+  - Grant role "Stores Branch Reviewer" on Supplier (level 0): read
+  - Grant role "Stores Branch Reviewer" on Purchase Order (level 0): read
+  - Grant role "Stores Section Head" on Supplier (level 0): read
+  - Grant role "Stores Section Head" on Purchase Order (level 0): read
+  - Grant role "URC Officer-in-Charge" on Supplier (level 0): read
+  - Grant role "URC Officer-in-Charge" on Purchase Order (level 0): read
+
+## Explicit operations for 100345  (`01MA7A4XAYYYDJ7MPR3GKZH86W`, risk high)
+- Requirement 100345: Read access to Customer and Account for the manual's roles so link fields and home screens work (persona test finding, 19 Dec). [[studio-ops]][{"op":"add_permission","doctype":"Customer","role":"IFA","permlevel":0,"read":true},{"op":"add_pe
+  - Grant role "IFA" on Customer (level 0): read
+  - Grant role "IFA" on Account (level 0): read
+  - Grant role "CDA" on Customer (level 0): read
+  - Grant role "CDA" on Account (level 0): read
+  - Grant role "GM" on Customer (level 0): read
+  - Grant role "GM" on Account (level 0): read
+  - Grant role "JGM-I" on Customer (level 0): read
+  - Grant role "JGM-I" on Account (level 0): read
+  - Grant role "DGM" on Customer (level 0): read
+  - Grant role "DGM" on Account (level 0): read
+  - Grant role "DGM Finance" on Customer (level 0): read
+  - Grant role "DGM Finance" on Account (level 0): read
+  - Grant role "AGM" on Customer (level 0): read
+  - Grant role "AGM" on Account (level 0): read
+  - Grant role "Chief Store Keeper" on Customer (level 0): read
+  - Grant role "Chief Store Keeper" on Account (level 0): read
+  - Grant role "Storekeeper" on Customer (level 0): read
+  - Grant role "Storekeeper" on Account (level 0): read
+  - Grant role "Depot Cashier" on Customer (level 0): read
+  - Grant role "Depot Cashier" on Account (level 0): read
+  - Grant role "Fund Controller" on Customer (level 0): read
+  - Grant role "Fund Controller" on Account (level 0): read
+  - Grant role "AAO Bills" on Customer (level 0): read
+  - Grant role "AAO Bills" on Account (level 0): read
+  - Grant role "AAO Coordinator" on Customer (level 0): read
+  - Grant role "AAO Coordinator" on Account (level 0): read
+  - Grant role "Cash Book" on Customer (level 0): read
+  - Grant role "Cash Book" on Account (level 0): read
+  - Grant role "GL Section" on Customer (level 0): read
+  - Grant role "GL Section" on Account (level 0): read
+  - Grant role "HO Imprest" on Customer (level 0): read
+  - Grant role "HO Imprest" on Account (level 0): read
+  - Grant role "Budget Section" on Customer (level 0): read
+  - Grant role "Budget Section" on Account (level 0): read
+  - Grant role "PNC Member" on Customer (level 0): read
+  - Grant role "PNC Member" on Account (level 0): read
+  - Grant role "BoA Member" on Customer (level 0): read
+  - Grant role "BoA Member" on Account (level 0): read
+  - Grant role "Screening Committee" on Customer (level 0): read
+  - Grant role "Screening Committee" on Account (level 0): read
+  - Grant role "PRGO Committee" on Customer (level 0): read
+  - Grant role "PRGO Committee" on Account (level 0): read
+  - Grant role "MS Branch" on Customer (level 0): read
+  - Grant role "MS Branch" on Account (level 0): read
+  - Grant role "Sales Journal" on Customer (level 0): read
+  - Grant role "Sales Journal" on Account (level 0): read
+  - Grant role "Depot Accounts" on Customer (level 0): read
+  - Grant role "Depot Accounts" on Account (level 0): read
+  - Grant role "Depot Invoice Section" on Customer (level 0): read
+  - Grant role "Depot Invoice Section" on Account (level 0): read
+  - Grant role "Stores Branch Reviewer" on Customer (level 0): read
+  - Grant role "Stores Branch Reviewer" on Account (level 0): read
+  - Grant role "Stores Section Head" on Customer (level 0): read
+  - Grant role "Stores Section Head" on Account (level 0): read
+  - Grant role "URC Officer-in-Charge" on Customer (level 0): read
+  - Grant role "URC Officer-in-Charge" on Account (level 0): read
+
+## Explicit operations for 100346  (`01MA7ACF2DDND907YH5NQ523Q4`, risk high)
+- Requirement 100346: Approvers may open and update documents but not create them (persona test finding, 19 Dec: the IFA could raise a PRGO). Only the originating role keeps create. [[studio-ops]][{"op":"add_permission","doctype":"PRGO","role":"IFA","permlevel":
+  - Grant role "IFA" on PRGO (level 0): read, write, report, print, email
+  - Grant role "GM" on PRGO (level 0): read, write, report, print, email
+  - Grant role "PRGO Committee" on PRGO (level 0): read, write, report, print, email
+  - Grant role "GM" on PRGO Allocation Summary (level 0): read, write, report, print, email
+  - Grant role "Stores Branch Reviewer" on PRGO Allocation Summary (level 0): read, write, report, print, email
+  - Grant role "Fund Controller" on BFA (level 0): read, write, report, print, email
+  - Grant role "IFA" on BFA (level 0): read, write, report, print, email
+  - Grant role "Depot Accounts" on BFA (level 0): read, write, report, print, email
+  - Grant role "DGM" on Budget Proposal (level 0): read, write, report, print, email
+  - Grant role "DGM Finance" on Budget Proposal (level 0): read, write, report, print, email
+  - Grant role "IFA" on Budget Proposal (level 0): read, write, report, print, email
+  - Grant role "IFA" on Budget Reappropriation (level 0): read, write, report, print, email
+  - Grant role "DGM Finance" on Budget Reappropriation (level 0): read, write, report, print, email
+  - Grant role "Fund Controller" on Fund Requisition (level 0): read, write, report, print, email
+  - Grant role "HO Imprest" on Fund Requisition (level 0): read, write, report, print, email
+  - Grant role "Depot Accounts" on Fund Requisition (level 0): read, write, report, print, email
+  - Grant role "IFA" on Correction Request (level 0): read, write, report, print, email
+  - Grant role "BoA Member" on BoA Meeting (level 0): read, write, report, print, email
+  - Grant role "GM" on BoA Meeting (level 0): read, write, report, print, email
+  - Grant role "PNC Member" on PNC Meeting (level 0): read, write, report, print, email
+  - Grant role "GM" on PNC Meeting (level 0): read, write, report, print, email
+  - Grant role "IFA" on Fund Allocation (level 0): read, write, report, print, email
+  - Grant role "Fund Controller" on Fund Allocation (level 0): read, write, report, print, email
+  - Grant role "Screening Committee" on Product Introduction Request (level 0): read, write, report, print, email
+  - Grant role "BoA Member" on Product Introduction Request (level 0): read, write, report, print, email
+  - Grant role "Stores Branch Reviewer" on PO Extension Request (level 0): read, write, report, print, email
+  - Grant role "GM" on PO Extension Request (level 0): read, write, report, print, email
+
+## Explicit operations for 100347  (`01MA7B5EVN2YPH9JNV7D3W0ZP1`, risk high)
+- Requirement 100347: Approvers open and update documents but cannot create them: exact permissions (persona test finding, 19 Dec). [[studio-ops]][{"op":"add_permission","doctype":"PRGO","role":"IFA","permlevel":0,"read":true,"write":true,"create":false,"report"
+  - Grant role "IFA" on PRGO (level 0): read, write, report, print, email
+  - Grant role "GM" on PRGO (level 0): read, write, report, print, email
+  - Grant role "PRGO Committee" on PRGO (level 0): read, write, report, print, email
+  - Grant role "GM" on PRGO Allocation Summary (level 0): read, write, report, print, email
+  - Grant role "Stores Branch Reviewer" on PRGO Allocation Summary (level 0): read, write, report, print, email
+  - Grant role "Fund Controller" on BFA (level 0): read, write, report, print, email
+  - Grant role "IFA" on BFA (level 0): read, write, report, print, email
+  - Grant role "Depot Accounts" on BFA (level 0): read, write, report, print, email
+  - Grant role "DGM" on Budget Proposal (level 0): read, write, report, print, email
+  - Grant role "DGM Finance" on Budget Proposal (level 0): read, write, report, print, email
+  - Grant role "IFA" on Budget Proposal (level 0): read, write, report, print, email
+  - Grant role "IFA" on Budget Reappropriation (level 0): read, write, report, print, email
+  - Grant role "DGM Finance" on Budget Reappropriation (level 0): read, write, report, print, email
+  - Grant role "Fund Controller" on Fund Requisition (level 0): read, write, report, print, email
+  - Grant role "HO Imprest" on Fund Requisition (level 0): read, write, report, print, email
+  - Grant role "Depot Accounts" on Fund Requisition (level 0): read, write, report, print, email
+  - Grant role "IFA" on Correction Request (level 0): read, write, report, print, email
+  - Grant role "BoA Member" on BoA Meeting (level 0): read, write, report, print, email
+  - Grant role "GM" on BoA Meeting (level 0): read, write, report, print, email
+  - Grant role "PNC Member" on PNC Meeting (level 0): read, write, report, print, email
+  - Grant role "GM" on PNC Meeting (level 0): read, write, report, print, email
+  - Grant role "IFA" on Fund Allocation (level 0): read, write, report, print, email
+  - Grant role "Fund Controller" on Fund Allocation (level 0): read, write, report, print, email
+  - Grant role "Screening Committee" on Product Introduction Request (level 0): read, write, report, print, email
+  - Grant role "BoA Member" on Product Introduction Request (level 0): read, write, report, print, email
+  - Grant role "Stores Branch Reviewer" on PO Extension Request (level 0): read, write, report, print, email
+  - Grant role "GM" on PO Extension Request (level 0): read, write, report, print, email
+
+## Explicit operations for 100348  (`01MA7BHFRB77KQ39E0TJEFATX4`, risk medium)
+- Requirement 100348: Server-side checks for fields the workflows need at each stage: IFA U.O. number and e-sign reference on PRGO, and the reason on hold, reject or return (persona test finding, 19 Dec: GM released a PRGO without the e-sign reference). [[studio
+  - Add server script "PRGO - required numbers by stage" on PRGO (before save)
+  - Add server script "Gate Entry - reason on hold or reject" on Gate Entry (before save)
+  - Add server script "BFA - reason on hold" on BFA (before save)
+  - Add server script "Product Introduction - reason on rejection" on Product Introduction Request (before save)
+  - Add server script "MSTC Statement - reason on return" on MSTC Statement (before save)
+
+## Explicit operations for 100349  (`01MA7BQWHRM5H20TBA8AYVHK02`, risk high)
+- Requirement 100349: Only the Chief Store Keeper and Storekeeper may create Gate Entries; the Depot Manager and Stock Manager may open and update them (persona test finding, 19 Dec: the Depot Manager could create one). [[studio-ops]][{"op":"add_permission","doc
+  - Grant role "Stock Manager" on Gate Entry (level 0): read, write, report, print
+  - Grant role "Depot Manager" on Gate Entry (level 0): read, write, report, print
+
+## Explicit operations for 100350  (`01MA7BXW884NBV51QETG11WA0T`, risk high)
+- Requirement 100350: Read access to Address and Contact for the manual's roles, because a Purchase Receipt or invoice carries the supplier address and the user cannot send it without it (persona test finding, 19 Dec: Chief Store Keeper blocked on Form-2). [[stu
+  - Grant role "IFA" on Address (level 0): read
+  - Grant role "IFA" on Contact (level 0): read
+  - Grant role "CDA" on Address (level 0): read
+  - Grant role "CDA" on Contact (level 0): read
+  - Grant role "GM" on Address (level 0): read
+  - Grant role "GM" on Contact (level 0): read
+  - Grant role "JGM-I" on Address (level 0): read
+  - Grant role "JGM-I" on Contact (level 0): read
+  - Grant role "DGM" on Address (level 0): read
+  - Grant role "DGM" on Contact (level 0): read
+  - Grant role "DGM Finance" on Address (level 0): read
+  - Grant role "DGM Finance" on Contact (level 0): read
+  - Grant role "AGM" on Address (level 0): read
+  - Grant role "AGM" on Contact (level 0): read
+  - Grant role "Chief Store Keeper" on Address (level 0): read
+  - Grant role "Chief Store Keeper" on Contact (level 0): read
+  - Grant role "Storekeeper" on Address (level 0): read
+  - Grant role "Storekeeper" on Contact (level 0): read
+  - Grant role "Depot Cashier" on Address (level 0): read
+  - Grant role "Depot Cashier" on Contact (level 0): read
+  - Grant role "Fund Controller" on Address (level 0): read
+  - Grant role "Fund Controller" on Contact (level 0): read
+  - Grant role "AAO Bills" on Address (level 0): read
+  - Grant role "AAO Bills" on Contact (level 0): read
+  - Grant role "AAO Coordinator" on Address (level 0): read
+  - Grant role "AAO Coordinator" on Contact (level 0): read
+  - Grant role "Cash Book" on Address (level 0): read
+  - Grant role "Cash Book" on Contact (level 0): read
+  - Grant role "GL Section" on Address (level 0): read
+  - Grant role "GL Section" on Contact (level 0): read
+  - Grant role "HO Imprest" on Address (level 0): read
+  - Grant role "HO Imprest" on Contact (level 0): read
+  - Grant role "Budget Section" on Address (level 0): read
+  - Grant role "Budget Section" on Contact (level 0): read
+  - Grant role "PNC Member" on Address (level 0): read
+  - Grant role "PNC Member" on Contact (level 0): read
+  - Grant role "BoA Member" on Address (level 0): read
+  - Grant role "BoA Member" on Contact (level 0): read
+  - Grant role "Screening Committee" on Address (level 0): read
+  - Grant role "Screening Committee" on Contact (level 0): read
+  - Grant role "PRGO Committee" on Address (level 0): read
+  - Grant role "PRGO Committee" on Contact (level 0): read
+  - Grant role "MS Branch" on Address (level 0): read
+  - Grant role "MS Branch" on Contact (level 0): read
+  - Grant role "Sales Journal" on Address (level 0): read
+  - Grant role "Sales Journal" on Contact (level 0): read
+  - Grant role "Depot Accounts" on Address (level 0): read
+  - Grant role "Depot Accounts" on Contact (level 0): read
+  - Grant role "Depot Invoice Section" on Address (level 0): read
+  - Grant role "Depot Invoice Section" on Contact (level 0): read
+  - Grant role "Stores Branch Reviewer" on Address (level 0): read
+  - Grant role "Stores Branch Reviewer" on Contact (level 0): read
+  - Grant role "Stores Section Head" on Address (level 0): read
+  - Grant role "Stores Section Head" on Contact (level 0): read
+  - Grant role "URC Officer-in-Charge" on Address (level 0): read
+  - Grant role "URC Officer-in-Charge" on Contact (level 0): read
+
