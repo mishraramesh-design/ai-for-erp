@@ -1162,5 +1162,108 @@
     "reqd": 0
    }
   ]
+ },
+ {
+  "allow_edit": 0,
+  "allow_multiple": 1,
+  "anonymous": 0,
+  "apply_document_permissions": 0,
+  "button_label": "Submit",
+  "doc_type": "URC Registration",
+  "doctype": "Web Form",
+  "introduction_text": "Register your Unit Run Canteen. Enter your GSTIN, PAN and contact details. In this demonstration the one-time code is the sandbox code 123456, because no SMS gateway is connected yet.",
+  "is_standard": 0,
+  "list_columns": [],
+  "login_required": 0,
+  "module": "Custom",
+  "name": "register-as-a-urc",
+  "published": 1,
+  "route": "urc-registration",
+  "show_list": 0,
+  "success_message": "Your registration has been received and will be verified.",
+  "title": "Register as a URC",
+  "web_form_fields": [
+   {
+    "default": "",
+    "fieldname": "urc_name",
+    "fieldtype": "Data",
+    "label": "URC name",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "gstin",
+    "fieldtype": "Data",
+    "label": "GSTIN",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "pan",
+    "fieldtype": "Data",
+    "label": "PAN",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "contact_name",
+    "fieldtype": "Data",
+    "label": "Officer-in-charge",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "mobile",
+    "fieldtype": "Data",
+    "label": "Mobile number",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "email",
+    "fieldtype": "Data",
+    "label": "E-mail",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "address",
+    "fieldtype": "Small Text",
+    "label": "Address",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "nearest_depot",
+    "fieldtype": "Data",
+    "label": "Nearest depot",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "otp",
+    "fieldtype": "Data",
+    "label": "One-time code (sandbox: 123456)",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   }
+  ]
  }
 ]

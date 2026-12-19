@@ -2005,3 +2005,26 @@ QD on field "custom_demand_cycle" of Material Request
   - Create workspace "Finance Control Room" with 4 number card(s), 2 chart(s) and 4 shortcut(s)
   - Create workspace "CSD Masters Hub" with 0 number card(s), 0 chart(s) and 10 shortcut(s)
 
+## Explicit operations for 100366  (`01MA7ME9K1WP3BD3FABKM12NG3`, risk medium)
+- Requirement 100366: Integration monitor (manual A6, RFP requirement 1890): one screen listing the ten systems the RFP names, each with status, last success, last error and failure counts, plus live failure counts from the ERP's own logs. [[studio-ops]][{"op":"
+  - Create DocType "Integration Endpoint" in module Custom with 9 fields and 3 role permission(s)
+  - Create number card "Failed integration calls": Count on Integration Request
+  - Create number card "Email queue errors": Count on Email Queue
+  - Create number card "Integrations not connected": Count on Integration Endpoint
+  - Create number card "Integrations down": Count on Integration Endpoint
+  - Insert 10 starter record(s) into Integration Endpoint
+  - Create workspace "Integration Monitor" with 4 number card(s), 0 chart(s) and 4 shortcut(s)
+
+## Explicit operations for 100367  (`01MA7MFR0HV5VHM20BVRED0RFG`, risk high)
+- Requirement 100367: URC self-registration (manual L4, RFP Vol I 1890): a public registration form with a sandbox one-time code and a GSTIN/PAN duplicate check; approval by CS Directorate. [[studio-ops]][{"op":"create_doctype","name":"URC Registration","module"
+  - Create DocType "URC Registration" in module Custom with 11 fields and 2 role permission(s)
+  - Add server script "URC Registration - sandbox OTP and duplicate check" on URC Registration (before save)
+  - Create workflow "URC Registration Flow" on URC Registration: 4 states, 4 transitions
+  - Create portal web form "Register as a URC" (/urc-registration) on URC Registration with 9 field(s)
+
+## Explicit operations for 100369  (`01MA7MP2DFBVHZEG7JMX9JARQT`, risk high)
+- Requirement 100369: Second sign-in step with a sandbox one-time code, second attempt (manual L2, L5; RFP Vol I 1890 SMS service): switch two-factor sign-in on with the e-mail method and add the switch that turns the sandbox code off. Applies only to users whos
+  - Add Check field "Turn off the sandbox one-time code (use real e-mail or SMS codes)" (custom_sandbox_otp_off) to System Settings
+  - Set System Settings › enable_two_factor_auth = 1
+  - Set System Settings › two_factor_method = Email
+
