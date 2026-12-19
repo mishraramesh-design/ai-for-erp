@@ -38,7 +38,7 @@ SETTING_DOCTYPES = {
 # Settings DocTypes where only named fields may be changed: they carry the sign-in, session and site-wide rules.
 SETTING_FIELDS_ONLY = {
     "System Settings": {"session_expiry", "allow_consecutive_login_attempts", "allow_login_after_fail", "enable_password_policy",
-                        "minimum_password_score", "language", "time_zone", "enable_two_factor_auth", "two_factor_method"},
+                        "minimum_password_score", "language", "time_zone", "enable_two_factor_auth", "two_factor_method", "allowed_file_extensions"},
     "Website Settings": {"banner_html", "disable_signup", "home_page"},
 }
 SETTING_RANGES = {("System Settings", "allow_consecutive_login_attempts"): (1, 50), ("System Settings", "allow_login_after_fail"): (0, 86400),

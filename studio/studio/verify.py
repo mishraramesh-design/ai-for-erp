@@ -119,6 +119,8 @@ def verify_changeset(cs, erp) -> list[Check]:
                 if rdoc is not None:
                     add(i, "desk access / second step flags match",
                         int(rdoc.get("desk_access") or 0) == int(op.desk_access) and int(rdoc.get("two_factor_auth") or 0) == int(op.two_factor_auth))
+                    if op.home_page is not None:
+                        add(i, f"home page is {op.home_page}", (rdoc.get("home_page") or "") == op.home_page)
             elif t == "add_permission":
                 rows = erp.call_method(f"{PM}.get_permissions", {"doctype": op.doctype}) or []
                 hit = next((r for r in rows if r.get("role") == op.role and int(r.get("permlevel") or 0) == op.permlevel), None)
