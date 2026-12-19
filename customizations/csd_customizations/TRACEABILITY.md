@@ -2028,3 +2028,200 @@ QD on field "custom_demand_cycle" of Material Request
   - Set System Settings › enable_two_factor_auth = 1
   - Set System Settings › two_factor_method = Email
 
+## Explicit operations for 100370  (`01MA7P1ZCAYWT5PVAS6QSK64W0`, risk high)
+- Requirement 100370: Read access for the role home screens, part 1 of 4 (manual H01-H21): each role may read what its own home screen lists, read-only; the Masters Hub is limited to System Manager. [[studio-ops]][{"op":"add_permission","doctype":"BFA","role":"A
+  - Grant role "AGM" on BFA (level 0): read, report
+  - Grant role "AGM" on PRGO (level 0): read, report
+  - Grant role "AGM" on Budget Proposal (level 0): read, report
+  - Grant role "AGM" on Budget Reappropriation (level 0): read, report
+  - Grant role "AGM" on Fund Requisition (level 0): read, report
+  - Grant role "AGM" on Correction Request (level 0): read, report
+  - Grant role "CS Directorate" on BFA (level 0): read, report
+  - Grant role "CS Directorate" on PRGO (level 0): read, report
+  - Grant role "CS Directorate" on Budget Proposal (level 0): read, report
+  - Grant role "CS Directorate" on Budget Reappropriation (level 0): read, report
+  - Grant role "CS Directorate" on Fund Requisition (level 0): read, report
+  - Grant role "CS Directorate" on Correction Request (level 0): read, report
+  - Grant role "CS Directorate" on Fund Allocation (level 0): read, report
+  - Grant role "CS Directorate" on Version (level 0): read, report
+  - Grant role "DGM" on BFA (level 0): read, report
+  - Grant role "DGM" on PRGO (level 0): read, report
+  - Grant role "DGM" on Budget Reappropriation (level 0): read, report
+  - Grant role "DGM" on Fund Requisition (level 0): read, report
+  - Grant role "DGM" on Correction Request (level 0): read, report
+  - Grant role "DGM" on Fund Allocation (level 0): read, report
+  - Grant role "DGM" on Budget (level 0): read, report
+  - Grant role "GM" on BFA (level 0): read, report
+  - Grant role "GM" on Budget Proposal (level 0): read, report
+  - Grant role "GM" on Budget Reappropriation (level 0): read, report
+  - Grant role "GM" on Fund Requisition (level 0): read, report
+  - Grant role "GM" on Correction Request (level 0): read, report
+  - Grant role "GM" on Fund Allocation (level 0): read, report
+  - Grant role "GM" on Budget (level 0): read, report
+  - Grant role "GM" on Version (level 0): read, report
+  - Grant role "GM" on Payment Entry (level 0): read, report
+  - Grant role "GM" on Consolidated Demand (level 0): read, report
+  - Grant role "IFA" on Fund Requisition (level 0): read, report
+  - Grant role "IFA" on Budget (level 0): read, report
+  - Grant role "IFA" on Version (level 0): read, report
+  - Grant role "IFA" on Payment Entry (level 0): read, report
+  - Grant role "IFA" on PRGO Allocation Summary (level 0): read, report
+  - Grant role "IFA" on PO Extension Request (level 0): read, report
+  - Grant role "IFA" on Consolidated Demand (level 0): read, report
+  - Grant role "JGM-I" on BFA (level 0): read, report
+  - Grant role "JGM-I" on PRGO (level 0): read, report
+  - Grant role "JGM-I" on Budget Proposal (level 0): read, report
+  - Grant role "JGM-I" on Budget Reappropriation (level 0): read, report
+  - Grant role "JGM-I" on Fund Requisition (level 0): read, report
+  - Grant role "JGM-I" on Correction Request (level 0): read, report
+  - Grant role "JGM-I" on Fund Allocation (level 0): read, report
+  - Grant role "JGM-I" on Version (level 0): read, report
+  - Grant role "AAO Bills" on Purchase Invoice (level 0): read, report
+  - Grant role "AAO Bills" on Payment Entry (level 0): read, report
+  - Grant role "AAO Bills" on Bank Transaction (level 0): read, report
+  - Grant role "AAO Coordinator" on BFA (level 0): read, report
+  - Grant role "AAO Coordinator" on Supplier Invoice Submission (level 0): read, report
+  - Grant role "AAO Coordinator" on Purchase Invoice (level 0): read, report
+  - Grant role "AAO Coordinator" on Payment Entry (level 0): read, report
+  - Grant role "AAO Coordinator" on Bank Transaction (level 0): read, report
+  - Grant role "AAO Coordinator" on Fund Requisition (level 0): read, report
+
+## Explicit operations for 100371  (`01MA7P28DWN9WDQQAQ7RJ19VT0`, risk high)
+- Requirement 100371: Read access for the role home screens, part 2 of 4 (manual H01-H21): each role may read what its own home screen lists, read-only; the Masters Hub is limited to System Manager. [[studio-ops]][{"op":"add_permission","doctype":"Budget Proposa
+  - Grant role "AAO Coordinator" on Budget Proposal (level 0): read, report
+  - Grant role "Accounts Manager" on BFA (level 0): read, report
+  - Grant role "Accounts Manager" on Supplier Invoice Submission (level 0): read, report
+  - Grant role "Accounts Manager" on Budget Proposal (level 0): read, report
+  - Grant role "Accounts Manager" on Fund Allocation (level 0): read, report
+  - Grant role "Accounts Manager" on Budget Reappropriation (level 0): read, report
+  - Grant role "Accounts Manager" on Fund Requisition (level 0): read, report
+  - Grant role "Accounts Manager" on Correction Request (level 0): read, report
+  - Grant role "Accounts Manager" on Imprest Consolidation (level 0): read, report
+  - Grant role "Fund Controller" on Supplier Invoice Submission (level 0): read, report
+  - Grant role "Fund Controller" on Purchase Invoice (level 0): read, report
+  - Grant role "Fund Controller" on Payment Entry (level 0): read, report
+  - Grant role "Fund Controller" on Bank Transaction (level 0): read, report
+  - Grant role "Fund Controller" on Budget Proposal (level 0): read, report
+  - Grant role "Fund Controller" on Budget Reappropriation (level 0): read, report
+  - Grant role "Fund Controller" on Correction Request (level 0): read, report
+  - Grant role "Fund Controller" on Budget (level 0): read, report
+  - Grant role "Fund Controller" on Journal Entry (level 0): read, report
+  - Grant role "BoA Member" on PNC Meeting (level 0): read, report
+  - Grant role "BoA Member" on PNC Decision (level 0): read, report
+  - Grant role "BoA Member" on Supplier Quotation (level 0): read, report
+  - Grant role "BoA Member" on Quality Inspection (level 0): read, report
+  - Grant role "BoA Member" on Quality Inspection Template (level 0): read, report
+  - Grant role "BoA Member" on Item (level 0): read, report
+  - Grant role "PNC Member" on BoA Meeting (level 0): read, report
+  - Grant role "PNC Member" on PNC Decision (level 0): read, report
+  - Grant role "PNC Member" on Supplier Quotation (level 0): read, report
+  - Grant role "PNC Member" on Product Introduction Request (level 0): read, report
+  - Grant role "PNC Member" on Quality Inspection (level 0): read, report
+  - Grant role "PNC Member" on Quality Inspection Template (level 0): read, report
+  - Grant role "PNC Member" on Item (level 0): read, report
+  - Grant role "Stores Section Head" on PNC Decision (level 0): read, report
+  - Grant role "Stores Section Head" on Supplier Quotation (level 0): read, report
+  - Grant role "Stores Section Head" on Consolidated Demand (level 0): read, report
+  - Grant role "Stores Section Head" on Quality Inspection (level 0): read, report
+  - Grant role "Stores Section Head" on Quality Inspection Template (level 0): read, report
+  - Grant role "Stores Section Head" on Item (level 0): read, report
+  - Grant role "Budget Section" on Fund Requisition (level 0): read, report
+  - Grant role "Budget Section" on Correction Request (level 0): read, report
+  - Grant role "Budget Section" on Budget (level 0): read, report
+  - Grant role "Cash Book" on Budget Proposal (level 0): read, report
+  - Grant role "Cash Book" on Fund Allocation (level 0): read, report
+  - Grant role "Cash Book" on Budget Reappropriation (level 0): read, report
+  - Grant role "Cash Book" on Fund Requisition (level 0): read, report
+  - Grant role "Cash Book" on Budget (level 0): read, report
+  - Grant role "Cash Book" on Journal Entry (level 0): read, report
+  - Grant role "Cash Book" on Payment Entry (level 0): read, report
+  - Grant role "Cash Book" on Bank Transaction (level 0): read, report
+  - Grant role "DGM Finance" on Fund Allocation (level 0): read, report
+  - Grant role "DGM Finance" on Fund Requisition (level 0): read, report
+  - Grant role "DGM Finance" on Correction Request (level 0): read, report
+  - Grant role "DGM Finance" on Budget (level 0): read, report
+  - Grant role "DGM Finance" on BFA (level 0): read, report
+  - Grant role "DGM Finance" on Payment Entry (level 0): read, report
+  - Grant role "HO Imprest" on Budget Proposal (level 0): read, report
+
+## Explicit operations for 100372  (`01MA7P2HEWF0BWRBNTF6NVTT3M`, risk high)
+- Requirement 100372: Read access for the role home screens, part 3 of 4 (manual H01-H21): each role may read what its own home screen lists, read-only; the Masters Hub is limited to System Manager. [[studio-ops]][{"op":"add_permission","doctype":"Fund Allocatio
+  - Grant role "HO Imprest" on Fund Allocation (level 0): read, report
+  - Grant role "HO Imprest" on Budget Reappropriation (level 0): read, report
+  - Grant role "HO Imprest" on Correction Request (level 0): read, report
+  - Grant role "HO Imprest" on Budget (level 0): read, report
+  - Grant role "HO Imprest" on Journal Entry (level 0): read, report
+  - Grant role "HO Imprest" on Payment Entry (level 0): read, report
+  - Grant role "HO Imprest" on Bank Transaction (level 0): read, report
+  - Grant role "Depot Cashier" on Imprest Consolidation (level 0): read, report
+  - Grant role "Depot Cashier" on Journal Entry (level 0): read, report
+  - Grant role "Depot Cashier" on Payment Entry (level 0): read, report
+  - Grant role "Depot Cashier" on Bank Transaction (level 0): read, report
+  - Grant role "Depot Accounts" on Purchase Invoice (level 0): read, report
+  - Grant role "Depot Accounts" on Payment Entry (level 0): read, report
+  - Grant role "Depot Invoice Section" on Supplier Invoice Submission (level 0): read, report
+  - Grant role "Depot Invoice Section" on BFA (level 0): read, report
+  - Grant role "Depot Invoice Section" on Purchase Invoice (level 0): read, report
+  - Grant role "Depot Invoice Section" on Payment Entry (level 0): read, report
+  - Grant role "Depot Invoice Section" on Material Request (level 0): read, report
+  - Grant role "Depot Manager" on Supplier Invoice Submission (level 0): read, report
+  - Grant role "Depot Manager" on BFA (level 0): read, report
+  - Grant role "Depot Manager" on Purchase Invoice (level 0): read, report
+  - Grant role "Depot Manager" on Payment Entry (level 0): read, report
+  - Grant role "Depot Manager" on Purchase Receipt (level 0): read, report
+  - Grant role "Depot Manager" on Quality Inspection (level 0): read, report
+  - Grant role "Depot Manager" on Stock Entry (level 0): read, report
+  - Grant role "Depot Manager" on Stock Ledger Entry (level 0): read, report
+  - Grant role "Regional Manager" on Material Request (level 0): read, report
+  - Grant role "Auditor" on PRGO (level 0): read, report
+  - Grant role "Auditor" on Budget Proposal (level 0): read, report
+  - Grant role "Auditor" on Fund Allocation (level 0): read, report
+  - Grant role "Auditor" on Correction Request (level 0): read, report
+  - Grant role "CDA" on PRGO (level 0): read, report
+  - Grant role "CDA" on Budget Proposal (level 0): read, report
+  - Grant role "CDA" on Fund Allocation (level 0): read, report
+  - Grant role "CDA" on Correction Request (level 0): read, report
+  - Grant role "CDA" on Version (level 0): read, report
+  - Grant role "CDA" on BFA (level 0): read, report
+  - Grant role "CDA" on Fund Requisition (level 0): read, report
+  - Grant role "CDA" on Payment Entry (level 0): read, report
+  - Grant role "PRGO Committee" on PRGO Allocation Summary (level 0): read, report
+  - Grant role "PRGO Committee" on PO Extension Request (level 0): read, report
+  - Grant role "PRGO Committee" on Consolidated Demand (level 0): read, report
+  - Grant role "Purchase Manager" on PRGO (level 0): read, report
+  - Grant role "Purchase Manager" on PRGO Allocation Summary (level 0): read, report
+  - Grant role "Purchase Manager" on PO Extension Request (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on PRGO (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on Consolidated Demand (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on Product Introduction Request (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on Quality Inspection (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on Quality Inspection Template (level 0): read, report
+  - Grant role "Stores Branch Reviewer" on Item (level 0): read, report
+  - Grant role "Quality Manager" on Product Introduction Request (level 0): read, report
+  - Grant role "Quality Manager" on Item (level 0): read, report
+  - Grant role "Screening Committee" on Item (level 0): read, report
+  - Grant role "Chief Store Keeper" on Stock Ledger Entry (level 0): read, report
+
+## Explicit operations for 100373  (`01MA7P2TGWRK9799J1Z63PF559`, risk high)
+- Requirement 100373: Read access for the role home screens, part 4 of 4 (manual H01-H21): each role may read what its own home screen lists, read-only; the Masters Hub is limited to System Manager. [[studio-ops]][{"op":"add_permission","doctype":"Quality Inspec
+  - Grant role "Storekeeper" on Quality Inspection (level 0): read, report
+  - Grant role "Storekeeper" on Stock Ledger Entry (level 0): read, report
+  - Grant role "Depot User" on Gate Entry (level 0): read, report
+  - Grant role "Depot User" on Purchase Receipt (level 0): read, report
+  - Grant role "Depot User" on Quality Inspection (level 0): read, report
+  - Grant role "Depot User" on Stock Entry (level 0): read, report
+  - Grant role "Depot User" on Stock Ledger Entry (level 0): read, report
+  - Create workspace "CSD Masters Hub" with 0 number card(s), 0 chart(s) and 10 shortcut(s)
+
+## Explicit operations for 100374  (`01MA7PM8AT174VWJQ6P8K48VG8`, risk high)
+- Requirement 100374: URC administration home and audit reads (manual H18, H19): CS Directorate and AGM Secretariat get their own home for URC registrations and loans; CDA and Auditor can read imprest consolidations. [[studio-ops]][{"op":"add_permission","doctyp
+  - Grant role "CS Directorate" on URC Loan Request (level 0): read, report
+  - Grant role "AGM Secretariat" on URC Loan Request (level 0): read, report
+  - Grant role "CDA" on Imprest Consolidation (level 0): read, report
+  - Grant role "Auditor" on Imprest Consolidation (level 0): read, report
+  - Create workspace "URC Administration Home" with 0 number card(s), 0 chart(s) and 3 shortcut(s)
+
+## Explicit operations for 100375  (`01MA7PSSYXAXV3954GR8V62RKC`, risk low)
+- Requirement 100375: URC administration home moved to the Custom module so AGM Secretariat can see it (manual H18). [[studio-ops]][{"op":"create_workspace","title":"URC Administration Home","module":"Custom","roles":["CS Directorate","AGM Secretariat","System M
+  - Create workspace "URC Administration Home" with 0 number card(s), 0 chart(s) and 3 shortcut(s)
+
