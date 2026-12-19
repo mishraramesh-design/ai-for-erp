@@ -4260,6 +4260,26 @@
    "risk": "low",
    "session": "59daf659ff65",
    "title": "Explicit operations for 100375"
+  },
+  {
+   "change_set": "01MA7RQ15GKGKPPYWNWBW1DWA0",
+   "created_by": "run:4d4f858b4e1b",
+   "operations": [
+    "Create role \"IFA\"",
+    "Create role \"GM\"",
+    "Create role \"DGM\"",
+    "Create role \"JGM-I\"",
+    "Create role \"Supplier\"",
+    "Create role \"URC Demand User\"",
+    "Create role \"CSD Portal User\"",
+    "Create role \"URC Officer-in-Charge\""
+   ],
+   "requirements": [
+    100376
+   ],
+   "risk": "low",
+   "session": "4d4f858b4e1b",
+   "title": "Explicit operations for 100376"
   }
  ]
 }

@@ -2225,3 +2225,14 @@ QD on field "custom_demand_cycle" of Material Request
 - Requirement 100375: URC administration home moved to the Custom module so AGM Secretariat can see it (manual H18). [[studio-ops]][{"op":"create_workspace","title":"URC Administration Home","module":"Custom","roles":["CS Directorate","AGM Secretariat","System M
   - Create workspace "URC Administration Home" with 0 number card(s), 0 chart(s) and 3 shortcut(s)
 
+## Explicit operations for 100376  (`01MA7RQ15GKGKPPYWNWBW1DWA0`, risk low)
+- Requirement 100376: Role access flags (manual L2, L5, H01): IFA, GM, DGM, JGM-I and Supplier sign in with the second step; Supplier and the URC portal roles are portal-only. [[studio-ops]][{"op":"create_role","role_name":"IFA","desk_access":true,"two_factor_au
+  - Create role "IFA"
+  - Create role "GM"
+  - Create role "DGM"
+  - Create role "JGM-I"
+  - Create role "Supplier"
+  - Create role "URC Demand User"
+  - Create role "CSD Portal User"
+  - Create role "URC Officer-in-Charge"
+
