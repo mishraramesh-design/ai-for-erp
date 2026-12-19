@@ -338,5 +338,10 @@
   "doctype": "Workflow State",
   "name": "Allocated",
   "workflow_state_name": "Allocated"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Under Verification",
+  "workflow_state_name": "Under Verification"
  }
 ]

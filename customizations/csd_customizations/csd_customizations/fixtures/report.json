@@ -724,5 +724,31 @@
     "role": "Cash Book"
    }
   ]
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [], \"fields\": [[\"financial_year\", \"Budget Proposal\"], [\"cost_center\", \"Budget Proposal\"], [\"version\", \"Budget Proposal\"], [\"proposed_amount\", \"Budget Proposal\"], [\"workflow_state\", \"Budget Proposal\"]], \"order_by\": \"`tabBudget Proposal`.`cost_center` asc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "Budget Consolidation",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Budget Consolidation",
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "DGM"
+   },
+   {
+    "role": "DGM Finance"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "GM"
+   }
+  ]
  }
 ]

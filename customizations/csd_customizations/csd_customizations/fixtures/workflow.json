@@ -1938,7 +1938,12 @@
     "state": "IFA Review"
    },
    {
-    "allow_edit": "IFA",
+    "allow_edit": "GM",
+    "doc_status": "0",
+    "state": "IFA Concurred"
+   },
+   {
+    "allow_edit": "GM",
     "doc_status": "0",
     "state": "Approved"
    },
@@ -1978,10 +1983,10 @@
     "state": "DGM Review"
    },
    {
-    "action": "Approve Budget",
+    "action": "Concur",
     "allow_self_approval": 1,
     "allowed": "IFA",
-    "next_state": "Approved",
+    "next_state": "IFA Concurred",
     "state": "IFA Review"
    },
    {
@@ -1990,6 +1995,20 @@
     "allowed": "IFA",
     "next_state": "Returned",
     "state": "IFA Review"
+   },
+   {
+    "action": "Approve Budget (MoD)",
+    "allow_self_approval": 1,
+    "allowed": "GM",
+    "next_state": "Approved",
+    "state": "IFA Concurred"
+   },
+   {
+    "action": "Return",
+    "allow_self_approval": 1,
+    "allowed": "GM",
+    "next_state": "Returned",
+    "state": "IFA Concurred"
    }
   ],
   "workflow_name": "Budget Proposal Approval",
@@ -2375,6 +2394,130 @@
    }
   ],
   "workflow_name": "Fund Allocation Approval",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Imprest Consolidation",
+  "is_active": 1,
+  "name": "Imprest Consolidation Flow",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "HO Imprest",
+    "doc_status": "0",
+    "state": "Prepared"
+   },
+   {
+    "allow_edit": "Fund Controller",
+    "doc_status": "0",
+    "state": "Fund Controller Review"
+   },
+   {
+    "allow_edit": "Cash Book",
+    "doc_status": "0",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "Cash Book",
+    "doc_status": "0",
+    "state": "Disbursed"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Send to Fund Controller",
+    "allow_self_approval": 1,
+    "allowed": "HO Imprest",
+    "next_state": "Fund Controller Review",
+    "state": "Prepared"
+   },
+   {
+    "action": "Approve Disbursement",
+    "allow_self_approval": 1,
+    "allowed": "Fund Controller",
+    "next_state": "Approved",
+    "state": "Fund Controller Review"
+   },
+   {
+    "action": "Return",
+    "allow_self_approval": 1,
+    "allowed": "Fund Controller",
+    "next_state": "Prepared",
+    "state": "Fund Controller Review"
+   },
+   {
+    "action": "Mark Disbursed",
+    "allow_self_approval": 1,
+    "allowed": "Cash Book",
+    "next_state": "Disbursed",
+    "state": "Approved"
+   }
+  ],
+  "workflow_name": "Imprest Consolidation Flow",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Supplier Registration",
+  "is_active": 1,
+  "name": "Supplier Registration Flow",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Purchase Manager",
+    "doc_status": "0",
+    "state": "Submitted"
+   },
+   {
+    "allow_edit": "Purchase Manager",
+    "doc_status": "0",
+    "state": "Under Verification"
+   },
+   {
+    "allow_edit": "Purchase Manager",
+    "doc_status": "0",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "Purchase Manager",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Start Verification",
+    "allow_self_approval": 1,
+    "allowed": "Purchase Manager",
+    "next_state": "Under Verification",
+    "state": "Submitted"
+   },
+   {
+    "action": "Approve Registration",
+    "allow_self_approval": 1,
+    "allowed": "Purchase Manager",
+    "next_state": "Approved",
+    "state": "Under Verification"
+   },
+   {
+    "action": "Reject Registration",
+    "allow_self_approval": 1,
+    "allowed": "Purchase Manager",
+    "next_state": "Rejected",
+    "state": "Under Verification"
+   },
+   {
+    "action": "Reject Registration",
+    "allow_self_approval": 1,
+    "allowed": "Purchase Manager",
+    "next_state": "Rejected",
+    "state": "Submitted"
+   }
+  ],
+  "workflow_name": "Supplier Registration Flow",
   "workflow_state_field": "workflow_state"
  }
 ]

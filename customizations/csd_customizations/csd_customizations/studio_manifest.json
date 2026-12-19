@@ -3813,6 +3813,59 @@
    "risk": "medium",
    "session": "5b568b3cf87b",
    "title": "Explicit operations for 100354"
+  },
+  {
+   "change_set": "01MA7ESNAS9FNBVEQRA6VP6HX0",
+   "created_by": "run:8c8fdf289963",
+   "operations": [
+    "Create child table \"Imprest Consolidation Line\" in module Custom with 3 fields",
+    "Create DocType \"Imprest Consolidation\" in module Custom with 4 fields and 3 role permission(s)",
+    "Add server script \"Imprest Consolidation - total and disbursement\" on Imprest Consolidation (before save)",
+    "Create workflow \"Budget Proposal Approval\" on Budget Proposal: 6 states, 8 transitions",
+    "Create workflow \"Imprest Consolidation Flow\" on Imprest Consolidation: 4 states, 4 transitions",
+    "Create report \"Budget Consolidation\" on Budget Proposal with 5 columns"
+   ],
+   "requirements": [
+    100356
+   ],
+   "risk": "high",
+   "session": "8c8fdf289963",
+   "title": "Explicit operations for 100356"
+  },
+  {
+   "change_set": "01MA7EWKBGAY366JVHH9RTPGND",
+   "created_by": "run:103a18d36be6",
+   "operations": [
+    "Create workspace \"Supplier Home\" with 0 number card(s), 0 chart(s) and 6 shortcut(s)",
+    "Create workspace \"URC Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s)",
+    "Create workspace \"Depot Invoice Home\" with 0 number card(s), 0 chart(s) and 4 shortcut(s)",
+    "Create workspace \"Cash and Imprest Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s)",
+    "Create workspace \"Directorate and Audit Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s)",
+    "Create workspace \"My Tasks\" with 0 number card(s), 0 chart(s) and 3 shortcut(s)",
+    "Create workspace \"Document Library\" with 0 number card(s), 0 chart(s) and 2 shortcut(s)"
+   ],
+   "requirements": [
+    100357
+   ],
+   "risk": "low",
+   "session": "103a18d36be6",
+   "title": "Explicit operations for 100357"
+  },
+  {
+   "change_set": "01MA7EYWPRAKT1DRHRQNTWPK3Y",
+   "created_by": "run:21c76352252a",
+   "operations": [
+    "Create DocType \"Supplier Registration\" in module Custom with 17 fields and 3 role permission(s)",
+    "Add server script \"Supplier Registration - verification and fee\" on Supplier Registration (before save)",
+    "Create workflow \"Supplier Registration Flow\" on Supplier Registration: 4 states, 4 transitions",
+    "Create portal web form \"Register as a supplier\" (/supplier-registration) on Supplier Registration with 12 field(s)"
+   ],
+   "requirements": [
+    100358
+   ],
+   "risk": "high",
+   "session": "21c76352252a",
+   "title": "Explicit operations for 100358"
   }
  ]
 }
