@@ -403,3 +403,11 @@ def test_create_role_access_flags():
     assert default.desk_access and not default.two_factor_auth
     portal = CreateRole(role_name="Portal Role", desk_access=False, two_factor_auth=True)
     assert not portal.desk_access and portal.two_factor_auth
+
+
+def test_create_role_home_page_and_file_extension_setting():
+    from studio.spec import CreateRole
+    from studio.validators import SETTING_FIELDS_ONLY
+    assert CreateRole(role_name="X", home_page="/supplier-home").home_page == "/supplier-home"
+    assert CreateRole(role_name="Y").home_page is None
+    assert "allowed_file_extensions" in SETTING_FIELDS_ONLY["System Settings"]

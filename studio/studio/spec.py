@@ -113,6 +113,7 @@ class CreateRole(_Op):
     role_name: str
     desk_access: bool = True          # False = portal-only role (no /app)
     two_factor_auth: bool = False     # True = users with this role sign in with a second step
+    home_page: Optional[str] = None   # page the role lands on after sign-in, e.g. /supplier-home
 
 
 class AddPermission(_Op):

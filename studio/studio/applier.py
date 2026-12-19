@@ -74,10 +74,13 @@ class Applier:
                 for f, v in (("desk_access", int(op.desk_access)), ("two_factor_auth", int(op.two_factor_auth))):
                     if int(cur.get(f) or 0) != v:
                         self.erp.set_value("Role", op.role_name, f, v)
+                if op.home_page is not None and (cur.get("home_page") or "") != op.home_page:
+                    self.erp.set_value("Role", op.role_name, "home_page", op.home_page)
                 step["status"], step["note"] = "skipped", "role already existed (access flags set)"
             else:
                 doc = self.erp.insert("Role", {"doctype": "Role", "role_name": op.role_name, "desk_access": int(op.desk_access),
-                                               "two_factor_auth": int(op.two_factor_auth)})
+                                               "two_factor_auth": int(op.two_factor_auth),
+                                               **({"home_page": op.home_page} if op.home_page else {})})
                 step["created"].append(["Role", doc.get("name") or op.role_name])
                 self._grant_to_self(op.role_name, step)
         elif t == "add_permission":
