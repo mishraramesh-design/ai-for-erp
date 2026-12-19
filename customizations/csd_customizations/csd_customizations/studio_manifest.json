@@ -3933,6 +3933,32 @@
    "risk": "medium",
    "session": "0d25e7f53437",
    "title": "Explicit operations for 100364"
+  },
+  {
+   "change_set": "01MA7K46KC96W400EY8RVG5SNV",
+   "created_by": "run:3d32e3ebd9bc",
+   "operations": [
+    "Create workspace \"Storekeeper Home\" with 0 number card(s), 0 chart(s) and 6 shortcut(s)",
+    "Create workspace \"PRGO and Allocation Home\" with 0 number card(s), 0 chart(s) and 6 shortcut(s)",
+    "Create workspace \"Screening and Products Home\" with 0 number card(s), 0 chart(s) and 4 shortcut(s)",
+    "Create workspace \"Board Meetings Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s)",
+    "Create workspace \"Budget and Cash Home\" with 0 number card(s), 0 chart(s) and 6 shortcut(s)",
+    "Create workspace \"Bills and Payments Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s)",
+    "Create workspace \"Approver Home\" with 0 number card(s), 0 chart(s) and 6 shortcut(s)",
+    "Create workspace \"Supplier Home\" with 0 number card(s), 0 chart(s) and 6 shortcut(s)",
+    "Create workspace \"URC Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s)",
+    "Create workspace \"Depot Invoice Home\" with 0 number card(s), 0 chart(s) and 4 shortcut(s)",
+    "Create workspace \"Cash and Imprest Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s)",
+    "Create workspace \"Directorate and Audit Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s)",
+    "Create workspace \"Finance Control Room\" with 4 number card(s), 2 chart(s) and 4 shortcut(s)",
+    "Create workspace \"CSD Masters Hub\" with 0 number card(s), 0 chart(s) and 10 shortcut(s)"
+   ],
+   "requirements": [
+    100365
+   ],
+   "risk": "low",
+   "session": "3d32e3ebd9bc",
+   "title": "Explicit operations for 100365"
   }
  ]
 }
