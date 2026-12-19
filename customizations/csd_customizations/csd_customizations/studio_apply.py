@@ -3679,6 +3679,1766 @@ PERMISSIONS = [
    "read"
   ],
   "role": "Supplier"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AGM"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "Version",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "Budget",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Budget",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Version",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Consolidated Demand",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "GM"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Budget",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Version",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "PRGO Allocation Summary",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "PO Extension Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Consolidated Demand",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Version",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "JGM-I"
+ },
+ {
+  "doctype": "Purchase Invoice",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "Bank Transaction",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Bills"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Supplier Invoice Submission",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Purchase Invoice",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Bank Transaction",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AAO Coordinator"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Supplier Invoice Submission",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Imprest Consolidation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Supplier Invoice Submission",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Purchase Invoice",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Bank Transaction",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Budget",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "Journal Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Fund Controller"
+ },
+ {
+  "doctype": "PNC Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "PNC Decision",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Supplier Quotation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Quality Inspection Template",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "Item",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "BoA Member"
+ },
+ {
+  "doctype": "BoA Meeting",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "PNC Decision",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Supplier Quotation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Quality Inspection Template",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "Item",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PNC Member"
+ },
+ {
+  "doctype": "PNC Decision",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Supplier Quotation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Consolidated Demand",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Quality Inspection Template",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Item",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Section Head"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Budget",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Budget Section"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Budget",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Journal Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Bank Transaction",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Cash Book"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Budget",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "DGM Finance"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Budget Reappropriation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Budget",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Journal Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Bank Transaction",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "HO Imprest"
+ },
+ {
+  "doctype": "Imprest Consolidation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Journal Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Bank Transaction",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Cashier"
+ },
+ {
+  "doctype": "Purchase Invoice",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Supplier Invoice Submission",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Purchase Invoice",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Material Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Supplier Invoice Submission",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Purchase Invoice",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Purchase Receipt",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Stock Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Stock Ledger Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Material Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Regional Manager"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Auditor"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Auditor"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Auditor"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Auditor"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Fund Allocation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Correction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Version",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "BFA",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Fund Requisition",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Payment Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "PRGO Allocation Summary",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "PO Extension Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "Consolidated Demand",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "PRGO Committee"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "PRGO Allocation Summary",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "PO Extension Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "PRGO",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Consolidated Demand",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Quality Inspection Template",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Item",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Product Introduction Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Quality Manager"
+ },
+ {
+  "doctype": "Item",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Quality Manager"
+ },
+ {
+  "doctype": "Item",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Stock Ledger Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Stock Ledger Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Gate Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot User"
+ },
+ {
+  "doctype": "Purchase Receipt",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot User"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot User"
+ },
+ {
+  "doctype": "Stock Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot User"
+ },
+ {
+  "doctype": "Stock Ledger Entry",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot User"
+ },
+ {
+  "doctype": "URC Loan Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CS Directorate"
+ },
+ {
+  "doctype": "URC Loan Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "AGM Secretariat"
+ },
+ {
+  "doctype": "Imprest Consolidation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "CDA"
+ },
+ {
+  "doctype": "Imprest Consolidation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Auditor"
  }
 ]
 

@@ -354,16 +354,7 @@
   "public": 1,
   "roles": [
    {
-    "role": "Purchase Manager"
-   },
-   {
-    "role": "Stores Section Head"
-   },
-   {
-    "role": "Accounts Manager"
-   },
-   {
-    "role": "Item Manager"
+    "role": "System Manager"
    }
   ],
   "shortcuts": [
@@ -1377,5 +1368,48 @@
    }
   ],
   "title": "Integration Monitor"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>URC Administration Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"URC registrations\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New URC registration\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"URC loan requests\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "URC Administration Home",
+  "module": "Custom",
+  "name": "URC Administration Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [
+   {
+    "role": "CS Directorate"
+   },
+   {
+    "role": "AGM Secretariat"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "URC registrations",
+    "link_to": "URC Registration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "New URC registration",
+    "link_to": "URC Registration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "URC loan requests",
+    "link_to": "URC Loan Request",
+    "type": "DocType"
+   }
+  ],
+  "title": "URC Administration Home"
  }
 ]
