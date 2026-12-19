@@ -3866,6 +3866,73 @@
    "risk": "high",
    "session": "21c76352252a",
    "title": "Explicit operations for 100358"
+  },
+  {
+   "change_set": "01MA7GA86GFBWG90V4K9T2VZTG",
+   "created_by": "run:eb0160698bf2",
+   "operations": [
+    "Grant role \"Supplier\" on Purchase Order (level 0): read, report, export, print, email"
+   ],
+   "requirements": [
+    100359
+   ],
+   "risk": "high",
+   "session": "eb0160698bf2",
+   "title": "Explicit operations for 100359"
+  },
+  {
+   "change_set": "01MA7GF2S0WMGW5AWE8VYSVHNC",
+   "created_by": "run:3eafb5a6543d",
+   "operations": [
+    "Create portal web form \"Register as a supplier\" (/supplier-registration) on Supplier Registration with 11 field(s)"
+   ],
+   "requirements": [
+    100360
+   ],
+   "risk": "high",
+   "session": "3eafb5a6543d",
+   "title": "Explicit operations for 100360"
+  },
+  {
+   "change_set": "01MA7H1Y7TKCYY4CNQ3K79617K",
+   "created_by": "run:9fc8816a9ca2",
+   "operations": [
+    "Create portal web form \"Register as a supplier\" (/supplier-registration) on Supplier Registration with 11 field(s)"
+   ],
+   "requirements": [
+    100362
+   ],
+   "risk": "high",
+   "session": "9fc8816a9ca2",
+   "title": "Explicit operations for 100362"
+  },
+  {
+   "change_set": "01MA7HAAP3MX91VPZ1X60J9CAC",
+   "created_by": "run:cad46a6191c6",
+   "operations": [
+    "Create DocType \"Depot Demand Validation\" in module Custom with 8 fields and 3 role permission(s)",
+    "Add server script \"Depot demand validation rules\" on Depot Demand Validation (before save)",
+    "Create workflow \"Depot Demand Validation Flow\" on Depot Demand Validation: 4 states, 5 transitions"
+   ],
+   "requirements": [
+    100363
+   ],
+   "risk": "high",
+   "session": "cad46a6191c6",
+   "title": "Explicit operations for 100363"
+  },
+  {
+   "change_set": "01MA7HJJZBHPDRFP9G9GV428J5",
+   "created_by": "run:0d25e7f53437",
+   "operations": [
+    "Insert 1 starter record(s) into Help Article"
+   ],
+   "requirements": [
+    100364
+   ],
+   "risk": "medium",
+   "session": "0d25e7f53437",
+   "title": "Explicit operations for 100364"
   }
  ]
 }

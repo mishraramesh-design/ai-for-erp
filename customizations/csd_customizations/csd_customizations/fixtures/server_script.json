@@ -613,5 +613,14 @@
   "reference_doctype": "Supplier Registration",
   "script": "if doc.workflow_state == 'Approved':\n    if not (doc.gstin_verified and doc.pan_verified and doc.documents_verified):\n        frappe.throw('Tick GSTIN, PAN and documents as verified before approving this registration.')\nif doc.workflow_state in ('Under Verification', 'Approved') and not doc.fee_reference:\n    frappe.throw('The registration fee payment reference is missing.')\nif doc.workflow_state == 'Rejected' and not doc.verifier_remarks:\n    frappe.throw('Enter the reason for rejecting this registration.')\nif doc.gstin and len(doc.gstin) != 15:\n    frappe.throw('GSTIN must be 15 characters.')",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Depot demand validation rules",
+  "reference_doctype": "Depot Demand Validation",
+  "script": "doc.variance = (doc.validated_qty or 0) - (doc.demanded_qty or 0)\nif doc.workflow_state == 'Forwarded to RM':\n    if not doc.signature_checked:\n        frappe.throw('Confirm that the depot manager signature was checked before forwarding to the Regional Manager.')\n    if not doc.validated_qty:\n        frappe.throw('Enter the validated quantity before forwarding to the Regional Manager.')\nif doc.workflow_state == 'Returned for Correction' and not doc.return_reason:\n    frappe.throw('Enter the reason for returning this demand for correction.')",
+  "script_type": "DocType Event"
  }
 ]

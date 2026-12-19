@@ -343,5 +343,25 @@
   "doctype": "Workflow State",
   "name": "Under Verification",
   "workflow_state_name": "Under Verification"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Received",
+  "workflow_state_name": "Received"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Validated",
+  "workflow_state_name": "Validated"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Returned for Correction",
+  "workflow_state_name": "Returned for Correction"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Forwarded to RM",
+  "workflow_state_name": "Forwarded to RM"
  }
 ]
