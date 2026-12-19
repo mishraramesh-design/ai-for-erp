@@ -3,234 +3,280 @@
   "desk_access": 1,
   "doctype": "Role",
   "name": "Branch User",
-  "role_name": "Branch User"
+  "role_name": "Branch User",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "HR Reviewer",
-  "role_name": "HR Reviewer"
+  "role_name": "HR Reviewer",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Department Head",
-  "role_name": "Department Head"
+  "role_name": "Department Head",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "AGM Secretariat",
-  "role_name": "AGM Secretariat"
+  "role_name": "AGM Secretariat",
+  "two_factor_auth": 0
  },
  {
-  "desk_access": 1,
+  "desk_access": 0,
   "doctype": "Role",
   "name": "CSD Portal User",
-  "role_name": "CSD Portal User"
+  "role_name": "CSD Portal User",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Depot User",
-  "role_name": "Depot User"
+  "role_name": "Depot User",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Depot Manager",
-  "role_name": "Depot Manager"
+  "role_name": "Depot Manager",
+  "two_factor_auth": 0
  },
  {
-  "desk_access": 1,
+  "desk_access": 0,
   "doctype": "Role",
   "name": "URC Demand User",
-  "role_name": "URC Demand User"
+  "role_name": "URC Demand User",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "LIF Reviewer",
-  "role_name": "LIF Reviewer"
+  "role_name": "LIF Reviewer",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "CS Directorate",
-  "role_name": "CS Directorate"
+  "role_name": "CS Directorate",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Regional Manager",
-  "role_name": "Regional Manager"
+  "role_name": "Regional Manager",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "IFA",
-  "role_name": "IFA"
+  "role_name": "IFA",
+  "two_factor_auth": 1
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "CDA",
-  "role_name": "CDA"
+  "role_name": "CDA",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "GM",
-  "role_name": "GM"
+  "role_name": "GM",
+  "two_factor_auth": 1
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "JGM-I",
-  "role_name": "JGM-I"
+  "role_name": "JGM-I",
+  "two_factor_auth": 1
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "DGM",
-  "role_name": "DGM"
+  "role_name": "DGM",
+  "two_factor_auth": 1
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "DGM Finance",
-  "role_name": "DGM Finance"
+  "role_name": "DGM Finance",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "AGM",
-  "role_name": "AGM"
+  "role_name": "AGM",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Chief Store Keeper",
-  "role_name": "Chief Store Keeper"
+  "role_name": "Chief Store Keeper",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Storekeeper",
-  "role_name": "Storekeeper"
+  "role_name": "Storekeeper",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Depot Cashier",
-  "role_name": "Depot Cashier"
+  "role_name": "Depot Cashier",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Fund Controller",
-  "role_name": "Fund Controller"
+  "role_name": "Fund Controller",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "AAO Bills",
-  "role_name": "AAO Bills"
+  "role_name": "AAO Bills",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "AAO Coordinator",
-  "role_name": "AAO Coordinator"
+  "role_name": "AAO Coordinator",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Cash Book",
-  "role_name": "Cash Book"
+  "role_name": "Cash Book",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "GL Section",
-  "role_name": "GL Section"
+  "role_name": "GL Section",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "HO Imprest",
-  "role_name": "HO Imprest"
+  "role_name": "HO Imprest",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Budget Section",
-  "role_name": "Budget Section"
+  "role_name": "Budget Section",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "PNC Member",
-  "role_name": "PNC Member"
+  "role_name": "PNC Member",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "BoA Member",
-  "role_name": "BoA Member"
+  "role_name": "BoA Member",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Screening Committee",
-  "role_name": "Screening Committee"
+  "role_name": "Screening Committee",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "PRGO Committee",
-  "role_name": "PRGO Committee"
+  "role_name": "PRGO Committee",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "MS Branch",
-  "role_name": "MS Branch"
+  "role_name": "MS Branch",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Sales Journal",
-  "role_name": "Sales Journal"
+  "role_name": "Sales Journal",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Depot Accounts",
-  "role_name": "Depot Accounts"
+  "role_name": "Depot Accounts",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Depot Invoice Section",
-  "role_name": "Depot Invoice Section"
+  "role_name": "Depot Invoice Section",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Stores Branch Reviewer",
-  "role_name": "Stores Branch Reviewer"
+  "role_name": "Stores Branch Reviewer",
+  "two_factor_auth": 0
  },
  {
   "desk_access": 1,
   "doctype": "Role",
   "name": "Stores Section Head",
-  "role_name": "Stores Section Head"
+  "role_name": "Stores Section Head",
+  "two_factor_auth": 0
  },
  {
-  "desk_access": 1,
+  "desk_access": 0,
   "doctype": "Role",
   "name": "URC Officer-in-Charge",
-  "role_name": "URC Officer-in-Charge"
+  "role_name": "URC Officer-in-Charge",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 0,
+  "doctype": "Role",
+  "name": "Supplier",
+  "role_name": "Supplier",
+  "two_factor_auth": 1
  }
 ]
