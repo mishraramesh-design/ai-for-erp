@@ -223,5 +223,165 @@
   "doctype": "Workflow Action Master",
   "name": "Submit Order",
   "workflow_action_name": "Submit Order"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Acceptance",
+  "workflow_action_name": "Approve Acceptance"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Cancel Receipt",
+  "workflow_action_name": "Cancel Receipt"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Generate Form-2 and Send to Depot Manager",
+  "workflow_action_name": "Generate Form-2 and Send to Depot Manager"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Return to CSK",
+  "workflow_action_name": "Return to CSK"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Vehicle for Unloading",
+  "workflow_action_name": "Approve Vehicle for Unloading"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Hold Vehicle",
+  "workflow_action_name": "Hold Vehicle"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Reject Vehicle",
+  "workflow_action_name": "Reject Vehicle"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve and Release",
+  "workflow_action_name": "Approve and Release"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Committee Concurs",
+  "workflow_action_name": "Committee Concurs"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Concur and Forward to GM",
+  "workflow_action_name": "Concur and Forward to GM"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Return for Rework",
+  "workflow_action_name": "Return for Rework"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Send to Committee",
+  "workflow_action_name": "Send to Committee"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Extension",
+  "workflow_action_name": "Approve Extension"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Refuse Extension",
+  "workflow_action_name": "Refuse Extension"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Accept",
+  "workflow_action_name": "Accept"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Resend",
+  "workflow_action_name": "Resend"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Return for Correction",
+  "workflow_action_name": "Return for Correction"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Send to MS Branch",
+  "workflow_action_name": "Send to MS Branch"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Issue Minutes",
+  "workflow_action_name": "Issue Minutes"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Record Meeting Held",
+  "workflow_action_name": "Record Meeting Held"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Budget",
+  "workflow_action_name": "Approve Budget"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Forward to IFA",
+  "workflow_action_name": "Forward to IFA"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Resubmit to DGM",
+  "workflow_action_name": "Resubmit to DGM"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Return",
+  "workflow_action_name": "Return"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Send to DGM",
+  "workflow_action_name": "Send to DGM"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Send to IFA",
+  "workflow_action_name": "Send to IFA"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Submit Requisition",
+  "workflow_action_name": "Submit Requisition"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Correction",
+  "workflow_action_name": "Approve Correction"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Reject Correction",
+  "workflow_action_name": "Reject Correction"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve for Payment",
+  "workflow_action_name": "Approve for Payment"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Hold Bill",
+  "workflow_action_name": "Hold Bill"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Send to Fund Controller",
+  "workflow_action_name": "Send to Fund Controller"
  }
 ]

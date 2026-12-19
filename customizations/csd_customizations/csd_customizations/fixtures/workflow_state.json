@@ -198,5 +198,125 @@
   "doctype": "Workflow State",
   "name": "Submitted to HO",
   "workflow_state_name": "Submitted to HO"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Pending Depot Manager",
+  "workflow_state_name": "Pending Depot Manager"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Returned to CSK",
+  "workflow_state_name": "Returned to CSK"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Cancelled",
+  "workflow_state_name": "Cancelled"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Gate Checking",
+  "workflow_state_name": "Gate Checking"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Approved for Unloading",
+  "workflow_state_name": "Approved for Unloading"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "On Hold",
+  "workflow_state_name": "On Hold"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Committee Review",
+  "workflow_state_name": "Committee Review"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "IFA Concurred",
+  "workflow_state_name": "IFA Concurred"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "GM Approval",
+  "workflow_state_name": "GM Approval"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Released",
+  "workflow_state_name": "Released"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Requested",
+  "workflow_state_name": "Requested"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Refused",
+  "workflow_state_name": "Refused"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "MS Branch Review",
+  "workflow_state_name": "MS Branch Review"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Accepted",
+  "workflow_state_name": "Accepted"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Returned",
+  "workflow_state_name": "Returned"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Scheduled",
+  "workflow_state_name": "Scheduled"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Held",
+  "workflow_state_name": "Held"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Minutes Issued",
+  "workflow_state_name": "Minutes Issued"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "DGM Review",
+  "workflow_state_name": "DGM Review"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "IFA Review",
+  "workflow_state_name": "IFA Review"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Fund Controller Review",
+  "workflow_state_name": "Fund Controller Review"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Prepared",
+  "workflow_state_name": "Prepared"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "IFA Approval",
+  "workflow_state_name": "IFA Approval"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Approved for Payment",
+  "workflow_state_name": "Approved for Payment"
  }
 ]

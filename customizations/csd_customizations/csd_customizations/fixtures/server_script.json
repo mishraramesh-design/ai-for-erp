@@ -496,5 +496,50 @@
   "reference_doctype": "Supplier",
   "script": "if doc.get('custom_vendor_contact_mobile'):\n    mobile = str(doc.get('custom_vendor_contact_mobile'))\n    # remove whitespace\n    mobile = mobile.replace(' ', '')\n    # ensure digits only\n    if not mobile.isdigit():\n        frappe.throw('Vendor Contact Mobile must contain digits only (0-9) and be exactly 10 digits).')\n    if len(mobile) != 10:\n        frappe.throw('Vendor Contact Mobile must be exactly 10 digits.')\n    # normalize stored value\n    doc.custom_vendor_contact_mobile = mobile\n# Backfill vendor contact name from supplier_primary_contact if available and name empty\nif doc.get('supplier_primary_contact') and not doc.get('custom_vendor_contact_name'):\n    name = frappe.db.get_value('Contact', doc.supplier_primary_contact, 'full_name')\n    if not name:\n        # fallback to first_name+last_name\n        fn = frappe.db.get_value('Contact', doc.supplier_primary_contact, 'first_name')\n        ln = frappe.db.get_value('Contact', doc.supplier_primary_contact, 'last_name')\n        if fn or ln:\n            name = (fn or '') + (' ' + ln if ln else '')\n    if name:\n        doc.custom_vendor_contact_name = name",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Gate Entry - allocation balance and delivery window",
+  "reference_doctype": "Gate Entry",
+  "script": "po = frappe.get_doc('Purchase Order', doc.purchase_order)\nif po.docstatus != 1:\n    frappe.throw('The Purchase Order must be submitted before a vehicle can be checked in.')\nbal = 0\nfor it in po.items:\n    bal += (it.qty or 0) - (it.received_qty or 0)\ndoc.allocation_balance = bal\nif bal <= 0:\n    doc.delivery_window_status = 'No balance left on this order'\n    frappe.msgprint('No balance is left on this Purchase Order. Hold or reject the vehicle.')\nelse:\n    sd = po.get('schedule_date')\n    if sd and frappe.utils.getdate(doc.gate_date) > frappe.utils.getdate(sd):\n        doc.delivery_window_status = 'Late: after the scheduled date ' + str(sd)\n    else:\n        doc.delivery_window_status = 'Within the delivery window'",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "PRGO Allocation Summary - total",
+  "reference_doctype": "PRGO Allocation Summary",
+  "script": "doc.total_qty = sum([(l.qty or 0) for l in doc.lines])",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Demand Window - status",
+  "reference_doctype": "Demand Window",
+  "script": "if doc.closes_on < doc.opens_on:\n    frappe.throw('The closing date cannot be before the opening date.')\ntoday = frappe.utils.getdate(frappe.utils.today())\nif today < frappe.utils.getdate(doc.opens_on):\n    doc.status = 'Not yet open'\nelif today > frappe.utils.getdate(doc.closes_on):\n    doc.status = 'Closed'\nelse:\n    doc.status = 'Open'",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "BFA - three-way match",
+  "reference_doctype": "BFA",
+  "script": "pi = frappe.get_doc('Purchase Invoice', doc.purchase_invoice)\npo = None\npr = None\nfor it in pi.items:\n    if it.purchase_order and not po:\n        po = it.purchase_order\n    if it.purchase_receipt and not pr:\n        pr = it.purchase_receipt\ndoc.purchase_order = po\ndoc.purchase_receipt = pr\nif po and pr:\n    doc.match_status = 'Matched: invoice, order and receipt'\nelif po:\n    doc.match_status = 'No goods receipt linked'\nelse:\n    doc.match_status = 'No purchase order linked'",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "URC Loan Request - eligibility and amount band",
+  "reference_doctype": "URC Loan Request",
+  "script": "if (doc.tenure_months or 0) < 1 or doc.tenure_months > 36:\n    frappe.throw('The tenure must be between 1 and 36 months.')\nif (doc.amount or 0) <= 0:\n    frappe.throw('Enter the loan amount.')\nif doc.amount > 1000000:\n    frappe.throw('Loans above Rs 10,00,000 need a special sanction and cannot be applied for here.')",
+  "script_type": "DocType Event"
  }
 ]

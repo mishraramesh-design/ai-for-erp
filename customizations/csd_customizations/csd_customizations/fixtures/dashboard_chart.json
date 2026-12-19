@@ -349,5 +349,34 @@
   "number_of_groups": 10,
   "timeseries": 0,
   "type": "Bar"
+ },
+ {
+  "chart_name": "Bills by stage",
+  "chart_type": "Group By",
+  "doctype": "Dashboard Chart",
+  "document_type": "BFA",
+  "filters_json": "[]",
+  "group_by_based_on": "workflow_state",
+  "group_by_type": "Count",
+  "is_public": 1,
+  "name": "Bills by stage",
+  "number_of_groups": 10,
+  "timeseries": 0,
+  "type": "Bar"
+ },
+ {
+  "based_on": "posting_date",
+  "chart_name": "Payments by month",
+  "chart_type": "Sum",
+  "doctype": "Dashboard Chart",
+  "document_type": "Payment Entry",
+  "filters_json": "[[\"Payment Entry\", \"docstatus\", \"=\", 1, false]]",
+  "is_public": 1,
+  "name": "Payments by month",
+  "time_interval": "Monthly",
+  "timeseries": 1,
+  "timespan": "Last Year",
+  "type": "Bar",
+  "value_based_on": "paid_amount"
  }
 ]

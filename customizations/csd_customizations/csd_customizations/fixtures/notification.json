@@ -1181,5 +1181,24 @@
    }
   ],
   "subject": "Payment Entry Submitted: {{ doc.name }}"
+ },
+ {
+  "channel": "System Notification",
+  "doctype": "Notification",
+  "document_type": "URC Loan Request",
+  "enabled": 1,
+  "event": "Value Change",
+  "message": "<p>Your loan request {{ doc.name }} for {{ doc.get_formatted('amount') }} is now <b>{{ doc.workflow_state }}</b>.</p>",
+  "message_type": "HTML",
+  "name": "URC loan status changed",
+  "notification_title": "Your loan {{ doc.name }} is now {{ doc.workflow_state }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_document_field": "owner"
+   }
+  ],
+  "subject": "Your loan {{ doc.name }} is now {{ doc.workflow_state }}",
+  "value_changed": "workflow_state"
  }
 ]

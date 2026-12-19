@@ -1486,5 +1486,747 @@
   ],
   "workflow_name": "Excise Master Change Proposal Workflow",
   "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Purchase Receipt",
+  "is_active": 1,
+  "name": "Form-2 Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Chief Store Keeper",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "0",
+    "state": "Pending Depot Manager"
+   },
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "1",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "Chief Store Keeper",
+    "doc_status": "0",
+    "state": "Returned to CSK"
+   },
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "2",
+    "state": "Cancelled"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Generate Form-2 and Send to Depot Manager",
+    "allow_self_approval": 1,
+    "allowed": "Chief Store Keeper",
+    "next_state": "Pending Depot Manager",
+    "state": "Draft"
+   },
+   {
+    "action": "Generate Form-2 and Send to Depot Manager",
+    "allow_self_approval": 1,
+    "allowed": "Chief Store Keeper",
+    "next_state": "Pending Depot Manager",
+    "state": "Returned to CSK"
+   },
+   {
+    "action": "Approve Acceptance",
+    "allow_self_approval": 1,
+    "allowed": "Depot Manager",
+    "next_state": "Approved",
+    "state": "Pending Depot Manager"
+   },
+   {
+    "action": "Return to CSK",
+    "allow_self_approval": 1,
+    "allowed": "Depot Manager",
+    "next_state": "Returned to CSK",
+    "state": "Pending Depot Manager"
+   },
+   {
+    "action": "Cancel Receipt",
+    "allow_self_approval": 1,
+    "allowed": "Depot Manager",
+    "next_state": "Cancelled",
+    "state": "Approved"
+   }
+  ],
+  "workflow_name": "Form-2 Approval",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Gate Entry",
+  "is_active": 1,
+  "name": "Gate-in Validation",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Chief Store Keeper",
+    "doc_status": "0",
+    "state": "Gate Checking"
+   },
+   {
+    "allow_edit": "Chief Store Keeper",
+    "doc_status": "0",
+    "state": "Approved for Unloading"
+   },
+   {
+    "allow_edit": "Chief Store Keeper",
+    "doc_status": "0",
+    "state": "On Hold"
+   },
+   {
+    "allow_edit": "Chief Store Keeper",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Approve Vehicle for Unloading",
+    "allow_self_approval": 1,
+    "allowed": "Chief Store Keeper",
+    "next_state": "Approved for Unloading",
+    "state": "Gate Checking"
+   },
+   {
+    "action": "Hold Vehicle",
+    "allow_self_approval": 1,
+    "allowed": "Chief Store Keeper",
+    "next_state": "On Hold",
+    "state": "Gate Checking"
+   },
+   {
+    "action": "Reject Vehicle",
+    "allow_self_approval": 1,
+    "allowed": "Chief Store Keeper",
+    "next_state": "Rejected",
+    "state": "Gate Checking"
+   },
+   {
+    "action": "Approve Vehicle for Unloading",
+    "allow_self_approval": 1,
+    "allowed": "Chief Store Keeper",
+    "next_state": "Approved for Unloading",
+    "state": "On Hold"
+   },
+   {
+    "action": "Reject Vehicle",
+    "allow_self_approval": 1,
+    "allowed": "Chief Store Keeper",
+    "next_state": "Rejected",
+    "state": "On Hold"
+   }
+  ],
+  "workflow_name": "Gate-in Validation",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "PRGO",
+  "is_active": 1,
+  "name": "PRGO Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Stores Section Head",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "PRGO Committee",
+    "doc_status": "0",
+    "state": "Committee Review"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "IFA Concurred"
+   },
+   {
+    "allow_edit": "GM",
+    "doc_status": "0",
+    "state": "GM Approval"
+   },
+   {
+    "allow_edit": "GM",
+    "doc_status": "0",
+    "state": "Released"
+   },
+   {
+    "allow_edit": "Stores Section Head",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Send to Committee",
+    "allow_self_approval": 1,
+    "allowed": "Stores Section Head",
+    "next_state": "Committee Review",
+    "state": "Draft"
+   },
+   {
+    "action": "Committee Concurs",
+    "allow_self_approval": 1,
+    "allowed": "PRGO Committee",
+    "next_state": "IFA Concurred",
+    "state": "Committee Review"
+   },
+   {
+    "action": "Return for Rework",
+    "allow_self_approval": 1,
+    "allowed": "PRGO Committee",
+    "next_state": "Draft",
+    "state": "Committee Review"
+   },
+   {
+    "action": "Concur and Forward to GM",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "GM Approval",
+    "state": "IFA Concurred"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Rejected",
+    "state": "IFA Concurred"
+   },
+   {
+    "action": "Approve and Release",
+    "allow_self_approval": 1,
+    "allowed": "GM",
+    "next_state": "Released",
+    "state": "GM Approval"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "GM",
+    "next_state": "Rejected",
+    "state": "GM Approval"
+   }
+  ],
+  "workflow_name": "PRGO Approval",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "PO Extension Request",
+  "is_active": 1,
+  "name": "PO Extension Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Stores Branch Reviewer",
+    "doc_status": "0",
+    "state": "Requested"
+   },
+   {
+    "allow_edit": "GM",
+    "doc_status": "0",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "GM",
+    "doc_status": "0",
+    "state": "Refused"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Approve Extension",
+    "allow_self_approval": 1,
+    "allowed": "Stores Branch Reviewer",
+    "next_state": "Approved",
+    "state": "Requested"
+   },
+   {
+    "action": "Refuse Extension",
+    "allow_self_approval": 1,
+    "allowed": "Stores Branch Reviewer",
+    "next_state": "Refused",
+    "state": "Requested"
+   }
+  ],
+  "workflow_name": "PO Extension Approval",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "MSTC Statement",
+  "is_active": 1,
+  "name": "MSTC Review",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "MS Branch",
+    "doc_status": "0",
+    "state": "MS Branch Review"
+   },
+   {
+    "allow_edit": "MS Branch",
+    "doc_status": "0",
+    "state": "Accepted"
+   },
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "0",
+    "state": "Returned"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Send to MS Branch",
+    "allow_self_approval": 1,
+    "allowed": "Depot Manager",
+    "next_state": "MS Branch Review",
+    "state": "Draft"
+   },
+   {
+    "action": "Resend",
+    "allow_self_approval": 1,
+    "allowed": "Depot Manager",
+    "next_state": "MS Branch Review",
+    "state": "Returned"
+   },
+   {
+    "action": "Accept",
+    "allow_self_approval": 1,
+    "allowed": "MS Branch",
+    "next_state": "Accepted",
+    "state": "MS Branch Review"
+   },
+   {
+    "action": "Return for Correction",
+    "allow_self_approval": 1,
+    "allowed": "MS Branch",
+    "next_state": "Returned",
+    "state": "MS Branch Review"
+   }
+  ],
+  "workflow_name": "MSTC Review",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "BoA Meeting",
+  "is_active": 1,
+  "name": "BoA Meeting Flow",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Stores Section Head",
+    "doc_status": "0",
+    "state": "Scheduled"
+   },
+   {
+    "allow_edit": "BoA Member",
+    "doc_status": "0",
+    "state": "Held"
+   },
+   {
+    "allow_edit": "GM",
+    "doc_status": "0",
+    "state": "Minutes Issued"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Record Meeting Held",
+    "allow_self_approval": 1,
+    "allowed": "Stores Section Head",
+    "next_state": "Held",
+    "state": "Scheduled"
+   },
+   {
+    "action": "Issue Minutes",
+    "allow_self_approval": 1,
+    "allowed": "BoA Member",
+    "next_state": "Minutes Issued",
+    "state": "Held"
+   }
+  ],
+  "workflow_name": "BoA Meeting Flow",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "PNC Meeting",
+  "is_active": 1,
+  "name": "PNC Meeting Flow",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Stores Section Head",
+    "doc_status": "0",
+    "state": "Scheduled"
+   },
+   {
+    "allow_edit": "PNC Member",
+    "doc_status": "0",
+    "state": "Held"
+   },
+   {
+    "allow_edit": "GM",
+    "doc_status": "0",
+    "state": "Minutes Issued"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Record Meeting Held",
+    "allow_self_approval": 1,
+    "allowed": "Stores Section Head",
+    "next_state": "Held",
+    "state": "Scheduled"
+   },
+   {
+    "action": "Issue Minutes",
+    "allow_self_approval": 1,
+    "allowed": "PNC Member",
+    "next_state": "Minutes Issued",
+    "state": "Held"
+   }
+  ],
+  "workflow_name": "PNC Meeting Flow",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Budget Proposal",
+  "is_active": 1,
+  "name": "Budget Proposal Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Budget Section",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "DGM",
+    "doc_status": "0",
+    "state": "DGM Review"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "IFA Review"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "Budget Section",
+    "doc_status": "0",
+    "state": "Returned"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Send to DGM",
+    "allow_self_approval": 1,
+    "allowed": "Budget Section",
+    "next_state": "DGM Review",
+    "state": "Draft"
+   },
+   {
+    "action": "Resubmit to DGM",
+    "allow_self_approval": 1,
+    "allowed": "Budget Section",
+    "next_state": "DGM Review",
+    "state": "Returned"
+   },
+   {
+    "action": "Forward to IFA",
+    "allow_self_approval": 1,
+    "allowed": "DGM",
+    "next_state": "IFA Review",
+    "state": "DGM Review"
+   },
+   {
+    "action": "Return",
+    "allow_self_approval": 1,
+    "allowed": "DGM",
+    "next_state": "Returned",
+    "state": "DGM Review"
+   },
+   {
+    "action": "Approve Budget",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Approved",
+    "state": "IFA Review"
+   },
+   {
+    "action": "Return",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Returned",
+    "state": "IFA Review"
+   }
+  ],
+  "workflow_name": "Budget Proposal Approval",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Budget Reappropriation",
+  "is_active": 1,
+  "name": "Reappropriation Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Budget Section",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "IFA Review"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "Budget Section",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Send to IFA",
+    "allow_self_approval": 1,
+    "allowed": "Budget Section",
+    "next_state": "IFA Review",
+    "state": "Draft"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Approved",
+    "state": "IFA Review"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Rejected",
+    "state": "IFA Review"
+   }
+  ],
+  "workflow_name": "Reappropriation Approval",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Fund Requisition",
+  "is_active": 1,
+  "name": "Fund Requisition Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Depot Cashier",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "Fund Controller",
+    "doc_status": "0",
+    "state": "Fund Controller Review"
+   },
+   {
+    "allow_edit": "HO Imprest",
+    "doc_status": "0",
+    "state": "Released"
+   },
+   {
+    "allow_edit": "Depot Cashier",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Submit Requisition",
+    "allow_self_approval": 1,
+    "allowed": "Depot Cashier",
+    "next_state": "Fund Controller Review",
+    "state": "Draft"
+   },
+   {
+    "action": "Approve and Release",
+    "allow_self_approval": 1,
+    "allowed": "Fund Controller",
+    "next_state": "Released",
+    "state": "Fund Controller Review"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "Fund Controller",
+    "next_state": "Rejected",
+    "state": "Fund Controller Review"
+   }
+  ],
+  "workflow_name": "Fund Requisition Approval",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Correction Request",
+  "is_active": 1,
+  "name": "Correction Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Depot Accounts",
+    "doc_status": "0",
+    "state": "Requested"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Approve Correction",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Approved",
+    "state": "Requested"
+   },
+   {
+    "action": "Reject Correction",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Rejected",
+    "state": "Requested"
+   }
+  ],
+  "workflow_name": "Correction Approval",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "BFA",
+  "is_active": 1,
+  "name": "BFA Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "AAO Bills",
+    "doc_status": "0",
+    "state": "Prepared"
+   },
+   {
+    "allow_edit": "Fund Controller",
+    "doc_status": "0",
+    "state": "Fund Controller Review"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "IFA Approval"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "Approved for Payment"
+   },
+   {
+    "allow_edit": "AAO Bills",
+    "doc_status": "0",
+    "state": "On Hold"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Send to Fund Controller",
+    "allow_self_approval": 1,
+    "allowed": "AAO Bills",
+    "next_state": "Fund Controller Review",
+    "state": "Prepared"
+   },
+   {
+    "action": "Forward to IFA",
+    "allow_self_approval": 1,
+    "allowed": "Fund Controller",
+    "next_state": "IFA Approval",
+    "state": "Fund Controller Review"
+   },
+   {
+    "action": "Hold Bill",
+    "allow_self_approval": 1,
+    "allowed": "Fund Controller",
+    "next_state": "On Hold",
+    "state": "Fund Controller Review"
+   },
+   {
+    "action": "Approve for Payment",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Approved for Payment",
+    "state": "IFA Approval"
+   },
+   {
+    "action": "Hold Bill",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "On Hold",
+    "state": "IFA Approval"
+   },
+   {
+    "action": "Resubmit",
+    "allow_self_approval": 1,
+    "allowed": "AAO Bills",
+    "next_state": "Fund Controller Review",
+    "state": "On Hold"
+   }
+  ],
+  "workflow_name": "BFA Approval",
+  "workflow_state_field": "workflow_state"
  }
 ]
