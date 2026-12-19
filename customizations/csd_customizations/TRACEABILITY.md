@@ -2305,3 +2305,36 @@ QD on field "custom_demand_cycle" of Material Request
   - Insert 1 starter record(s) into User Permission
   - Insert 1 starter record(s) into Auto Email Report
 
+## Explicit operations for 100387  (`01MA7VVTYTF0GENGHBC9X15PSS`, risk high)
+- Requirement 100387: Portal role home pages and permitted file types (H01, H02, C8): suppliers and URC users land on their own home page after sign-in; only PDF, image, Excel, Word and CSV files can be uploaded. [[studio-ops]][{"op":"create_role","role_name":"S
+  - Create role "Supplier"
+  - Create role "URC Officer-in-Charge"
+  - Create role "URC Demand User"
+  - Create role "CSD Portal User"
+  - Set System Settings › allowed_file_extensions = PDF
+JPG
+JPEG
+PNG
+XLSX
+DOCX
+CSV
+  - Insert 2 starter record(s) into Web Page
+
+## Explicit operations for 100388  (`01MA7W67PS8XWRNC84P0TN8FB3`, risk high)
+- Requirement 100388: Grievance on the portal (C7, H01, H02): suppliers and URC users can raise and follow their own grievance as an Issue. [[studio-ops]][{"op":"add_permission","doctype":"Issue","role":"Supplier","read":true,"write":true,"create":true},{"op":"a
+  - Grant role "Supplier" on Issue (level 0): read, write, create
+  - Grant role "URC Officer-in-Charge" on Issue (level 0): read, write, create
+  - Grant role "URC Demand User" on Issue (level 0): read, write, create
+  - Grant role "CSD Portal User" on Issue (level 0): read, write, create
+
+## Explicit operations for 100390  (`01MA7WDQM6MW29CDQ61B7PPAWF`, risk high)
+- Requirement 100390: Temporary credit request form lets a URC raise more than one request, and the grievance link is corrected (H01, H02, C7). [[studio-ops]][{"op":"create_web_form","title":"Temporary credit request","route":"temporary-credit-request","doctype"
+  - Create portal web form "Temporary credit request" (/temporary-credit-request) on Temporary Credit Request with 6 field(s)
+  - Insert 2 starter record(s) into Web Page
+
+## Explicit operations for 100391  (`01MA7WGVQN2VBX76BG3FBF8C2D`, risk high)
+- Requirement 100391: Re-appropriation approved at two stages, DGM then IFA (9.2); notifications when PNC and BoA minutes are issued (2.5, 2.6). [[studio-ops]][{"op":"create_workflow","rebuild":true,"name":"Reappropriation Approval","doctype":"Budget Reappropria
+  - Create workflow "Reappropriation Approval" on Budget Reappropriation: 5 states, 7 transitions
+  - Create system notification notification "PNC meeting held" on PNC Meeting (Value Change)
+  - Create system notification notification "BoA minutes issued" on BoA Meeting (Value Change)
+

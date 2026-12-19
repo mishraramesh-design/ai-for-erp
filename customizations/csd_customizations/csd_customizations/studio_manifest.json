@@ -4376,6 +4376,69 @@
    "risk": "medium",
    "session": "4862c97441f6",
    "title": "Explicit operations for 100385"
+  },
+  {
+   "change_set": "01MA7VVTYTF0GENGHBC9X15PSS",
+   "created_by": "run:351869dc64b8",
+   "operations": [
+    "Create role \"Supplier\"",
+    "Create role \"URC Officer-in-Charge\"",
+    "Create role \"URC Demand User\"",
+    "Create role \"CSD Portal User\"",
+    "Set System Settings › allowed_file_extensions = PDF\nJPG\nJPEG\nPNG\nXLSX\nDOCX\nCSV",
+    "Insert 2 starter record(s) into Web Page"
+   ],
+   "requirements": [
+    100387
+   ],
+   "risk": "high",
+   "session": "351869dc64b8",
+   "title": "Explicit operations for 100387"
+  },
+  {
+   "change_set": "01MA7W67PS8XWRNC84P0TN8FB3",
+   "created_by": "run:f88b45b8bf62",
+   "operations": [
+    "Grant role \"Supplier\" on Issue (level 0): read, write, create",
+    "Grant role \"URC Officer-in-Charge\" on Issue (level 0): read, write, create",
+    "Grant role \"URC Demand User\" on Issue (level 0): read, write, create",
+    "Grant role \"CSD Portal User\" on Issue (level 0): read, write, create"
+   ],
+   "requirements": [
+    100388
+   ],
+   "risk": "high",
+   "session": "f88b45b8bf62",
+   "title": "Explicit operations for 100388"
+  },
+  {
+   "change_set": "01MA7WDQM6MW29CDQ61B7PPAWF",
+   "created_by": "run:0850ce4b8414",
+   "operations": [
+    "Create portal web form \"Temporary credit request\" (/temporary-credit-request) on Temporary Credit Request with 6 field(s)",
+    "Insert 2 starter record(s) into Web Page"
+   ],
+   "requirements": [
+    100390
+   ],
+   "risk": "high",
+   "session": "0850ce4b8414",
+   "title": "Explicit operations for 100390"
+  },
+  {
+   "change_set": "01MA7WGVQN2VBX76BG3FBF8C2D",
+   "created_by": "run:816f049bd024",
+   "operations": [
+    "Create workflow \"Reappropriation Approval\" on Budget Reappropriation: 5 states, 7 transitions",
+    "Create system notification notification \"PNC meeting held\" on PNC Meeting (Value Change)",
+    "Create system notification notification \"BoA minutes issued\" on BoA Meeting (Value Change)"
+   ],
+   "requirements": [
+    100391
+   ],
+   "risk": "high",
+   "session": "816f049bd024",
+   "title": "Explicit operations for 100391"
   }
  ]
 }

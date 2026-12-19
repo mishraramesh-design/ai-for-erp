@@ -30,6 +30,7 @@
  {
   "desk_access": 0,
   "doctype": "Role",
+  "home_page": "/urc-home",
   "name": "CSD Portal User",
   "role_name": "CSD Portal User",
   "two_factor_auth": 0
@@ -51,6 +52,7 @@
  {
   "desk_access": 0,
   "doctype": "Role",
+  "home_page": "/urc-home",
   "name": "URC Demand User",
   "role_name": "URC Demand User",
   "two_factor_auth": 0
@@ -268,6 +270,7 @@
  {
   "desk_access": 0,
   "doctype": "Role",
+  "home_page": "/urc-home",
   "name": "URC Officer-in-Charge",
   "role_name": "URC Officer-in-Charge",
   "two_factor_auth": 0
@@ -275,6 +278,7 @@
  {
   "desk_access": 0,
   "doctype": "Role",
+  "home_page": "/supplier-home",
   "name": "Supplier",
   "role_name": "Supplier",
   "two_factor_auth": 1

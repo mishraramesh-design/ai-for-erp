@@ -1200,5 +1200,51 @@
   ],
   "subject": "Your loan {{ doc.name }} is now {{ doc.workflow_state }}",
   "value_changed": "workflow_state"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.workflow_state == \"Held\"",
+  "doctype": "Notification",
+  "document_type": "PNC Meeting",
+  "enabled": 1,
+  "event": "Value Change",
+  "message": "<p>The PNC meeting {{ doc.name }} of {{ doc.meeting_date }} is held. The minutes and decisions are recorded.</p>",
+  "message_type": "HTML",
+  "name": "PNC meeting held",
+  "notification_title": "PNC meeting {{ doc.name }} held",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "PNC Member"
+   },
+   {
+    "receiver_by_role": "Stores Section Head"
+   }
+  ],
+  "subject": "PNC meeting {{ doc.name }} held",
+  "value_changed": "workflow_state"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.workflow_state == \"Minutes Issued\"",
+  "doctype": "Notification",
+  "document_type": "BoA Meeting",
+  "enabled": 1,
+  "event": "Value Change",
+  "message": "<p>The BoA minutes for {{ doc.name }} of {{ doc.meeting_date }} are issued. Decisions: {{ doc.decisions }}</p>",
+  "message_type": "HTML",
+  "name": "BoA minutes issued",
+  "notification_title": "BoA minutes {{ doc.name }} issued",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "BoA Member"
+   },
+   {
+    "receiver_by_role": "Stores Section Head"
+   }
+  ],
+  "subject": "BoA minutes {{ doc.name }} issued",
+  "value_changed": "workflow_state"
  }
 ]
