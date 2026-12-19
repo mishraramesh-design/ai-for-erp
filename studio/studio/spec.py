@@ -111,6 +111,8 @@ class SetSetting(_Op):
 class CreateRole(_Op):
     op: Literal["create_role"] = "create_role"
     role_name: str
+    desk_access: bool = True          # False = portal-only role (no /app)
+    two_factor_auth: bool = False     # True = users with this role sign in with a second step
 
 
 class AddPermission(_Op):

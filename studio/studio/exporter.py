@@ -118,7 +118,7 @@ def _docs(chosen: list) -> tuple[dict, list, list, list]:
             elif t == "set_setting":
                 sets[(op.doctype, op.field)] = op.value
             elif t == "create_role":
-                put("Role", op.role_name, {"role_name": op.role_name, "desk_access": 1})
+                put("Role", op.role_name, {"role_name": op.role_name, "desk_access": int(op.desk_access), "two_factor_auth": int(op.two_factor_auth)})
             elif t == "add_permission":
                 perms[(op.doctype, op.role, op.permlevel)] = {
                     "doctype": op.doctype, "role": op.role, "permlevel": op.permlevel,
