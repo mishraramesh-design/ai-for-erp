@@ -3220,11 +3220,21 @@
   "track_changes": 1
  },
  {
-  "autoname": "Prompt",
+  "autoname": "naming_series:",
   "custom": 1,
-  "description": "Loan / URC Disbursement request for URCs",
   "doctype": "DocType",
   "fields": [
+   {
+    "default": "LOAN-.YYYY.-.#####-.#####",
+    "fieldname": "naming_series",
+    "fieldtype": "Select",
+    "label": "Series",
+    "no_copy": 1,
+    "options": "LOAN-.YYYY.-.#####-.#####",
+    "print_hide": 1,
+    "reqd": 1,
+    "set_only_once": 1
+   },
    {
     "fieldname": "urc",
     "fieldtype": "Link",

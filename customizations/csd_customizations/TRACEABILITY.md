@@ -1923,3 +1923,20 @@ QD on field "custom_demand_cycle" of Material Request
   - Grant role "URC Officer-in-Charge" on Address (level 0): read
   - Grant role "URC Officer-in-Charge" on Contact (level 0): read
 
+## Explicit operations for 100351  (`01MA7DHWJZNJVPT3ME0PZGGS3Y`, risk high)
+- Requirement 100351: Suppliers can read the Item Group list so the category can be chosen on the product introduction form (portal test finding, 19 Dec). [[studio-ops]][{"op":"add_permission","doctype":"Item Group","role":"Supplier","permlevel":0,"read":true}][
+  - Grant role "Supplier" on Item Group (level 0): read
+
+## Explicit operations for 100352  (`01MA7DRX9VH5GYSYTH7XW1TFJ0`, risk low)
+- Requirement 100352: URC Loan Request gets automatic numbering LOAN-year-number instead of asking for a name, so the portal form can save (portal test finding, 19 Dec). [[studio-ops]][{"op":"create_doctype","name":"URC Loan Request","module":"Custom","naming":"
+  - Create DocType "URC Loan Request" in module Custom with 8 fields and 3 role permission(s)
+
+## Explicit operations for 100353  (`01MA7DY8SEHWKX4P5ZCJAW23J8`, risk medium)
+- Requirement 100353: Supplier invoice status (manual 7.1, 7.5): new submissions start as Submitted and move to Under check when the accounts team links the purchase invoice. [[studio-ops]][{"op":"add_custom_field","doctype":"Supplier Invoice Submission","fieldn
+  - Add Link field "Linked Purchase Invoice" (purchase_invoice) to Supplier Invoice Submission after purchase_receipt, options: Purchase Invoice
+  - Add server script "Supplier Invoice Submission - status" on Supplier Invoice Submission (before save)
+
+## Explicit operations for 100354  (`01MA7DY8SHNQJF5RD8EQ5RMPJQ`, risk medium)
+- Requirement 100354: Month close demonstration (manual 12.1): close April 2026 for Journal Entries. [[studio-ops]][{"op":"seed_records","doctype":"Accounting Period","key_field":"period_name","update_existing":true,"records":[{"period_name":"2026-04 - A","close
+  - Insert 1 starter record(s) into Accounting Period
+

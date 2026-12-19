@@ -586,5 +586,14 @@
   "reference_doctype": "MSTC Statement",
   "script": "if doc.workflow_state == 'Returned' and not doc.return_reason:\n    frappe.throw('Enter the reason for returning this statement.')",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Supplier Invoice Submission - status",
+  "reference_doctype": "Supplier Invoice Submission",
+  "script": "if not doc.status:\n    doc.status = 'Submitted'\nif doc.get('purchase_invoice') and doc.status == 'Submitted':\n    doc.status = 'Under check'",
+  "script_type": "DocType Event"
  }
 ]

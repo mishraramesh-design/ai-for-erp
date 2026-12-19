@@ -2143,5 +2143,19 @@
   "name": "Supplier-custom_vendor_contact_mobile",
   "read_only": 0,
   "reqd": 0
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Supplier Invoice Submission",
+  "fieldname": "purchase_invoice",
+  "fieldtype": "Link",
+  "hidden": 0,
+  "in_list_view": 0,
+  "insert_after": "purchase_receipt",
+  "label": "Linked Purchase Invoice",
+  "name": "Supplier Invoice Submission-purchase_invoice",
+  "options": "Purchase Invoice",
+  "read_only": 0,
+  "reqd": 0
  }
 ]
