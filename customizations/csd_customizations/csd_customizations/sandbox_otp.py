@@ -15,7 +15,7 @@ _installed = False
 
 def sandbox_enabled() -> bool:
     try:
-        return not frappe.db.get_single_value("System Settings", "csd_sandbox_otp_off")
+        return not frappe.db.get_single_value("System Settings", "custom_sandbox_otp_off")
     except Exception:
         return False
 
