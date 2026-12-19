@@ -147,6 +147,7 @@ class DocFieldSpec(_Op):
     read_only: bool = False
     hidden: bool = False
     fetch_from: Optional[str] = None
+    mandatory_depends_on: Optional[str] = None  # e.g. eval:doc.workflow_state=='On Hold'
 
 
 class PermSpec(_Op):
@@ -450,7 +451,7 @@ class ChangeSet(BaseModel):
     title: str = ""
     intent: str = ""
     summary: str = ""
-    source: Literal["rule", "pattern", "replicate", "llm", "plan"] = "llm"
+    source: Literal["rule", "pattern", "replicate", "llm", "plan", "explicit"] = "llm"
     ops: list[Op]
     status: Literal["proposed", "applying", "applied", "failed", "undoing", "undone", "discarded"] = "proposed"
     created_at: float = Field(default_factory=time.time)

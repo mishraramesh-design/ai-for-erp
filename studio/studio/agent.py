@@ -6,6 +6,7 @@ plan_batch(): a group of RFP gap requirements -> one change set plus an honest l
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -189,8 +190,74 @@ def _req_block(r, hint: str = "") -> str:
     return (f"[{r.id}] ({r.std}) {t}\n   process: {r.branch} / {r.process}; RFP says: {r.remarks[:200] or '-'}; approach: {r.how[:200] or '-'}" + extra)
 
 
+_EXPLICIT = re.compile(r"\[\[studio-ops\]\](.*?)\[\[/studio-ops\]\]", re.S)
+
+
+def explicit_ops(text: str):
+    """A requirement may carry its exact operations between [[studio-ops]] and [[/studio-ops]] (a JSON list).
+    Returns None when there is no block, else (ops_as_dicts, error). No model is asked to re-interpret them."""
+    m = _EXPLICIT.search(text or "")
+    if not m:
+        return None
+    try:
+        raw = json.loads(m.group(1).strip())
+    except ValueError as e:
+        return [], f"The [[studio-ops]] block is not valid JSON: {str(e)[:120]}"
+    if not isinstance(raw, list) or not raw:
+        return [], "The [[studio-ops]] block must be a non-empty JSON list of operations."
+    return raw, ""
+
+
+def _explicit_plan(reqs: list, snap, created_by: str, session_id: str):
+    """Build one change set from the explicit operations of these requirements. Returns (changeset or None, error)."""
+    ops, covered = [], []
+    for r in reqs:
+        got = explicit_ops(r.text)
+        if got is None:
+            continue
+        raw, err = got
+        if err:
+            return None, f"[{r.id}] {err}"
+        try:
+            ops += LlmProposal.model_validate({"ops": normalize_ops(raw)}).ops
+        except ValidationError as e:
+            return None, f"[{r.id}] " + "; ".join(f"{'.'.join(str(x) for x in er['loc'])}: {er['msg']}" for er in e.errors()[:6])
+        covered.append(r.id)
+    ordered, _ = order_ops(ops)
+    cs = ChangeSet(title="Explicit operations for " + ", ".join(str(i) for i in covered)[:80], intent="Operations written out in the requirement",
+                   summary="Applied exactly as written in the requirement; no model re-interpreted them.", source="explicit", ops=ordered,
+                   created_by=created_by, session_id=session_id, requirement_ids=covered)
+    cs.issues = [i.to_dict() for i in validate(cs, snap)]
+    return cs, ""
+
+
 def plan_batch(reqs: list, snap, llm, guidance: str = "", created_by: str = "", session_id: str = "",
                hints: Optional[dict] = None, feedback: str = "") -> AgentResult:
+    exp = [r for r in reqs if explicit_ops(r.text) is not None]
+    if exp:
+        cs, err = _explicit_plan(exp, snap, created_by, session_id)
+        if err:
+            res = AgentResult(); res.reply = err; return res
+        rest = [r for r in reqs if r not in exp]
+        if not rest:
+            res = AgentResult(); res.changeset = cs; res.issues = cs.issues; res.reply = cs.summary
+            return res
+        res = _plan_with_model(rest, snap, llm, guidance, created_by, session_id, hints, feedback)
+        if res.changeset and res.changeset.ops:  # merge: explicit operations first, the model's after
+            merged, _ = order_ops(list(cs.ops) + list(res.changeset.ops))
+            res.changeset.ops = merged
+            res.changeset.requirement_ids = list(cs.requirement_ids) + list(res.changeset.requirement_ids)
+            res.changeset.source = "llm"
+            res.changeset.issues = [i.to_dict() for i in validate(res.changeset, snap)]
+            res.issues = res.changeset.issues
+            return res
+        res.changeset = cs; res.issues = cs.issues  # the model proposed nothing: still build what was written out
+        return res
+    return _plan_with_model(reqs, snap, llm, guidance, created_by, session_id, hints, feedback)
+
+
+def _plan_with_model(reqs: list, snap, llm, guidance: str = "", created_by: str = "", session_id: str = "",
+                     hints: Optional[dict] = None, feedback: str = "") -> AgentResult:
     ids = [r.id for r in reqs]
     system = ("You are the ERPNext v15 solution engineer closing fit-gap items from an RFP. For each requirement below, decide what ERPNext "
               "configuration or customization (using ONLY the ops) would satisfy it, and combine them into one coherent change set. "

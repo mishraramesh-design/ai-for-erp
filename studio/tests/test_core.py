@@ -359,3 +359,18 @@ def test_models_available_lists_ids_and_flags_retired(tmp_path, monkeypatch):
     out = r.available("main")
     assert out == {"ok": True, "models": ["a-model", "b-model"]}
     assert Router(ConfigStore(tmp_path / "none.json"), UsageLog(tmp_path / "u2.jsonl")).available("main")["ok"] is False
+
+
+def test_explicit_ops_are_planned_without_a_model(env):
+    from types import SimpleNamespace
+    from studio import agent as agents
+    erp, snap, *_ = env
+    r = SimpleNamespace(id=7, text='Make a role. [[studio-ops]][{"op":"create_role","role_name":"Fund Controller"}][[/studio-ops]]')
+    assert agents.explicit_ops("no block") is None
+    assert agents.explicit_ops("[[studio-ops]]not json[[/studio-ops]]")[1]
+    res = agents.plan_batch([r], snap, llm=None, created_by="t", session_id="s")  # llm=None: a model call would crash
+    assert res.changeset.source == "explicit" and res.changeset.requirement_ids == [7] and res.llm_calls == 0
+    assert [o.op for o in res.changeset.ops] == ["create_role"]
+    bad = SimpleNamespace(id=8, text='x [[studio-ops]][{"op":"create_role"}][[/studio-ops]]')
+    out = agents.plan_batch([bad], snap, llm=None)
+    assert out.changeset is None and "role_name" in out.reply
