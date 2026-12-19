@@ -1537,3 +1537,21 @@ QD on field "custom_demand_cycle" of Material Request
   - Create dashboard "Finance Control" with 2 chart(s) and 4 number card(s)
   - Create workspace "Finance Control Room" with 4 number card(s), 2 chart(s) and 4 shortcut(s)
 
+## Explicit operations for 100339  (`01MA76CQSNT81205BP8ZVNRGEW`, risk high)
+- Requirement 100339: Product introduction (manual 2.1, 2.2, 2.4): supplier proposes a product on the portal; pre-screening, quality screening and post-screening by committees; approval or rejection with a reason. [[studio-ops]][{"op":"create_doctype","name":"Pr
+  - Create DocType "Product Introduction Request" in module Custom with 13 fields and 4 role permission(s)
+  - Create workflow "Product Introduction Flow" on Product Introduction Request: 6 states, 7 transitions
+  - Create portal web form "Introduce a product" (/product-introduction) on Product Introduction Request with 9 field(s)
+
+## Explicit operations for 100340  (`01MA7704TZPJZ701JWZM4VVGXG`, risk high)
+- Requirement 100340: Role home screens and fund allocation (manual H05, H08, H11, H13-H17, 9.1). [[studio-ops]][{"op":"create_workspace","title":"Storekeeper Home","module":"Stock","shortcuts":[{"label":"Gate entries","doctype":"Gate Entry"},{"label":"New gate 
+  - Create DocType "Fund Allocation" in module Custom with 6 fields and 3 role permission(s)
+  - Create workflow "Fund Allocation Approval" on Fund Allocation: 4 states, 3 transitions
+  - Create workspace "Storekeeper Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "PRGO and Allocation Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "Screening and Products Home" with 0 number card(s), 0 chart(s) and 4 shortcut(s)
+  - Create workspace "Board Meetings Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Budget and Cash Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "Bills and Payments Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Approver Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+
