@@ -318,5 +318,25 @@
   "doctype": "Workflow State",
   "name": "Approved for Payment",
   "workflow_state_name": "Approved for Payment"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Pre-screening",
+  "workflow_state_name": "Pre-screening"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Screening",
+  "workflow_state_name": "Screening"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Post-screening",
+  "workflow_state_name": "Post-screening"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Allocated",
+  "workflow_state_name": "Allocated"
  }
 ]

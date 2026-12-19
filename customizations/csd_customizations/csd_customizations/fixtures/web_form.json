@@ -922,5 +922,124 @@
     "reqd": 0
    }
   ]
+ },
+ {
+  "allow_edit": 0,
+  "allow_multiple": 1,
+  "anonymous": 0,
+  "apply_document_permissions": 1,
+  "button_label": "Submit",
+  "doc_type": "Product Introduction Request",
+  "doctype": "Web Form",
+  "introduction_text": "Propose a new product for listing. Give its category, MRP and pack details and attach the product documents.",
+  "is_standard": 0,
+  "list_columns": [
+   {
+    "fieldname": "product_name",
+    "fieldtype": "Data",
+    "label": "Product name"
+   },
+   {
+    "fieldname": "item_group",
+    "fieldtype": "Link",
+    "label": "Category"
+   },
+   {
+    "fieldname": "mrp",
+    "fieldtype": "Currency",
+    "label": "MRP"
+   }
+  ],
+  "login_required": 1,
+  "module": "Custom",
+  "name": "introduce-a-product",
+  "published": 1,
+  "route": "product-introduction",
+  "show_list": 1,
+  "success_message": "Your product has been sent for pre-screening.",
+  "title": "Introduce a product",
+  "web_form_fields": [
+   {
+    "default": "",
+    "fieldname": "supplier",
+    "fieldtype": "Link",
+    "label": "Supplier",
+    "options": "Supplier",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "product_name",
+    "fieldtype": "Data",
+    "label": "Product name",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "item_group",
+    "fieldtype": "Link",
+    "label": "Category",
+    "options": "Item Group",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "brand",
+    "fieldtype": "Data",
+    "label": "Brand",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "mrp",
+    "fieldtype": "Currency",
+    "label": "MRP",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "generic_code",
+    "fieldtype": "Data",
+    "label": "Generic code",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "pack_size",
+    "fieldtype": "Data",
+    "label": "Pack size",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "barcode",
+    "fieldtype": "Data",
+    "label": "Barcode",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "product_documents",
+    "fieldtype": "Attach",
+    "label": "Product documents",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   }
+  ]
  }
 ]

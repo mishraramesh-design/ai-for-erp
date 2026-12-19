@@ -2228,5 +2228,153 @@
   ],
   "workflow_name": "BFA Approval",
   "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Product Introduction Request",
+  "is_active": 1,
+  "name": "Product Introduction Flow",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Stores Section Head",
+    "doc_status": "0",
+    "state": "Submitted"
+   },
+   {
+    "allow_edit": "Stores Section Head",
+    "doc_status": "0",
+    "state": "Pre-screening"
+   },
+   {
+    "allow_edit": "Screening Committee",
+    "doc_status": "0",
+    "state": "Screening"
+   },
+   {
+    "allow_edit": "BoA Member",
+    "doc_status": "0",
+    "state": "Post-screening"
+   },
+   {
+    "allow_edit": "BoA Member",
+    "doc_status": "0",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "Stores Section Head",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Start Pre-screening",
+    "allow_self_approval": 1,
+    "allowed": "Stores Section Head",
+    "next_state": "Pre-screening",
+    "state": "Submitted"
+   },
+   {
+    "action": "Send to Screening",
+    "allow_self_approval": 1,
+    "allowed": "Stores Section Head",
+    "next_state": "Screening",
+    "state": "Pre-screening"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "Stores Section Head",
+    "next_state": "Rejected",
+    "state": "Pre-screening"
+   },
+   {
+    "action": "Complete Screening",
+    "allow_self_approval": 1,
+    "allowed": "Screening Committee",
+    "next_state": "Post-screening",
+    "state": "Screening"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "Screening Committee",
+    "next_state": "Rejected",
+    "state": "Screening"
+   },
+   {
+    "action": "Approve Product",
+    "allow_self_approval": 1,
+    "allowed": "BoA Member",
+    "next_state": "Approved",
+    "state": "Post-screening"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "BoA Member",
+    "next_state": "Rejected",
+    "state": "Post-screening"
+   }
+  ],
+  "workflow_name": "Product Introduction Flow",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Fund Allocation",
+  "is_active": 1,
+  "name": "Fund Allocation Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Budget Section",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "IFA Review"
+   },
+   {
+    "allow_edit": "IFA",
+    "doc_status": "0",
+    "state": "Allocated"
+   },
+   {
+    "allow_edit": "Budget Section",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Send to IFA",
+    "allow_self_approval": 1,
+    "allowed": "Budget Section",
+    "next_state": "IFA Review",
+    "state": "Draft"
+   },
+   {
+    "action": "Approve Allocation",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Allocated",
+    "state": "IFA Review"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Rejected",
+    "state": "IFA Review"
+   }
+  ],
+  "workflow_name": "Fund Allocation Approval",
+  "workflow_state_field": "workflow_state"
  }
 ]

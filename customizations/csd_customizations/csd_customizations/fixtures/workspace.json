@@ -481,5 +481,338 @@
    }
   ],
   "title": "Finance Control Room"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Storekeeper Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gate entries\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New gate entry\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Goods receipts\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quality inspections\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock transfers\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock balance\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Storekeeper Home",
+  "module": "Stock",
+  "name": "Storekeeper Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Gate entries",
+    "link_to": "Gate Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "New gate entry",
+    "link_to": "Gate Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Goods receipts",
+    "link_to": "Purchase Receipt",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Quality inspections",
+    "link_to": "Quality Inspection",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Stock transfers",
+    "link_to": "Stock Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Stock balance",
+    "link_to": "Stock Ledger Entry",
+    "type": "DocType"
+   }
+  ],
+  "title": "Storekeeper Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>PRGO and Allocation Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PRGO\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New PRGO\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Allocation summaries\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Extension requests\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase orders\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consolidated demand\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "PRGO and Allocation Home",
+  "module": "Buying",
+  "name": "PRGO and Allocation Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "PRGO",
+    "link_to": "PRGO",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "New PRGO",
+    "link_to": "PRGO",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Allocation summaries",
+    "link_to": "PRGO Allocation Summary",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Extension requests",
+    "link_to": "PO Extension Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Purchase orders",
+    "link_to": "Purchase Order",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Consolidated demand",
+    "link_to": "Consolidated Demand",
+    "type": "DocType"
+   }
+  ],
+  "title": "PRGO and Allocation Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Screening and Products Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product introductions\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quality inspections\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection templates\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Items\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Screening and Products Home",
+  "module": "Buying",
+  "name": "Screening and Products Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Product introductions",
+    "link_to": "Product Introduction Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Quality inspections",
+    "link_to": "Quality Inspection",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Inspection templates",
+    "link_to": "Quality Inspection Template",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Items",
+    "link_to": "Item",
+    "type": "DocType"
+   }
+  ],
+  "title": "Screening and Products Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Board Meetings Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New BoA meeting\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC decisions\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier quotations\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Board Meetings Home",
+  "module": "Buying",
+  "name": "Board Meetings Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "BoA meetings",
+    "link_to": "BoA Meeting",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "New BoA meeting",
+    "link_to": "BoA Meeting",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "PNC meetings",
+    "link_to": "PNC Meeting",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "PNC decisions",
+    "link_to": "PNC Decision",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier quotations",
+    "link_to": "Supplier Quotation",
+    "type": "DocType"
+   }
+  ],
+  "title": "Board Meetings Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Budget and Cash Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund allocations\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Re-appropriations\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budgets\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Budget and Cash Home",
+  "module": "Accounts",
+  "name": "Budget and Cash Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Budget proposals",
+    "link_to": "Budget Proposal",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Fund allocations",
+    "link_to": "Fund Allocation",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Re-appropriations",
+    "link_to": "Budget Reappropriation",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Fund requisitions",
+    "link_to": "Fund Requisition",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Correction requests",
+    "link_to": "Correction Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Budgets",
+    "link_to": "Budget",
+    "type": "DocType"
+   }
+  ],
+  "title": "Budget and Cash Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Bills and Payments Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier invoices submitted\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase invoices\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank transactions\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Bills and Payments Home",
+  "module": "Accounts",
+  "name": "Bills and Payments Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Bills for approval",
+    "link_to": "BFA",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier invoices submitted",
+    "link_to": "Supplier Invoice Submission",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Purchase invoices",
+    "link_to": "Purchase Invoice",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Payment entries",
+    "link_to": "Payment Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank transactions",
+    "link_to": "Bank Transaction",
+    "type": "DocType"
+   }
+  ],
+  "title": "Bills and Payments Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Approver Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PRGO\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Re-appropriations\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Approver Home",
+  "module": "Accounts",
+  "name": "Approver Home",
+  "number_cards": [],
+  "public": 1,
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Bills for approval",
+    "link_to": "BFA",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "PRGO",
+    "link_to": "PRGO",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Budget proposals",
+    "link_to": "Budget Proposal",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Re-appropriations",
+    "link_to": "Budget Reappropriation",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Fund requisitions",
+    "link_to": "Fund Requisition",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Correction requests",
+    "link_to": "Correction Request",
+    "type": "DocType"
+   }
+  ],
+  "title": "Approver Home"
  }
 ]

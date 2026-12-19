@@ -383,5 +383,30 @@
   "doctype": "Workflow Action Master",
   "name": "Send to Fund Controller",
   "workflow_action_name": "Send to Fund Controller"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Product",
+  "workflow_action_name": "Approve Product"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Complete Screening",
+  "workflow_action_name": "Complete Screening"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Send to Screening",
+  "workflow_action_name": "Send to Screening"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Start Pre-screening",
+  "workflow_action_name": "Start Pre-screening"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Approve Allocation",
+  "workflow_action_name": "Approve Allocation"
  }
 ]
