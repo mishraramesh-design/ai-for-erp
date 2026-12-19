@@ -5859,6 +5859,50 @@ PERMISSIONS = [
    "report"
   ],
   "role": "Quality Manager"
+ },
+ {
+  "doctype": "Issue",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create"
+  ],
+  "role": "Supplier"
+ },
+ {
+  "doctype": "Issue",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create"
+  ],
+  "role": "URC Officer-in-Charge"
+ },
+ {
+  "doctype": "Issue",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create"
+  ],
+  "role": "URC Demand User"
+ },
+ {
+  "doctype": "Issue",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create"
+  ],
+  "role": "CSD Portal User"
  }
 ]
 
@@ -5907,6 +5951,11 @@ SETTINGS = [
   "doctype": "System Settings",
   "field": "two_factor_method",
   "value": "Email"
+ },
+ {
+  "doctype": "System Settings",
+  "field": "allowed_file_extensions",
+  "value": "PDF\nJPG\nJPEG\nPNG\nXLSX\nDOCX\nCSV"
  }
 ]
 

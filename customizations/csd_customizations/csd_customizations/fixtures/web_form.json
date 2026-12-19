@@ -586,23 +586,39 @@
  },
  {
   "allow_edit": 0,
-  "allow_multiple": 0,
+  "allow_multiple": 1,
   "anonymous": 0,
   "apply_document_permissions": 1,
-  "button_label": "Submit Request",
+  "button_label": "Submit",
   "doc_type": "Temporary Credit Request",
   "doctype": "Web Form",
-  "introduction_text": "Submit a Temporary Credit Request (URC). Provide supporting details and contact.",
+  "introduction_text": "",
   "is_standard": 0,
-  "list_columns": [],
+  "list_columns": [
+   {
+    "fieldname": "title",
+    "fieldtype": "Data",
+    "label": "Title"
+   },
+   {
+    "fieldname": "amount",
+    "fieldtype": "Currency",
+    "label": "Amount"
+   },
+   {
+    "fieldname": "request_date",
+    "fieldtype": "Date",
+    "label": "Request date"
+   }
+  ],
   "login_required": 1,
   "module": "Custom",
   "name": "temporary-credit-request",
   "published": 1,
   "route": "temporary-credit-request",
-  "show_list": 0,
-  "success_message": "Thank you — your Temporary Credit Request has been submitted. We will notify you on progress.",
-  "title": "Temporary Credit Request",
+  "show_list": 1,
+  "success_message": "",
+  "title": "Temporary credit request",
   "web_form_fields": [
    {
     "default": "",
@@ -617,7 +633,7 @@
     "default": "",
     "fieldname": "urc",
     "fieldtype": "Link",
-    "label": "URC (Customer)",
+    "label": "URC",
     "options": "",
     "read_only": 0,
     "reqd": 1
@@ -626,7 +642,7 @@
     "default": "",
     "fieldname": "amount",
     "fieldtype": "Currency",
-    "label": "Requested Amount",
+    "label": "Amount",
     "options": "",
     "read_only": 0,
     "reqd": 1
@@ -635,7 +651,7 @@
     "default": "",
     "fieldname": "reason",
     "fieldtype": "Text",
-    "label": "Reason / Justification",
+    "label": "Reason",
     "options": "",
     "read_only": 0,
     "reqd": 0
@@ -644,16 +660,16 @@
     "default": "",
     "fieldname": "request_date",
     "fieldtype": "Date",
-    "label": "Request Date",
+    "label": "Request date",
     "options": "",
     "read_only": 0,
-    "reqd": 1
+    "reqd": 0
    },
    {
     "default": "",
     "fieldname": "supporting_document",
     "fieldtype": "Attach",
-    "label": "Supporting Document",
+    "label": "Supporting document",
     "options": "",
     "read_only": 0,
     "reqd": 0

@@ -2028,6 +2028,11 @@
     "state": "Draft"
    },
    {
+    "allow_edit": "DGM",
+    "doc_status": "0",
+    "state": "DGM Review"
+   },
+   {
     "allow_edit": "IFA",
     "doc_status": "0",
     "state": "IFA Review"
@@ -2045,17 +2050,45 @@
   ],
   "transitions": [
    {
-    "action": "Send to IFA",
+    "action": "Send to DGM",
     "allow_self_approval": 1,
     "allowed": "Budget Section",
-    "next_state": "IFA Review",
+    "next_state": "DGM Review",
     "state": "Draft"
+   },
+   {
+    "action": "Forward to IFA",
+    "allow_self_approval": 1,
+    "allowed": "DGM",
+    "next_state": "IFA Review",
+    "state": "DGM Review"
+   },
+   {
+    "action": "Return",
+    "allow_self_approval": 1,
+    "allowed": "DGM",
+    "next_state": "Draft",
+    "state": "DGM Review"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "DGM",
+    "next_state": "Rejected",
+    "state": "DGM Review"
    },
    {
     "action": "Approve",
     "allow_self_approval": 1,
     "allowed": "IFA",
     "next_state": "Approved",
+    "state": "IFA Review"
+   },
+   {
+    "action": "Return",
+    "allow_self_approval": 1,
+    "allowed": "IFA",
+    "next_state": "Draft",
     "state": "IFA Review"
    },
    {
