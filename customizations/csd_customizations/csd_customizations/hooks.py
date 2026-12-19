@@ -920,3 +920,6 @@ after_migrate = ["csd_customizations.studio_apply.run"]
 # CSD theme (hand-written, outside the generated block)
 app_include_css = "/api/method/csd_customizations.theme.css"
 web_include_css = "/api/method/csd_customizations.theme.css"
+
+# Sandbox one-time code for the second sign-in step (hand-written, outside the generated block)
+before_request = ["csd_customizations.sandbox_otp.install"]
