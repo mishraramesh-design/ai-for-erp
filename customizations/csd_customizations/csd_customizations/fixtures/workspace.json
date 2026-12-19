@@ -352,7 +352,20 @@
   "name": "CSD Masters Hub",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "Purchase Manager"
+   },
+   {
+    "role": "Stores Section Head"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Item Manager"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -453,7 +466,29 @@
    }
   ],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "GM"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "AAO Coordinator"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "DGM Finance"
+   },
+   {
+    "role": "CDA"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -492,7 +527,20 @@
   "name": "Storekeeper Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "Chief Store Keeper"
+   },
+   {
+    "role": "Storekeeper"
+   },
+   {
+    "role": "Depot Manager"
+   },
+   {
+    "role": "Depot User"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -543,7 +591,26 @@
   "name": "PRGO and Allocation Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "Stores Section Head"
+   },
+   {
+    "role": "PRGO Committee"
+   },
+   {
+    "role": "Purchase Manager"
+   },
+   {
+    "role": "GM"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Stores Branch Reviewer"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -594,7 +661,26 @@
   "name": "Screening and Products Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "Screening Committee"
+   },
+   {
+    "role": "BoA Member"
+   },
+   {
+    "role": "PNC Member"
+   },
+   {
+    "role": "Stores Section Head"
+   },
+   {
+    "role": "Stores Branch Reviewer"
+   },
+   {
+    "role": "Quality Manager"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -633,7 +719,17 @@
   "name": "Board Meetings Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "PNC Member"
+   },
+   {
+    "role": "BoA Member"
+   },
+   {
+    "role": "Stores Section Head"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -678,7 +774,35 @@
   "name": "Budget and Cash Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "DGM"
+   },
+   {
+    "role": "DGM Finance"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "GM"
+   },
+   {
+    "role": "Cash Book"
+   },
+   {
+    "role": "HO Imprest"
+   },
+   {
+    "role": "Accounts Manager"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -729,7 +853,20 @@
   "name": "Bills and Payments Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "AAO Bills"
+   },
+   {
+    "role": "AAO Coordinator"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "Accounts Manager"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -774,7 +911,26 @@
   "name": "Approver Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "GM"
+   },
+   {
+    "role": "DGM"
+   },
+   {
+    "role": "JGM-I"
+   },
+   {
+    "role": "CS Directorate"
+   },
+   {
+    "role": "AGM"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -825,7 +981,11 @@
   "name": "Supplier Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "Supplier"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -876,7 +1036,17 @@
   "name": "URC Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "URC Officer-in-Charge"
+   },
+   {
+    "role": "URC Demand User"
+   },
+   {
+    "role": "CSD Portal User"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "New",
@@ -921,7 +1091,17 @@
   "name": "Depot Invoice Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "Depot Invoice Section"
+   },
+   {
+    "role": "Depot Accounts"
+   },
+   {
+    "role": "Depot Manager"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -960,7 +1140,23 @@
   "name": "Cash and Imprest Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "Cash Book"
+   },
+   {
+    "role": "HO Imprest"
+   },
+   {
+    "role": "Depot Cashier"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "Accounts Manager"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",
@@ -1005,7 +1201,26 @@
   "name": "Directorate and Audit Home",
   "number_cards": [],
   "public": 1,
-  "roles": [],
+  "roles": [
+   {
+    "role": "CS Directorate"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "CDA"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "GM"
+   },
+   {
+    "role": "JGM-I"
+   }
+  ],
   "shortcuts": [
    {
     "doc_view": "List",

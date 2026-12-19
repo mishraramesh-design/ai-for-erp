@@ -1988,3 +1988,20 @@ QD on field "custom_demand_cycle" of Material Request
 - Requirement 100364: System messages in plain language (manual C12, FRS 1869): a user guide article that explains each rule message and what to do next. [[studio-ops]][{"op":"seed_records","doctype":"Help Article","records":[{"title":"System messages and what t
   - Insert 1 starter record(s) into Help Article
 
+## Explicit operations for 100365  (`01MA7K46KC96W400EY8RVG5SNV`, risk low)
+- Requirement 100365: Role-based home screens (manual H01-H17): each home workspace is visible only to the roles that use it, so a supplier or URC officer no longer sees internal finance and approval screens. [[studio-ops]][{"op":"create_workspace","title":"Stor
+  - Create workspace "Storekeeper Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "PRGO and Allocation Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "Screening and Products Home" with 0 number card(s), 0 chart(s) and 4 shortcut(s)
+  - Create workspace "Board Meetings Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Budget and Cash Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "Bills and Payments Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Approver Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "Supplier Home" with 0 number card(s), 0 chart(s) and 6 shortcut(s)
+  - Create workspace "URC Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Depot Invoice Home" with 0 number card(s), 0 chart(s) and 4 shortcut(s)
+  - Create workspace "Cash and Imprest Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Directorate and Audit Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s)
+  - Create workspace "Finance Control Room" with 4 number card(s), 2 chart(s) and 4 shortcut(s)
+  - Create workspace "CSD Masters Hub" with 0 number card(s), 0 chart(s) and 10 shortcut(s)
+
