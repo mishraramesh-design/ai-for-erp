@@ -64,5 +64,173 @@
   "doctype": "Role",
   "name": "Regional Manager",
   "role_name": "Regional Manager"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "IFA",
+  "role_name": "IFA"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "CDA",
+  "role_name": "CDA"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "GM",
+  "role_name": "GM"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "JGM-I",
+  "role_name": "JGM-I"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "DGM",
+  "role_name": "DGM"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "DGM Finance",
+  "role_name": "DGM Finance"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "AGM",
+  "role_name": "AGM"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Chief Store Keeper",
+  "role_name": "Chief Store Keeper"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Storekeeper",
+  "role_name": "Storekeeper"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Depot Cashier",
+  "role_name": "Depot Cashier"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Fund Controller",
+  "role_name": "Fund Controller"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "AAO Bills",
+  "role_name": "AAO Bills"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "AAO Coordinator",
+  "role_name": "AAO Coordinator"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Cash Book",
+  "role_name": "Cash Book"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "GL Section",
+  "role_name": "GL Section"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "HO Imprest",
+  "role_name": "HO Imprest"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Budget Section",
+  "role_name": "Budget Section"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "PNC Member",
+  "role_name": "PNC Member"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "BoA Member",
+  "role_name": "BoA Member"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Screening Committee",
+  "role_name": "Screening Committee"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "PRGO Committee",
+  "role_name": "PRGO Committee"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "MS Branch",
+  "role_name": "MS Branch"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Sales Journal",
+  "role_name": "Sales Journal"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Depot Accounts",
+  "role_name": "Depot Accounts"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Depot Invoice Section",
+  "role_name": "Depot Invoice Section"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Stores Branch Reviewer",
+  "role_name": "Stores Branch Reviewer"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Stores Section Head",
+  "role_name": "Stores Section Head"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "URC Officer-in-Charge",
+  "role_name": "URC Officer-in-Charge"
  }
 ]

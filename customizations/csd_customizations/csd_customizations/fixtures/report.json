@@ -701,5 +701,28 @@
   "report_name": "PoC MR List",
   "report_type": "Report Builder",
   "roles": []
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [[\"Payment Entry\", \"docstatus\", \"=\", 1, false]], \"fields\": [[\"posting_date\", \"Payment Entry\"], [\"payment_type\", \"Payment Entry\"], [\"party_type\", \"Payment Entry\"], [\"party\", \"Payment Entry\"], [\"mode_of_payment\", \"Payment Entry\"], [\"paid_amount\", \"Payment Entry\"]], \"order_by\": \"`tabPayment Entry`.`posting_date` desc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "Receipts and Payments",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Receipts and Payments",
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "Cash Book"
+   }
+  ]
  }
 ]

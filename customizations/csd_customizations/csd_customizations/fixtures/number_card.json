@@ -354,5 +354,55 @@
   "show_percentage_stats": 1,
   "stats_time_interval": "Daily",
   "type": "Document Type"
+ },
+ {
+  "color": "#e0a800",
+  "doctype": "Number Card",
+  "document_type": "BFA",
+  "filters_json": "[[\"BFA\", \"workflow_state\", \"=\", \"IFA Approval\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Bills awaiting IFA",
+  "name": "Bills awaiting IFA",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "color": "#c0392b",
+  "doctype": "Number Card",
+  "document_type": "BFA",
+  "filters_json": "[[\"BFA\", \"workflow_state\", \"=\", \"On Hold\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Bills on hold",
+  "name": "Bills on hold",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Fund Requisition",
+  "filters_json": "[[\"Fund Requisition\", \"workflow_state\", \"=\", \"Fund Controller Review\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Fund requisitions pending",
+  "name": "Fund requisitions pending",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "PRGO",
+  "filters_json": "[[\"PRGO\", \"workflow_state\", \"=\", \"GM Approval\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "PRGOs awaiting GM",
+  "name": "PRGOs awaiting GM",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
  }
 ]

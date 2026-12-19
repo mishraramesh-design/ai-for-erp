@@ -383,6 +383,126 @@ PERMISSIONS = [
    "create"
   ],
   "role": "Accounts User"
+ },
+ {
+  "doctype": "Purchase Receipt",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "print",
+   "email"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Purchase Receipt",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "print"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "submit",
+   "report",
+   "print"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Quality Inspection",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "submit",
+   "report",
+   "print"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Quality Inspection Template",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Screening Committee"
+ },
+ {
+  "doctype": "Quality Inspection Template",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Item",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Warehouse",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Storekeeper"
+ },
+ {
+  "doctype": "Warehouse",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Stock Entry",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "submit",
+   "report",
+   "print"
+  ],
+  "role": "Chief Store Keeper"
+ },
+ {
+  "doctype": "Stock Entry",
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report"
+  ],
+  "role": "Storekeeper"
  }
 ]
 
@@ -396,6 +516,31 @@ SETTINGS = [
   "doctype": "CSD Desk Theme",
   "field": "css",
   "value": ".list-row:hover, .result .list-row-container:hover { background: #fff3ea !important; }\n.form-control[readonly], .form-control[disabled] { opacity: 1 !important; }"
+ },
+ {
+  "doctype": "Buying Settings",
+  "field": "po_required",
+  "value": "Yes"
+ },
+ {
+  "doctype": "Buying Settings",
+  "field": "pr_required",
+  "value": "Yes"
+ },
+ {
+  "doctype": "System Settings",
+  "field": "allow_consecutive_login_attempts",
+  "value": 5
+ },
+ {
+  "doctype": "System Settings",
+  "field": "allow_login_after_fail",
+  "value": 900
+ },
+ {
+  "doctype": "System Settings",
+  "field": "session_expiry",
+  "value": "02:00"
  }
 ]
 

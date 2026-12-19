@@ -283,5 +283,34 @@
   "dashboard_name": "PoC Material Request Dashboard",
   "doctype": "Dashboard",
   "name": "PoC Material Request Dashboard"
+ },
+ {
+  "cards": [
+   {
+    "card": "Bills awaiting IFA"
+   },
+   {
+    "card": "Bills on hold"
+   },
+   {
+    "card": "Fund requisitions pending"
+   },
+   {
+    "card": "PRGOs awaiting GM"
+   }
+  ],
+  "charts": [
+   {
+    "chart": "Bills by stage",
+    "width": "Half"
+   },
+   {
+    "chart": "Payments by month",
+    "width": "Half"
+   }
+  ],
+  "dashboard_name": "Finance Control",
+  "doctype": "Dashboard",
+  "name": "Finance Control"
  }
 ]

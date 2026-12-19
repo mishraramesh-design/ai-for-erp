@@ -659,5 +659,268 @@
     "reqd": 0
    }
   ]
+ },
+ {
+  "allow_edit": 0,
+  "allow_multiple": 1,
+  "anonymous": 0,
+  "apply_document_permissions": 1,
+  "button_label": "Submit",
+  "doc_type": "Supplier Invoice Submission",
+  "doctype": "Web Form",
+  "introduction_text": "Submit your invoice against a Purchase Order. You can track its status in the list below.",
+  "is_standard": 0,
+  "list_columns": [
+   {
+    "fieldname": "purchase_order",
+    "fieldtype": "Link",
+    "label": "Purchase Order"
+   },
+   {
+    "fieldname": "invoice_number",
+    "fieldtype": "Data",
+    "label": "Invoice number"
+   },
+   {
+    "fieldname": "amount",
+    "fieldtype": "Currency",
+    "label": "Invoice amount"
+   },
+   {
+    "fieldname": "status",
+    "fieldtype": "Select",
+    "label": "Status"
+   }
+  ],
+  "login_required": 1,
+  "module": "Custom",
+  "name": "submit-an-invoice",
+  "published": 1,
+  "route": "supplier-invoice-submission",
+  "show_list": 1,
+  "success_message": "Your invoice has been received.",
+  "title": "Submit an invoice",
+  "web_form_fields": [
+   {
+    "default": "",
+    "fieldname": "purchase_order",
+    "fieldtype": "Link",
+    "label": "Purchase Order",
+    "options": "Purchase Order",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "purchase_receipt",
+    "fieldtype": "Link",
+    "label": "Purchase Receipt",
+    "options": "Purchase Receipt",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "invoice_number",
+    "fieldtype": "Data",
+    "label": "Invoice number",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "invoice_date",
+    "fieldtype": "Date",
+    "label": "Invoice date",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "amount",
+    "fieldtype": "Currency",
+    "label": "Invoice amount",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "eway_bill_number",
+    "fieldtype": "Data",
+    "label": "E-way bill number",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "invoice_copy",
+    "fieldtype": "Attach",
+    "label": "Invoice copy",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "status",
+    "fieldtype": "Select",
+    "label": "Status",
+    "options": "Submitted\nUnder check\nBFA prepared\nRejected",
+    "read_only": 1,
+    "reqd": 0
+   }
+  ]
+ },
+ {
+  "allow_edit": 0,
+  "allow_multiple": 1,
+  "anonymous": 0,
+  "apply_document_permissions": 1,
+  "button_label": "Submit",
+  "doc_type": "PO Extension Request",
+  "doctype": "Web Form",
+  "introduction_text": "Ask for more time to deliver against a Purchase Order. State the new date and the reason.",
+  "is_standard": 0,
+  "list_columns": [
+   {
+    "fieldname": "purchase_order",
+    "fieldtype": "Link",
+    "label": "Purchase Order"
+   },
+   {
+    "fieldname": "requested_date",
+    "fieldtype": "Date",
+    "label": "Requested delivery date"
+   }
+  ],
+  "login_required": 1,
+  "module": "Custom",
+  "name": "request-a-delivery-extension",
+  "published": 1,
+  "route": "po-extension-request",
+  "show_list": 1,
+  "success_message": "Your request has been sent for approval.",
+  "title": "Request a delivery extension",
+  "web_form_fields": [
+   {
+    "default": "",
+    "fieldname": "purchase_order",
+    "fieldtype": "Link",
+    "label": "Purchase Order",
+    "options": "Purchase Order",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "requested_date",
+    "fieldtype": "Date",
+    "label": "Requested delivery date",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "reason",
+    "fieldtype": "Small Text",
+    "label": "Reason",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   }
+  ]
+ },
+ {
+  "allow_edit": 0,
+  "allow_multiple": 1,
+  "anonymous": 0,
+  "apply_document_permissions": 1,
+  "button_label": "Submit",
+  "doc_type": "URC Loan Request",
+  "doctype": "Web Form",
+  "introduction_text": "Apply for a loan. Loans up to Rs 10,00,000 and up to 36 months can be requested here.",
+  "is_standard": 0,
+  "list_columns": [
+   {
+    "fieldname": "urc",
+    "fieldtype": "Link",
+    "label": "Unit run canteen"
+   },
+   {
+    "fieldname": "amount",
+    "fieldtype": "Currency",
+    "label": "Amount"
+   },
+   {
+    "fieldname": "tenure_months",
+    "fieldtype": "Int",
+    "label": "Tenure in months"
+   },
+   {
+    "fieldname": "status",
+    "fieldtype": "Data",
+    "label": "Status"
+   }
+  ],
+  "login_required": 1,
+  "module": "Custom",
+  "name": "apply-for-a-urc-loan",
+  "published": 1,
+  "route": "urc-loan-application",
+  "show_list": 1,
+  "success_message": "Your loan application has been received.",
+  "title": "Apply for a URC loan",
+  "web_form_fields": [
+   {
+    "default": "",
+    "fieldname": "urc",
+    "fieldtype": "Link",
+    "label": "Unit run canteen",
+    "options": "Customer",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "amount",
+    "fieldtype": "Currency",
+    "label": "Amount",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "tenure_months",
+    "fieldtype": "Int",
+    "label": "Tenure in months",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "purpose",
+    "fieldtype": "Text",
+    "label": "Purpose",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "status",
+    "fieldtype": "Data",
+    "label": "Status",
+    "options": "",
+    "read_only": 1,
+    "reqd": 0
+   }
+  ]
  }
 ]

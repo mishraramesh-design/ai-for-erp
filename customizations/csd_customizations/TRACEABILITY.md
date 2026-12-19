@@ -1380,3 +1380,160 @@ QD on field "custom_demand_cycle" of Material Request
   - Grant role "Accounts Manager" on Bank Reconciliation Tool (level 0): read, write, create
   - Grant role "Accounts User" on Bank Reconciliation Tool (level 0): read, write, create
 
+## Product screening checklist  (`01MA726HZG8SYYCJ2VCM8MJCY7`, risk medium)
+- Requirement 100306: Screening checklist for new products (manual screen 2.3 Screening Report; PoC route: standard Quality Inspection used as the screening checklist). Use exactly these two seed_records operations in this order: [{"op":"seed_records","doctype":
+  - Insert 5 starter record(s) into Quality Inspection Parameter
+  - Insert 1 starter record(s) into Quality Inspection Template
+
+## Role directory and session rules  (`01MA726W12T8361DSQ1598MR1S`, risk medium)
+- Requirement 100303: Roles named in the CSD user manual Appendix A (RFP PoC closure, reconciliation item A2 and Role directory). Create each of these roles and nothing else. Use exactly these operations, one create_role each: [{"op":"create_role","role_name":"I
+  - Create role "IFA"
+  - Create role "CDA"
+  - Create role "GM"
+  - Create role "JGM-I"
+  - Create role "DGM"
+  - Create role "DGM Finance"
+  - Create role "AGM"
+  - Create role "Chief Store Keeper"
+  - Create role "Storekeeper"
+  - Create role "Depot Cashier"
+  - Create role "Fund Controller"
+  - Create role "AAO Bills"
+  - Create role "AAO Coordinator"
+  - Create role "Cash Book"
+  - Create role "GL Section"
+  - Create role "HO Imprest"
+  - Create role "Budget Section"
+  - Create role "PNC Member"
+  - Create role "BoA Member"
+  - Create role "Screening Committee"
+  - Create role "PRGO Committee"
+  - Create role "MS Branch"
+  - Create role "Sales Journal"
+  - Create role "Depot Accounts"
+  - Create role "Depot Invoice Section"
+  - Create role "Stores Branch Reviewer"
+  - Create role "Stores Section Head"
+  - Create role "URC Officer-in-Charge"
+
+## Form-2 Goods Received Statement  (`01MA72709V9S1VPVEM4DPB6E5G`, risk low)
+- Requirement 100308: Form-2 goods received statement (manual screen 6.3; PoC route: Purchase Receipt with a Form-2 print format). Use exactly this one create_print_format operation: {"op":"create_print_format","name":"Form-2 Goods Received Statement","doctype":
+  - Create print format "Form-2 Goods Received Statement" for Purchase Receipt
+
+## Invoice matching and accounting periods  (`01MA727JT1QD9NA8XV1PSH2836`, risk medium)
+- Requirement 100305: Three-way match on supplier invoices (manual screen 7.3 Bill Scrutiny and Three-way Match; RFP PoC closure). A Purchase Invoice for stock items must reference a Purchase Order and a Purchase Receipt. Use exactly these two set_setting operat
+  - Set Buying Settings › po_required = Yes
+  - Set Buying Settings › pr_required = Yes
+
+## Explicit operations for 100314  (`01MA73KMGXCP1QB7MNYGGSNXGS`, risk high)
+- Requirement 100314: Sign-in and session rules (manual L1, L8): lock out after 5 failed sign-ins for 15 minutes; end a session after 2 hours idle. [[studio-ops]][{"op":"set_setting","doctype":"System Settings","field":"allow_consecutive_login_attempts","value":
+  - Set System Settings › allow_consecutive_login_attempts = 5
+  - Set System Settings › allow_login_after_fail = 900
+  - Set System Settings › session_expiry = 02:00
+
+## Explicit operations for 100316  (`01MA73KRF3WYNBK41RNMFP1TQS`, risk high)
+- Requirement 100316: Warehouse roles on goods receipt, quality inspection and stock (manual 6.2, 6.3, 6.5; Role directory). [[studio-ops]][{"op":"add_permission","doctype":"Purchase Receipt","role":"Chief Store Keeper","permlevel":0,"read":true,"write":true,"cr
+  - Grant role "Chief Store Keeper" on Purchase Receipt (level 0): read, write, create, report, print, email
+  - Grant role "Storekeeper" on Purchase Receipt (level 0): read, write, create, report, print
+  - Grant role "Chief Store Keeper" on Quality Inspection (level 0): read, write, create, submit, report, print
+  - Grant role "Screening Committee" on Quality Inspection (level 0): read, write, create, submit, report, print
+  - Grant role "Screening Committee" on Quality Inspection Template (level 0): read, report
+  - Grant role "Chief Store Keeper" on Quality Inspection Template (level 0): read, report
+  - Grant role "Storekeeper" on Item (level 0): read, report
+  - Grant role "Storekeeper" on Warehouse (level 0): read, report
+  - Grant role "Chief Store Keeper" on Warehouse (level 0): read, report
+  - Grant role "Chief Store Keeper" on Stock Entry (level 0): read, write, create, submit, report, print
+  - Grant role "Storekeeper" on Stock Entry (level 0): read, write, create, report
+
+## Explicit operations for 100317  (`01MA73PQXGZSASB5GSYK08P7AB`, risk high)
+- Requirement 100317: Form-2 approval on Purchase Receipt and purchase returns (manual 6.3, 6.5): the Chief Store Keeper sends the statement to the Depot Manager, who approves acceptance (posts stock) or returns it. [[studio-ops]][{"op":"create_workflow","name":
+  - Create workflow "Form-2 Approval" on Purchase Receipt: 5 states, 5 transitions
+
+## Explicit operations for 100319  (`01MA73RWQSPBV6D7MP64TEK99Z`, risk medium)
+- Requirement 100319: Barcode scan on goods receipt (manual 6.2): give five items an EAN-13 barcode. [[studio-ops]][{"op":"seed_records","doctype":"Item","key_field":"item_code","update_existing":true,"records":[{"item_code":"SKU001","barcodes":[{"barcode":"8901
+  - Insert 5 starter record(s) into Item
+
+## Explicit operations for 100320  (`01MA73THMXA6XDW6FR8GTEA96F`, risk high)
+- Requirement 100320: Gate-in validation (manual 6.1): the Chief Store Keeper records the vehicle against a Purchase Order with invoice and e-way bill, sees the allocation balance and delivery window, then approves, holds or rejects the vehicle. [[studio-ops]][{
+  - Create DocType "Gate Entry" in module Stock with 13 fields and 4 role permission(s)
+  - Add server script "Gate Entry - allocation balance and delivery window" on Gate Entry (before save)
+  - Create workflow "Gate-in Validation" on Gate Entry: 4 states, 5 transitions
+
+## Explicit operations for 100321, 100325  (`01MA74AP1YPJ3Z66CWDT5JZ2EB`, risk high)
+- Requirement 100321: PRGO chain (manual 4.1-4.4, 5.3, 5.4): a requirement-generation order with committee concurrence, IFA U.O. number, GM approval with e-sign reference, allocation summary per depot, and PO extension request, each with an approval workflow. [[
+- Requirement 100325: Demand windows and MSTC (manual 3.1-3.3): a window per depot for provisional and final demand, and an MSTC statement with denials, forced items and dues-in, returned for correction when wrong. [[studio-ops]][{"op":"create_doctype","name":"D
+  - Create child table "PRGO Committee Concurrence" in module Custom with 5 fields
+  - Create DocType "PRGO" in module Custom with 8 fields and 4 role permission(s)
+  - Create child table "PRGO Allocation Line" in module Custom with 4 fields
+  - Create DocType "PRGO Allocation Summary" in module Custom with 4 fields and 3 role permission(s)
+  - Create DocType "PO Extension Request" in module Custom with 5 fields and 4 role permission(s)
+  - Create DocType "Demand Window" in module Custom with 5 fields and 3 role permission(s)
+  - Create child table "MSTC Line" in module Custom with 5 fields
+  - Create DocType "MSTC Statement" in module Custom with 5 fields and 3 role permission(s)
+  - Add server script "PRGO Allocation Summary - total" on PRGO Allocation Summary (before save)
+  - Add server script "Demand Window - status" on Demand Window (before save)
+  - Create workflow "PRGO Approval" on PRGO: 6 states, 7 transitions
+  - Create workflow "PO Extension Approval" on PO Extension Request: 3 states, 2 transitions
+  - Create workflow "MSTC Review" on MSTC Statement: 4 states, 4 transitions
+
+## Explicit operations for 100322  (`01MA74AP21JJMHGE1SEB70EMTX`, risk high)
+- Requirement 100322: PNC and BoA meetings (manual 2.5, 2.6): meeting record with attendees, agenda, decisions and minutes, with approval before minutes are issued. [[studio-ops]][{"op":"create_doctype","name":"Meeting Attendee","module":"Custom","naming":"serie
+  - Create child table "Meeting Attendee" in module Custom with 3 fields
+  - Create DocType "BoA Meeting" in module Custom with 6 fields and 3 role permission(s)
+  - Create DocType "PNC Meeting" in module Custom with 5 fields and 3 role permission(s)
+  - Create workflow "BoA Meeting Flow" on BoA Meeting: 3 states, 2 transitions
+  - Create workflow "PNC Meeting Flow" on PNC Meeting: 3 states, 2 transitions
+
+## Explicit operations for 100323, 100324  (`01MA74AP24HF6E04MK7N3X22ZT`, risk high)
+- Requirement 100323: Budget chain (manual 8.1-8.4, 9.1, 9.2, 10.1, 10.2, H16): budget proposal with versions, re-appropriation, fund requisition and correction request, each with approval workflow. [[studio-ops]][{"op":"create_doctype","name":"Budget Proposal",
+- Requirement 100324: Bill for approval (manual 7.2-7.4): a BFA record per supplier invoice showing the three-way match against the PO and the goods receipt, with hold reason and approval before payment. [[studio-ops]][{"op":"create_doctype","name":"BFA","module
+  - Create DocType "Budget Proposal" in module Custom with 6 fields and 4 role permission(s)
+  - Create DocType "Budget Reappropriation" in module Custom with 5 fields and 3 role permission(s)
+  - Create DocType "Fund Requisition" in module Custom with 5 fields and 4 role permission(s)
+  - Create DocType "Correction Request" in module Custom with 4 fields and 4 role permission(s)
+  - Create DocType "BFA" in module Custom with 7 fields and 4 role permission(s)
+  - Add server script "BFA - three-way match" on BFA (before save)
+  - Create workflow "Budget Proposal Approval" on Budget Proposal: 5 states, 6 transitions
+  - Create workflow "Reappropriation Approval" on Budget Reappropriation: 4 states, 3 transitions
+  - Create workflow "Fund Requisition Approval" on Fund Requisition: 4 states, 3 transitions
+  - Create workflow "Correction Approval" on Correction Request: 3 states, 2 transitions
+  - Create workflow "BFA Approval" on BFA: 5 states, 6 transitions
+
+## Explicit operations for 100330  (`01MA74MZDNTRQ9C3RSH2SM4RE5`, risk medium)
+- Requirement 100330: URC loan sanction notification (manual 13.1). [[studio-ops]][{"op":"create_notification","name":"URC loan status changed","doctype":"URC Loan Request","event":"Value Change","value_changed":"workflow_state","subject":"Your loan {{ doc.name 
+  - Create system notification notification "URC loan status changed" on URC Loan Request (Value Change)
+
+## Explicit operations for 100331  (`01MA74MZDQ4KEAYY2G5R2EHNZ7`, risk medium)
+- Requirement 100331: Help category for the CSD ERP user guide (manual C6). [[studio-ops]][{"op":"seed_records","doctype":"Help Category","key_field":"category_name","records":[{"category_name":"CSD ERP user guide","published":1}]}][[/studio-ops]]
+  - Insert 1 starter record(s) into Help Category
+
+## Explicit operations for 100332  (`01MA74PPRYBCTWNHD5QFTRZF9G`, risk high)
+- Requirement 100332: Supplier portal forms (manual 5.4, 7.1, 7.5): invoice submission record and portal form, and delivery-extension request on the portal. [[studio-ops]][{"op":"create_doctype","name":"Supplier Invoice Submission","module":"Custom","naming":"se
+  - Create DocType "Supplier Invoice Submission" in module Custom with 8 fields and 3 role permission(s)
+  - Create portal web form "Submit an invoice" (/supplier-invoice-submission) on Supplier Invoice Submission with 8 field(s)
+  - Create portal web form "Request a delivery extension" (/po-extension-request) on PO Extension Request with 3 field(s)
+
+## Explicit operations for 100334  (`01MA74PPS2X1VNNDKDPSRX479B`, risk medium)
+- Requirement 100334: Masters hub and help articles (manual C3, C6, A5). [[studio-ops]][{"op":"create_workspace","title":"CSD Masters Hub","module":"Custom","shortcuts":[{"label":"Items","doctype":"Item"},{"label":"Suppliers","doctype":"Supplier"},{"label":"Ware
+  - Insert 3 starter record(s) into Help Article
+  - Create workspace "CSD Masters Hub" with 0 number card(s), 0 chart(s) and 10 shortcut(s)
+
+## Explicit operations for 100336  (`01MA74SJNZHBX40HA08ETQJWQA`, risk high)
+- Requirement 100336: URC loan eligibility, portal form and sanction letter, and BFA print (manual 7.2, 13.1, 13.2). [[studio-ops]][{"op":"add_server_validation","doctype":"URC Loan Request","event":"before_save","name":"URC Loan Request - eligibility and amount
+  - Add server script "URC Loan Request - eligibility and amount band" on URC Loan Request (before save)
+  - Create portal web form "Apply for a URC loan" (/urc-loan-application) on URC Loan Request with 5 field(s)
+  - Create print format "URC Loan Sanction Letter" for URC Loan Request
+  - Create print format "Bill for Approval" for BFA
+
+## Explicit operations for 100337  (`01MA74YQDZFE39MQ3CXGSJWQNB`, risk low)
+- Requirement 100337: Finance control dashboard and Receipts and Payments report (manual 11.2, 12.1, 14.2). [[studio-ops]][{"op":"create_number_card","label":"Bills awaiting IFA","doctype":"BFA","function":"Count","filters":[{"field":"workflow_state","operator":
+  - Create number card "Bills awaiting IFA": Count on BFA
+  - Create number card "Bills on hold": Count on BFA
+  - Create number card "Fund requisitions pending": Count on Fund Requisition
+  - Create number card "PRGOs awaiting GM": Count on PRGO
+  - Create bar chart "Bills by stage" on BFA
+  - Create bar chart "Payments by month" on Payment Entry
+  - Create report "Receipts and Payments" on Payment Entry with 6 columns
+  - Create dashboard "Finance Control" with 2 chart(s) and 4 number card(s)
+  - Create workspace "Finance Control Room" with 4 number card(s), 2 chart(s) and 4 shortcut(s)
+

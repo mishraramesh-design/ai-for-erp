@@ -2956,6 +2956,325 @@
    "risk": "high",
    "session": "a484fea37659",
    "title": "Grant Bank Reconciliation Tool access to Accounts roles"
+  },
+  {
+   "change_set": "01MA726HZG8SYYCJ2VCM8MJCY7",
+   "created_by": "run:f1b5cd3856ac",
+   "operations": [
+    "Insert 5 starter record(s) into Quality Inspection Parameter",
+    "Insert 1 starter record(s) into Quality Inspection Template"
+   ],
+   "requirements": [
+    100306
+   ],
+   "risk": "medium",
+   "session": "f1b5cd3856ac",
+   "title": "Product screening checklist"
+  },
+  {
+   "change_set": "01MA726W12T8361DSQ1598MR1S",
+   "created_by": "run:f1b5cd3856ac",
+   "operations": [
+    "Create role \"IFA\"",
+    "Create role \"CDA\"",
+    "Create role \"GM\"",
+    "Create role \"JGM-I\"",
+    "Create role \"DGM\"",
+    "Create role \"DGM Finance\"",
+    "Create role \"AGM\"",
+    "Create role \"Chief Store Keeper\"",
+    "Create role \"Storekeeper\"",
+    "Create role \"Depot Cashier\"",
+    "Create role \"Fund Controller\"",
+    "Create role \"AAO Bills\"",
+    "Create role \"AAO Coordinator\"",
+    "Create role \"Cash Book\"",
+    "Create role \"GL Section\"",
+    "Create role \"HO Imprest\"",
+    "Create role \"Budget Section\"",
+    "Create role \"PNC Member\"",
+    "Create role \"BoA Member\"",
+    "Create role \"Screening Committee\"",
+    "Create role \"PRGO Committee\"",
+    "Create role \"MS Branch\"",
+    "Create role \"Sales Journal\"",
+    "Create role \"Depot Accounts\"",
+    "Create role \"Depot Invoice Section\"",
+    "Create role \"Stores Branch Reviewer\"",
+    "Create role \"Stores Section Head\"",
+    "Create role \"URC Officer-in-Charge\""
+   ],
+   "requirements": [
+    100303
+   ],
+   "risk": "medium",
+   "session": "f1b5cd3856ac",
+   "title": "Role directory and session rules"
+  },
+  {
+   "change_set": "01MA72709V9S1VPVEM4DPB6E5G",
+   "created_by": "run:f1b5cd3856ac",
+   "operations": [
+    "Create print format \"Form-2 Goods Received Statement\" for Purchase Receipt"
+   ],
+   "requirements": [
+    100308
+   ],
+   "risk": "low",
+   "session": "f1b5cd3856ac",
+   "title": "Form-2 Goods Received Statement"
+  },
+  {
+   "change_set": "01MA727JT1QD9NA8XV1PSH2836",
+   "created_by": "run:f1b5cd3856ac",
+   "operations": [
+    "Set Buying Settings › po_required = Yes",
+    "Set Buying Settings › pr_required = Yes"
+   ],
+   "requirements": [
+    100305
+   ],
+   "risk": "medium",
+   "session": "f1b5cd3856ac",
+   "title": "Invoice matching and accounting periods"
+  },
+  {
+   "change_set": "01MA73KMGXCP1QB7MNYGGSNXGS",
+   "created_by": "run:b990d5f1890b",
+   "operations": [
+    "Set System Settings › allow_consecutive_login_attempts = 5",
+    "Set System Settings › allow_login_after_fail = 900",
+    "Set System Settings › session_expiry = 02:00"
+   ],
+   "requirements": [
+    100314
+   ],
+   "risk": "high",
+   "session": "b990d5f1890b",
+   "title": "Explicit operations for 100314"
+  },
+  {
+   "change_set": "01MA73KRF3WYNBK41RNMFP1TQS",
+   "created_by": "run:b990d5f1890b",
+   "operations": [
+    "Grant role \"Chief Store Keeper\" on Purchase Receipt (level 0): read, write, create, report, print, email",
+    "Grant role \"Storekeeper\" on Purchase Receipt (level 0): read, write, create, report, print",
+    "Grant role \"Chief Store Keeper\" on Quality Inspection (level 0): read, write, create, submit, report, print",
+    "Grant role \"Screening Committee\" on Quality Inspection (level 0): read, write, create, submit, report, print",
+    "Grant role \"Screening Committee\" on Quality Inspection Template (level 0): read, report",
+    "Grant role \"Chief Store Keeper\" on Quality Inspection Template (level 0): read, report",
+    "Grant role \"Storekeeper\" on Item (level 0): read, report",
+    "Grant role \"Storekeeper\" on Warehouse (level 0): read, report",
+    "Grant role \"Chief Store Keeper\" on Warehouse (level 0): read, report",
+    "Grant role \"Chief Store Keeper\" on Stock Entry (level 0): read, write, create, submit, report, print",
+    "Grant role \"Storekeeper\" on Stock Entry (level 0): read, write, create, report"
+   ],
+   "requirements": [
+    100316
+   ],
+   "risk": "high",
+   "session": "b990d5f1890b",
+   "title": "Explicit operations for 100316"
+  },
+  {
+   "change_set": "01MA73PQXGZSASB5GSYK08P7AB",
+   "created_by": "run:b990d5f1890b",
+   "operations": [
+    "Create workflow \"Form-2 Approval\" on Purchase Receipt: 5 states, 5 transitions"
+   ],
+   "requirements": [
+    100317
+   ],
+   "risk": "high",
+   "session": "b990d5f1890b",
+   "title": "Explicit operations for 100317"
+  },
+  {
+   "change_set": "01MA73RWQSPBV6D7MP64TEK99Z",
+   "created_by": "run:b990d5f1890b",
+   "operations": [
+    "Insert 5 starter record(s) into Item"
+   ],
+   "requirements": [
+    100319
+   ],
+   "risk": "medium",
+   "session": "b990d5f1890b",
+   "title": "Explicit operations for 100319"
+  },
+  {
+   "change_set": "01MA73THMXA6XDW6FR8GTEA96F",
+   "created_by": "run:59930a19cc9e",
+   "operations": [
+    "Create DocType \"Gate Entry\" in module Stock with 13 fields and 4 role permission(s)",
+    "Add server script \"Gate Entry - allocation balance and delivery window\" on Gate Entry (before save)",
+    "Create workflow \"Gate-in Validation\" on Gate Entry: 4 states, 5 transitions"
+   ],
+   "requirements": [
+    100320
+   ],
+   "risk": "high",
+   "session": "59930a19cc9e",
+   "title": "Explicit operations for 100320"
+  },
+  {
+   "change_set": "01MA74AP1YPJ3Z66CWDT5JZ2EB",
+   "created_by": "run:a0ed43f60203",
+   "operations": [
+    "Create child table \"PRGO Committee Concurrence\" in module Custom with 5 fields",
+    "Create DocType \"PRGO\" in module Custom with 8 fields and 4 role permission(s)",
+    "Create child table \"PRGO Allocation Line\" in module Custom with 4 fields",
+    "Create DocType \"PRGO Allocation Summary\" in module Custom with 4 fields and 3 role permission(s)",
+    "Create DocType \"PO Extension Request\" in module Custom with 5 fields and 4 role permission(s)",
+    "Create DocType \"Demand Window\" in module Custom with 5 fields and 3 role permission(s)",
+    "Create child table \"MSTC Line\" in module Custom with 5 fields",
+    "Create DocType \"MSTC Statement\" in module Custom with 5 fields and 3 role permission(s)",
+    "Add server script \"PRGO Allocation Summary - total\" on PRGO Allocation Summary (before save)",
+    "Add server script \"Demand Window - status\" on Demand Window (before save)",
+    "Create workflow \"PRGO Approval\" on PRGO: 6 states, 7 transitions",
+    "Create workflow \"PO Extension Approval\" on PO Extension Request: 3 states, 2 transitions",
+    "Create workflow \"MSTC Review\" on MSTC Statement: 4 states, 4 transitions"
+   ],
+   "requirements": [
+    100321,
+    100325
+   ],
+   "risk": "high",
+   "session": "a0ed43f60203",
+   "title": "Explicit operations for 100321, 100325"
+  },
+  {
+   "change_set": "01MA74AP21JJMHGE1SEB70EMTX",
+   "created_by": "run:a0ed43f60203",
+   "operations": [
+    "Create child table \"Meeting Attendee\" in module Custom with 3 fields",
+    "Create DocType \"BoA Meeting\" in module Custom with 6 fields and 3 role permission(s)",
+    "Create DocType \"PNC Meeting\" in module Custom with 5 fields and 3 role permission(s)",
+    "Create workflow \"BoA Meeting Flow\" on BoA Meeting: 3 states, 2 transitions",
+    "Create workflow \"PNC Meeting Flow\" on PNC Meeting: 3 states, 2 transitions"
+   ],
+   "requirements": [
+    100322
+   ],
+   "risk": "high",
+   "session": "a0ed43f60203",
+   "title": "Explicit operations for 100322"
+  },
+  {
+   "change_set": "01MA74AP24HF6E04MK7N3X22ZT",
+   "created_by": "run:a0ed43f60203",
+   "operations": [
+    "Create DocType \"Budget Proposal\" in module Custom with 6 fields and 4 role permission(s)",
+    "Create DocType \"Budget Reappropriation\" in module Custom with 5 fields and 3 role permission(s)",
+    "Create DocType \"Fund Requisition\" in module Custom with 5 fields and 4 role permission(s)",
+    "Create DocType \"Correction Request\" in module Custom with 4 fields and 4 role permission(s)",
+    "Create DocType \"BFA\" in module Custom with 7 fields and 4 role permission(s)",
+    "Add server script \"BFA - three-way match\" on BFA (before save)",
+    "Create workflow \"Budget Proposal Approval\" on Budget Proposal: 5 states, 6 transitions",
+    "Create workflow \"Reappropriation Approval\" on Budget Reappropriation: 4 states, 3 transitions",
+    "Create workflow \"Fund Requisition Approval\" on Fund Requisition: 4 states, 3 transitions",
+    "Create workflow \"Correction Approval\" on Correction Request: 3 states, 2 transitions",
+    "Create workflow \"BFA Approval\" on BFA: 5 states, 6 transitions"
+   ],
+   "requirements": [
+    100323,
+    100324
+   ],
+   "risk": "high",
+   "session": "a0ed43f60203",
+   "title": "Explicit operations for 100323, 100324"
+  },
+  {
+   "change_set": "01MA74MZDNTRQ9C3RSH2SM4RE5",
+   "created_by": "run:425304cf31e4",
+   "operations": [
+    "Create system notification notification \"URC loan status changed\" on URC Loan Request (Value Change)"
+   ],
+   "requirements": [
+    100330
+   ],
+   "risk": "medium",
+   "session": "425304cf31e4",
+   "title": "Explicit operations for 100330"
+  },
+  {
+   "change_set": "01MA74MZDQ4KEAYY2G5R2EHNZ7",
+   "created_by": "run:425304cf31e4",
+   "operations": [
+    "Insert 1 starter record(s) into Help Category"
+   ],
+   "requirements": [
+    100331
+   ],
+   "risk": "medium",
+   "session": "425304cf31e4",
+   "title": "Explicit operations for 100331"
+  },
+  {
+   "change_set": "01MA74PPRYBCTWNHD5QFTRZF9G",
+   "created_by": "run:7b31caf6ab95",
+   "operations": [
+    "Create DocType \"Supplier Invoice Submission\" in module Custom with 8 fields and 3 role permission(s)",
+    "Create portal web form \"Submit an invoice\" (/supplier-invoice-submission) on Supplier Invoice Submission with 8 field(s)",
+    "Create portal web form \"Request a delivery extension\" (/po-extension-request) on PO Extension Request with 3 field(s)"
+   ],
+   "requirements": [
+    100332
+   ],
+   "risk": "high",
+   "session": "7b31caf6ab95",
+   "title": "Explicit operations for 100332"
+  },
+  {
+   "change_set": "01MA74PPS2X1VNNDKDPSRX479B",
+   "created_by": "run:7b31caf6ab95",
+   "operations": [
+    "Insert 3 starter record(s) into Help Article",
+    "Create workspace \"CSD Masters Hub\" with 0 number card(s), 0 chart(s) and 10 shortcut(s)"
+   ],
+   "requirements": [
+    100334
+   ],
+   "risk": "medium",
+   "session": "7b31caf6ab95",
+   "title": "Explicit operations for 100334"
+  },
+  {
+   "change_set": "01MA74SJNZHBX40HA08ETQJWQA",
+   "created_by": "run:efe5eb2a3db6",
+   "operations": [
+    "Add server script \"URC Loan Request - eligibility and amount band\" on URC Loan Request (before save)",
+    "Create portal web form \"Apply for a URC loan\" (/urc-loan-application) on URC Loan Request with 5 field(s)",
+    "Create print format \"URC Loan Sanction Letter\" for URC Loan Request",
+    "Create print format \"Bill for Approval\" for BFA"
+   ],
+   "requirements": [
+    100336
+   ],
+   "risk": "high",
+   "session": "efe5eb2a3db6",
+   "title": "Explicit operations for 100336"
+  },
+  {
+   "change_set": "01MA74YQDZFE39MQ3CXGSJWQNB",
+   "created_by": "run:b6426dc04691",
+   "operations": [
+    "Create number card \"Bills awaiting IFA\": Count on BFA",
+    "Create number card \"Bills on hold\": Count on BFA",
+    "Create number card \"Fund requisitions pending\": Count on Fund Requisition",
+    "Create number card \"PRGOs awaiting GM\": Count on PRGO",
+    "Create bar chart \"Bills by stage\" on BFA",
+    "Create bar chart \"Payments by month\" on Payment Entry",
+    "Create report \"Receipts and Payments\" on Payment Entry with 6 columns",
+    "Create dashboard \"Finance Control\" with 2 chart(s) and 4 number card(s)",
+    "Create workspace \"Finance Control Room\" with 4 number card(s), 2 chart(s) and 4 shortcut(s)"
+   ],
+   "requirements": [
+    100337
+   ],
+   "risk": "low",
+   "session": "b6426dc04691",
+   "title": "Explicit operations for 100337"
   }
  ]
 }
