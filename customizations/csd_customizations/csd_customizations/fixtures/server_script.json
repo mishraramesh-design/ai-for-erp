@@ -541,5 +541,50 @@
   "reference_doctype": "URC Loan Request",
   "script": "if (doc.tenure_months or 0) < 1 or doc.tenure_months > 36:\n    frappe.throw('The tenure must be between 1 and 36 months.')\nif (doc.amount or 0) <= 0:\n    frappe.throw('Enter the loan amount.')\nif doc.amount > 1000000:\n    frappe.throw('Loans above Rs 10,00,000 need a special sanction and cannot be applied for here.')",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "PRGO - required numbers by stage",
+  "reference_doctype": "PRGO",
+  "script": "if doc.workflow_state in ('GM Approval', 'Released') and not doc.ifa_uo_number:\n    frappe.throw('Enter the IFA U.O. number before this PRGO goes to the GM.')\nif doc.workflow_state == 'Released':\n    if not doc.gm_esign_reference:\n        frappe.throw('Enter the GM e-sign reference before releasing this PRGO.')\n    if not doc.release_date:\n        doc.release_date = frappe.utils.today()",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Gate Entry - reason on hold or reject",
+  "reference_doctype": "Gate Entry",
+  "script": "if doc.workflow_state in ('On Hold', 'Rejected') and not doc.hold_reason:\n    frappe.throw('Enter the reason for holding or rejecting this vehicle.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "BFA - reason on hold",
+  "reference_doctype": "BFA",
+  "script": "if doc.workflow_state == 'On Hold' and not doc.hold_reason:\n    frappe.throw('Enter the reason for holding this bill.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Product Introduction Request - Product Introduction - reason on rejection",
+  "reference_doctype": "Product Introduction Request",
+  "script": "if doc.workflow_state == 'Rejected' and not doc.rejection_reason:\n    frappe.throw('Enter the reason for rejecting this product.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "MSTC Statement - reason on return",
+  "reference_doctype": "MSTC Statement",
+  "script": "if doc.workflow_state == 'Returned' and not doc.return_reason:\n    frappe.throw('Enter the reason for returning this statement.')",
+  "script_type": "DocType Event"
  }
 ]
