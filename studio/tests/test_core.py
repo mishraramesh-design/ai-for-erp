@@ -395,3 +395,11 @@ def test_public_web_form_is_open_create_only():
     opened = web_form_payload(CreateWebForm(**base, public=True))
     assert closed["login_required"] == 1 and closed["allow_edit"] == 1
     assert opened["login_required"] == 0 and opened["allow_edit"] == 0 and opened["show_list"] == 0
+
+
+def test_create_role_access_flags():
+    from studio.spec import CreateRole
+    default = CreateRole(role_name="Normal Role")
+    assert default.desk_access and not default.two_factor_auth
+    portal = CreateRole(role_name="Portal Role", desk_access=False, two_factor_auth=True)
+    assert not portal.desk_access and portal.two_factor_auth

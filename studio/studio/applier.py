@@ -69,10 +69,15 @@ class Applier:
             step["single"] = [op.doctype, op.field, cur.get(op.field)]
             self.erp.set_value(op.doctype, op.doctype, op.field, op.value)
         elif t == "create_role":
-            if self.erp.get_doc("Role", op.role_name):
-                step["status"], step["note"] = "skipped", "role already existed"
+            cur = self.erp.get_doc("Role", op.role_name)
+            if cur:
+                for f, v in (("desk_access", int(op.desk_access)), ("two_factor_auth", int(op.two_factor_auth))):
+                    if int(cur.get(f) or 0) != v:
+                        self.erp.set_value("Role", op.role_name, f, v)
+                step["status"], step["note"] = "skipped", "role already existed (access flags set)"
             else:
-                doc = self.erp.insert("Role", {"doctype": "Role", "role_name": op.role_name, "desk_access": 1})
+                doc = self.erp.insert("Role", {"doctype": "Role", "role_name": op.role_name, "desk_access": int(op.desk_access),
+                                               "two_factor_auth": int(op.two_factor_auth)})
                 step["created"].append(["Role", doc.get("name") or op.role_name])
                 self._grant_to_self(op.role_name, step)
         elif t == "add_permission":

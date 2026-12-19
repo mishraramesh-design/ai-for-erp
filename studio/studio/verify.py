@@ -114,7 +114,11 @@ def verify_changeset(cs, erp) -> list[Check]:
                 ok = _truthy(live) == _truthy(op.value) if str(op.value).lower() in ("0", "1", "true", "false") else str(live) == str(op.value)
                 add(i, f"{op.doctype}.{op.field} = {op.value}", ok, f"live value {live!r}")
             elif t == "create_role":
-                add(i, f"role '{op.role_name}' exists", erp.get_doc("Role", op.role_name) is not None)
+                rdoc = erp.get_doc("Role", op.role_name)
+                add(i, f"role '{op.role_name}' exists", rdoc is not None)
+                if rdoc is not None:
+                    add(i, "desk access / second step flags match",
+                        int(rdoc.get("desk_access") or 0) == int(op.desk_access) and int(rdoc.get("two_factor_auth") or 0) == int(op.two_factor_auth))
             elif t == "add_permission":
                 rows = erp.call_method(f"{PM}.get_permissions", {"doctype": op.doctype}) or []
                 hit = next((r for r in rows if r.get("role") == op.role and int(r.get("permlevel") or 0) == op.permlevel), None)
