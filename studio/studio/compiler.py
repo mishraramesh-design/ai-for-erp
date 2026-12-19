@@ -262,9 +262,9 @@ def web_form_payload(op) -> dict:
               for f in op.fields]
     cols = {f.fieldname: f for f in op.fields}
     return {"doctype": "Web Form", "name": web_form_name(op.title), "title": op.title, "route": op.route, "doc_type": op.doctype,
-            "module": "Custom", "is_standard": 0, "published": 1, "login_required": 1, "anonymous": 0,
-            "apply_document_permissions": 1, "allow_edit": 1 if op.allow_edit else 0, "allow_multiple": 1 if op.allow_multiple else 0,
-            "show_list": 1 if op.show_list else 0, "introduction_text": op.intro, "button_label": op.button_label,
+            "module": "Custom", "is_standard": 0, "published": 1, "login_required": 0 if op.public else 1, "anonymous": 0,
+            "apply_document_permissions": 0 if op.public else 1, "allow_edit": 0 if op.public else (1 if op.allow_edit else 0), "allow_multiple": 1 if op.allow_multiple else 0,
+            "show_list": 0 if op.public else (1 if op.show_list else 0), "introduction_text": op.intro, "button_label": op.button_label,
             "success_message": op.success_message, "web_form_fields": fields,
             "list_columns": [{"fieldname": c, "fieldtype": cols[c].fieldtype if c in cols else "Data",
                               "label": (cols[c].label if c in cols and cols[c].label else c.replace("_", " ").title())} for c in op.list_columns]}

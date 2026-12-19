@@ -384,3 +384,14 @@ def test_exact_permission_switches_unlisted_rights_off():
     src = _apply_module([{"doctype": "PRGO", "role": "IFA", "permlevel": 0,
                           "rights": ["read", "write"], "off": ["create", "delete"]}], [])
     assert "'off'" in src and "right, 0" in src
+
+
+def test_public_web_form_is_open_create_only():
+    from studio.compiler import web_form_payload
+    from studio.spec import CreateWebForm
+    base = dict(title="Register", route="register-here", doctype="Supplier",
+                fields=[{"fieldname": "supplier_name", "fieldtype": "Data", "label": "Name", "reqd": True}])
+    closed = web_form_payload(CreateWebForm(**base))
+    opened = web_form_payload(CreateWebForm(**base, public=True))
+    assert closed["login_required"] == 1 and closed["allow_edit"] == 1
+    assert opened["login_required"] == 0 and opened["allow_edit"] == 0 and opened["show_list"] == 0

@@ -337,6 +337,7 @@ class CreateWebForm(_Op):
     show_list: bool = True
     button_label: str = "Submit"
     success_message: str = ""
+    public: bool = False  # True = anyone may submit without signing in (a registration form); create-only, no list, no edit
 
 
 class CreateWorkspace(_Op):
