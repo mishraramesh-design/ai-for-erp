@@ -4829,6 +4829,54 @@
    "risk": "low",
    "session": "66e6df1ca6fe",
    "title": "Explicit operations for 100430"
+  },
+  {
+   "change_set": "01MA9EBVWEF2AN6METW44FXHHM",
+   "created_by": "run:6fff92957522",
+   "operations": [
+    "Create number card \"My pending actions\": Count on Workflow Action",
+    "Create workspace \"PRGO and Allocation Home\" with 6 number card(s), 0 chart(s) and 8 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Screening and Products Home\" with 1 number card(s), 0 chart(s) and 4 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Board Meetings Home\" with 1 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Budget and Cash Home\" with 1 number card(s), 0 chart(s) and 6 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Bills and Payments Home\" with 3 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)",
+    "Create workspace \"URC Home\" with 1 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Depot Invoice Home\" with 1 number card(s), 0 chart(s) and 4 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Cash and Imprest Home\" with 1 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Directorate and Audit Home\" with 1 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)",
+    "Create workspace \"URC Administration Home\" with 1 number card(s), 0 chart(s) and 3 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Depot Manager Home\" with 4 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)",
+    "Create workspace \"Supplier Management Home\" with 3 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)"
+   ],
+   "requirements": [
+    100431
+   ],
+   "risk": "low",
+   "session": "6fff92957522",
+   "title": "Explicit operations for 100431"
+  },
+  {
+   "change_set": "01MA9EK1G55S2RKE1P783CYEH2",
+   "created_by": "run:f3ebed17abb2",
+   "operations": [
+    "Create number card \"Vehicles at gate\": Count on Gate Entry",
+    "Create number card \"Form-2 returned to me\": Count on Purchase Receipt",
+    "Create number card \"My pending actions\": Count on Workflow Action",
+    "Create number card \"My pending actions\": Count on Workflow Action",
+    "Create number card \"My invoices under check\": Count on Supplier Invoice Submission",
+    "Create number card \"My open purchase orders\": Count on Purchase Order",
+    "Create workspace \"Storekeeper Home\" with 5 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)",
+    "Create workspace \"Approver Home\" with 4 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)",
+    "Create workspace \"Supplier Home\" with 3 number card(s), 0 chart(s) and 6 shortcut(s) and 2 live list(s)"
+   ],
+   "requirements": [
+    100432,
+    100433,
+    100434
+   ],
+   "risk": "low",
+   "session": "f3ebed17abb2",
+   "title": "Explicit operations for 100432, 100433, 100434"
   }
  ]
 }
