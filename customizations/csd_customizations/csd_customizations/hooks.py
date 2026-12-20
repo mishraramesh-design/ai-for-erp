@@ -1028,5 +1028,9 @@ after_migrate = ["csd_customizations.studio_apply.run"]
 app_include_css = "/api/method/csd_customizations.theme.css"
 web_include_css = "/api/method/csd_customizations.theme.css"
 
+# Installable phone app: manifest and icons (hand-written, outside the generated block)
+app_include_js = "/api/method/csd_customizations.pwa.head_js"
+web_include_js = "/api/method/csd_customizations.pwa.head_js"
+
 # Sandbox one-time code for the second sign-in step (hand-written, outside the generated block)
 before_request = ["csd_customizations.sandbox_otp.install"]
