@@ -44,7 +44,7 @@ def _u(short):
 
 
 def _as(user):
-    frappe.set_user(_u(user) if "@" not in user else user)
+    frappe.set_user(user if ("@" in user or user == "Administrator") else _u(user))
 
 
 def _check(results, name, ok, detail=""):
@@ -150,6 +150,48 @@ def _masters_hub(results):
     _check(results, "home: CSD Masters Hub exists for the administrator", bool(frappe.db.exists("Workspace", "CSD Masters Hub")), "")
 
 
+def _loan_chain(results, made):
+    """Depot Manager sends a loan to AGM review; AGM Secretariat verifies it to Finance; a loan is refused above the limit."""
+    row = _first("URC Loan Request", {"workflow_state": ["in", ["Draft", "Depot Review"]]}, fields=("name", "workflow_state"))
+    if not row:
+        return _check(results, "flow: loan chain", False, "no draft loan to test with")
+    frappe.db.savepoint("persona_loan")
+    try:
+        _as("depot.manager")
+        d = frappe.get_doc("URC Loan Request", row.name)
+        if d.workflow_state == "Draft":
+            d = _act(d, "Submit for Depot Review")
+        d = _act(d, "Send to AGM Review")
+        _check(results, "flow: Depot Manager sends the loan to AGM review", d.workflow_state == "AGM Review", d.workflow_state)
+        _as("agm.sec")
+        d = _act(frappe.get_doc("URC Loan Request", row.name), "Verify and Send to Finance")
+        _check(results, "flow: AGM Secretariat verifies and sends the loan to Finance", d.workflow_state == "Finance Approval", d.workflow_state)
+    except Exception as e:
+        _check(results, "flow: loan chain", False, e)
+    finally:
+        frappe.set_user("Administrator")
+        frappe.db.rollback(save_point="persona_loan")
+
+
+def _boa_minutes(results, made):
+    """A BoA meeting cannot move to Minutes Issued without stage, decisions and minutes."""
+    row = _first("BoA Meeting", {"workflow_state": "Held"})
+    frappe.db.savepoint("persona_boa")
+    try:
+        if not row:
+            d = frappe.get_doc({"doctype": "BoA Meeting", "meeting_date": frappe.utils.today()}).insert(ignore_permissions=True)
+            d.db_set("workflow_state", "Held")
+            row = frappe._dict(name=d.name)
+        _as("boa.member")
+        refused, why = _refused(lambda: _act(frappe.get_doc("BoA Meeting", row.name), "Issue Minutes"))
+        _check(results, "flow: BoA minutes refused without stage, decisions and minutes", refused, why)
+    except Exception as e:
+        _check(results, "flow: BoA minutes", False, e)
+    finally:
+        frappe.set_user("Administrator")
+        frappe.db.rollback(save_point="persona_boa")
+
+
 @frappe.whitelist()
 def run():
     original = frappe.session.user
@@ -176,7 +218,7 @@ def run():
                 continue
             got = bool(frappe.has_permission(dt, ptype, user=_u(user)))
             _check(results, "perm: %s %s %s %s" % (user, "can" if expected else "cannot", ptype, dt), got == expected, "has" if got else "does not have")
-        for flow in (_correction_flow, _reapp_flow, lambda r, m: _po_window(r), lambda r, m: _loan_limit(r), lambda r, m: _masters_hub(r)):
+        for flow in (_correction_flow, _reapp_flow, lambda r, m: _po_window(r), lambda r, m: _loan_limit(r), lambda r, m: _masters_hub(r), _loan_chain, _boa_minutes):
             try:
                 flow(results, made)
             except Exception as e:
