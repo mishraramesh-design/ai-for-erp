@@ -5414,11 +5414,22 @@ PERMISSIONS = [
  },
  {
   "doctype": "URC Loan Request",
-  "off": [],
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "report",
+   "export",
+   "print",
+   "email",
+   "share"
+  ],
   "permlevel": 0,
   "rights": [
    "read",
-   "report"
+   "write"
   ],
   "role": "AGM Secretariat"
  },
@@ -5444,11 +5455,22 @@ PERMISSIONS = [
  },
  {
   "doctype": "PRGO Allocation Summary",
-  "off": [],
+  "off": [
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "report",
+   "export",
+   "print",
+   "email",
+   "share"
+  ],
   "permlevel": 0,
   "rights": [
    "read",
-   "report"
+   "write"
   ],
   "role": "Depot Manager"
  },
@@ -5924,6 +5946,90 @@ PERMISSIONS = [
    "report"
   ],
   "role": "Cash Book"
+ },
+ {
+  "doctype": "Item",
+  "off": [
+   "write",
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "report",
+   "export",
+   "print",
+   "email",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Demand User"
+ },
+ {
+  "doctype": "UOM",
+  "off": [
+   "write",
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "report",
+   "export",
+   "print",
+   "email",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Demand User"
+ },
+ {
+  "doctype": "Warehouse",
+  "off": [
+   "write",
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "report",
+   "export",
+   "print",
+   "email",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Demand User"
+ },
+ {
+  "doctype": "Item Group",
+  "off": [
+   "write",
+   "create",
+   "delete",
+   "submit",
+   "cancel",
+   "amend",
+   "report",
+   "export",
+   "print",
+   "email",
+   "share"
+  ],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Demand User"
  }
 ]
 

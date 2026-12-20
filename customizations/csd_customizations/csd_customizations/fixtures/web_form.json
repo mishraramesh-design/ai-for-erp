@@ -441,6 +441,15 @@
     "reqd": 1
    },
    {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Link",
+    "label": "Company",
+    "options": "",
+    "read_only": 1,
+    "reqd": 0
+   },
+   {
     "default": "",
     "fieldname": "set_warehouse",
     "fieldtype": "Link",

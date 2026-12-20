@@ -2493,3 +2493,23 @@ CSV
 - Requirement 100419: [[studio-ops]][{"op":"seed_records","doctype":"Web Page","key_field":"route","update_existing":true,"records":[{"title":"Handheld","route":"handheld","published":1,"content_type":"HTML","main_section_html":"<div style='max-width:480px;margi
   - Insert 1 starter record(s) into Web Page
 
+## Explicit operations for 100420  (`01MA97NJFPTF6P46H9XR1JA132`, risk high)
+- Requirement 100420: [[studio-ops]][{"op":"add_permission","doctype":"PRGO Allocation Summary","role":"Depot Manager","permlevel":0,"read":true,"write":true,"exact":true}][[/studio-ops]]
+  - Grant role "Depot Manager" on PRGO Allocation Summary (level 0): read, write
+
+## Explicit operations for 100421  (`01MA9876AVT0TRDGRQ5Z9CS2XP`, risk high)
+- Requirement 100421: [[studio-ops]][{"op":"add_permission","doctype":"Item","role":"URC Demand User","permlevel":0,"read":true,"exact":true},{"op":"add_permission","doctype":"UOM","role":"URC Demand User","permlevel":0,"read":true,"exact":true},{"op":"add_permi
+  - Grant role "URC Demand User" on Item (level 0): read
+  - Grant role "URC Demand User" on UOM (level 0): read
+  - Grant role "URC Demand User" on Warehouse (level 0): read
+  - Grant role "URC Demand User" on Item Group (level 0): read
+
+## Explicit operations for 100422  (`01MA98BDVZ9W2G0M1FAQZT501J`, risk high)
+- Requirement 100422: [[studio-ops]][{"op":"create_web_form","title":"SCM Provisional Demand","route":"scm-provisional-demand","doctype":"Material Request","intro":"Create a Provisional Demand (PD). Depot will validate and forward to HO.","fields":[{"fieldname":
+  - Create portal web form "SCM Provisional Demand" (/scm-provisional-demand) on Material Request with 8 field(s)
+
+## Explicit operations for 100423  (`01MA98GZHAG01G7VEK88TS6E8K`, risk high)
+- Requirement 100423: [[studio-ops]][{"op":"add_permission","doctype":"URC Loan Request","role":"AGM Secretariat","permlevel":0,"read":true,"write":true,"exact":true},{"op":"create_workflow","rebuild":true,"name":"URC Loan Request Workflow","doctype":"URC Loan R
+  - Create workflow "URC Loan Request Workflow" on URC Loan Request: 7 states, 6 transitions
+  - Grant role "AGM Secretariat" on URC Loan Request (level 0): read, write
+
