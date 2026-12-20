@@ -17,46 +17,31 @@
      "hold": 6
     },
     {
-     "path": "/app/supplier-product-registration",
+     "path": "/product-introduction",
      "strip": "Supplier · Product proposal · Manual 2.1",
      "caption": "Proposal goes to the SRM officer for screening",
      "badge": "Next queue: SRM officer",
-     "tags": [
-      {
-       "selector": ".page-title",
-       "text": "Live list of records"
-      },
-      {
-       "selector": ".list-row-container",
-       "text": "Realistic demo record"
-      },
-      {
-       "selector": ".standard-filter-section",
-       "text": "Filter by status or date"
-      }
-     ],
-     "hold": 5
+     "tags": [],
+     "hold": 6,
+     "js": ""
     },
     {
-     "path": "/app/supplier-invoice-submission",
+     "path": "/supplier-invoice-submission",
      "strip": "Supplier · Invoice · Manual 7.1",
      "caption": "Invoice enters the Depot Invoice queue",
      "badge": "Next queue: Depot Invoice Section",
-     "tags": [
-      {
-       "selector": ".page-title",
-       "text": "Live list of records"
-      },
-      {
-       "selector": ".list-row-container",
-       "text": "Realistic demo record"
-      },
-      {
-       "selector": ".standard-filter-section",
-       "text": "Filter by status or date"
-      }
-     ],
-     "hold": 5
+     "tags": [],
+     "hold": 6,
+     "js": ""
+    },
+    {
+     "path": "/purchase-orders",
+     "strip": "Supplier · Purchase orders · Manual 5.1",
+     "caption": "The supplier sees only its own orders",
+     "badge": "",
+     "tags": [],
+     "hold": 6,
+     "js": ""
     }
    ]
   },
@@ -502,67 +487,31 @@
    "phone": false,
    "steps": [
     {
-     "path": "/app/urc-home",
-     "strip": "URC · Home",
-     "caption": "Demand, statements and payments for this URC",
-     "badge": "",
-     "tags": [
-      {
-       "selector": ".number-widget-box",
-       "text": "Pending count for this role only"
-      },
-      {
-       "selector": ".quick-list-widget-box",
-       "text": "My work: live queue"
-      },
-      {
-       "selector": ".shortcut-widget-box",
-       "text": "One click to the working screen"
-      }
-     ],
-     "hold": 6
+     "path": "/scm-provisional-demand",
+     "strip": "URC · Provisional demand · Manual 3.1",
+     "caption": "The URC raises its demand on the portal",
+     "badge": "Next queue: Depot Manager",
+     "tags": [],
+     "hold": 6,
+     "js": ""
     },
     {
-     "path": "/app/supplementary-demand-statement",
-     "strip": "URC · Demand · Manual 3.1",
-     "caption": "Final demand is allowed only inside the window",
-     "badge": "",
-     "tags": [
-      {
-       "selector": ".page-title",
-       "text": "Live list of records"
-      },
-      {
-       "selector": ".list-row-container",
-       "text": "Realistic demo record"
-      },
-      {
-       "selector": ".standard-filter-section",
-       "text": "Filter by status or date"
-      }
-     ],
-     "hold": 5
-    },
-    {
-     "path": "/app/urc-payment-advice",
+     "path": "/urc-invoice-payment",
      "strip": "URC · Payment advice · Manual 3.3",
      "caption": "Only this URC's records are visible",
      "badge": "",
-     "tags": [
-      {
-       "selector": ".page-title",
-       "text": "Live list of records"
-      },
-      {
-       "selector": ".list-row-container",
-       "text": "Realistic demo record"
-      },
-      {
-       "selector": ".standard-filter-section",
-       "text": "Filter by status or date"
-      }
-     ],
-     "hold": 5
+     "tags": [],
+     "hold": 6,
+     "js": ""
+    },
+    {
+     "path": "/temporary-credit-request",
+     "strip": "URC · Temporary credit request",
+     "caption": "Credit requests raised and tracked by the URC",
+     "badge": "",
+     "tags": [],
+     "hold": 6,
+     "js": ""
     }
    ]
   },
@@ -635,9 +584,9 @@
      "hold": 5
     },
     {
-     "path": "/app/purchase-invoice",
-     "strip": "Chief Store Keeper · Return and debit note · Manual 6.5",
-     "caption": "Debit note reduces the supplier balance",
+     "path": "/app/purchase-receipt?is_return=1",
+     "strip": "Chief Store Keeper · Return to supplier · Manual 6.5",
+     "caption": "Returns recorded against the receipt",
      "badge": "",
      "tags": [
       {
@@ -943,13 +892,13 @@
    "phone": false,
    "steps": [
     {
-     "path": "/app/urc-loan-request",
+     "path": "/urc-loan-application/new",
      "strip": "URC · Loan application · Manual 13.1",
-     "caption": "Rule enforced: a loan above the limit is refused",
+     "caption": "Rule enforced: a loan above the limit is refused and nothing is saved",
      "badge": "",
      "tags": [],
      "hold": 8,
-     "js": "const dt='URC Loan Request';const l=await frappe.xcall('frappe.client.get_list',{doctype:dt,fields:['name'],filters:[['docstatus','=',0]],limit_page_length:1});if(!l.length)return;await frappe.set_route('Form',dt,l[0].name);await new Promise(r=>setTimeout(r,2500));await cur_frm.set_value('amount',10000000000);try{await cur_frm.save()}catch(e){}await new Promise(r=>setTimeout(r,1500));cur_frm.doc.__unsaved=0;/*keep the refusal on screen, discard the edit*/"
+     "js": "const set=(f,v)=>{const e=document.querySelector('input[data-fieldname=\"'+f+'\"],textarea[data-fieldname=\"'+f+'\"]');if(!e)return;e.focus();e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));e.blur()};set('urc','Grant Plastics Ltd.');set('amount','10000000000');set('tenure_months','12');set('purpose','Working capital');await new Promise(r=>setTimeout(r,800));const b=document.querySelector('.submit-btn');if(b)b.click();await new Promise(r=>setTimeout(r,3500));"
     }
    ]
   },
@@ -959,7 +908,7 @@
    "phone": false,
    "steps": [
     {
-     "path": "/app/urc-loan-request",
+     "path": "/app/urc-administration-home",
      "strip": "AGM Secretariat · Home",
      "caption": "Loan reviews and verifications",
      "badge": "",
