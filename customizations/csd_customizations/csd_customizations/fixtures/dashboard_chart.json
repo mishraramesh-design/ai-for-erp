@@ -378,5 +378,19 @@
   "timespan": "Last Year",
   "type": "Bar",
   "value_based_on": "paid_amount"
+ },
+ {
+  "chart_name": "Screening results",
+  "chart_type": "Group By",
+  "doctype": "Dashboard Chart",
+  "document_type": "Quality Inspection",
+  "filters_json": "[]",
+  "group_by_based_on": "status",
+  "group_by_type": "Count",
+  "is_public": 1,
+  "name": "Screening results",
+  "number_of_groups": 10,
+  "timeseries": 0,
+  "type": "Bar"
  }
 ]

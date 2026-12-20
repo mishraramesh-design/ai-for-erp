@@ -1281,5 +1281,106 @@
     "reqd": 1
    }
   ]
+ },
+ {
+  "allow_edit": 1,
+  "allow_multiple": 1,
+  "anonymous": 0,
+  "apply_document_permissions": 1,
+  "button_label": "Submit",
+  "doc_type": "PO Supplier Response",
+  "doctype": "Web Form",
+  "introduction_text": "",
+  "is_standard": 0,
+  "list_columns": [
+   {
+    "fieldname": "purchase_order",
+    "fieldtype": "Link",
+    "label": "Purchase order"
+   },
+   {
+    "fieldname": "acknowledged",
+    "fieldtype": "Check",
+    "label": "I acknowledge this order"
+   },
+   {
+    "fieldname": "confirmed_schedule_date",
+    "fieldtype": "Date",
+    "label": "Confirmed delivery date"
+   }
+  ],
+  "login_required": 1,
+  "module": "Custom",
+  "name": "po-acknowledgement-and-documents",
+  "published": 1,
+  "route": "po-response",
+  "show_list": 1,
+  "success_message": "",
+  "title": "PO acknowledgement and documents",
+  "web_form_fields": [
+   {
+    "default": "",
+    "fieldname": "purchase_order",
+    "fieldtype": "Link",
+    "label": "Purchase order",
+    "options": "",
+    "read_only": 0,
+    "reqd": 1
+   },
+   {
+    "default": "",
+    "fieldname": "acknowledged",
+    "fieldtype": "Check",
+    "label": "I acknowledge this order",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "confirmed_schedule_date",
+    "fieldtype": "Date",
+    "label": "Confirmed delivery date",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "permit_file",
+    "fieldtype": "Attach",
+    "label": "Permit",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "lr_file",
+    "fieldtype": "Attach",
+    "label": "LR copy",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "bg_file",
+    "fieldtype": "Attach",
+    "label": "Bank guarantee",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "remarks",
+    "fieldtype": "Small Text",
+    "label": "Remarks",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   }
+  ]
  }
 ]
