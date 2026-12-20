@@ -629,6 +629,28 @@ def create_app(data_dir: str | None = None) -> FastAPI:
         poc.set_password(body.password)
         return {"ok": True}
 
+    class PocScript(BaseModel):
+        text: str
+
+    @app.get("/api/pocvideo/script")
+    def poc_script(_: str = Depends(authed)) -> dict:
+        return {"custom": poc.script_path().exists(), "script": poc.get_script()}
+
+    @app.post("/api/pocvideo/script")
+    def poc_script_set(body: PocScript, _: str = Depends(authed)) -> dict:
+        if len(body.text) > 400_000:
+            raise HTTPException(400, "The script is too large.")
+        try:
+            poc.set_script(body.text)
+        except PocVideoError as ex:
+            raise HTTPException(400, str(ex))
+        return poc.status()
+
+    @app.post("/api/pocvideo/script/reset")
+    def poc_script_reset(_: str = Depends(authed)) -> dict:
+        poc.reset_script()
+        return poc.status()
+
     @app.post("/api/pocvideo/start")
     def poc_start(_: str = Depends(authed)) -> dict:
         erp_pw = vault.dec(vault.load().get("erp", {}).get("admin_password", "") or "")

@@ -205,16 +205,21 @@ V.run.after=(id)=>{
 /* ---------------------------------------------------------------- PoC video */
 V.pocvideo=async()=>{const s=await api('/api/pocvideo');const run=s.state==='running';
  const log=(s.log||[]).map(esc).join('\n');
- return `<h2>PoC video</h2><p class="sub">One click records the live ERPNext as each of the nine personas and gives you an MP4 with captions. It signs in as the PoC users, shows their runbook steps, and removes the records it creates.</p>
+ return `<h2>PoC video</h2><p class="sub">One click records the live ERPNext persona by persona, following a script, and gives you an MP4 with call-outs on the screens. It signs in as the PoC users, shows each step with its numbered tags, caption and next-queue badge, and removes any records it creates. Phone chapters are filmed at phone width.</p>
   <div class="card"><b>1. Shared password of the PoC users</b> <span class="muted">· ${s.password_set?'saved (encrypted)':'not saved yet'}. Type it here yourself; it is stored encrypted in the Studio and never shown again.</span>
    <div class="row"><input id="pcpw" type="password" autocomplete="off" placeholder="${s.password_set?'leave empty to keep':'password'}"><button id="pcsave">Save</button><span id="pcmsg" class="muted"></span></div></div>
-  <div class="card"><b>2. Record</b> <span class="muted">· takes about 10 to 15 minutes. You can leave this page; come back and refresh.</span>
+  <div class="card"><b>2. Script</b> <span class="muted">· ${s.script_custom?'your uploaded script':'the bundled script'}: ${s.chapters} chapters, ${s.steps} screens. Upload a JSON file to replace it.</span>
+   <div class="row"><input id="pcfile" type="file" accept=".json,application/json"><button id="pcup">Use this script</button><a class="btn" href="/api/pocvideo/script" id="pcdl" download="pocvideo_script.json">Download current</a>${s.script_custom?'<button id="pcrs">Back to the bundled script</button>':''}<span id="pcsm" class="muted"></span></div></div>
+  <div class="card"><b>3. Record</b> <span class="muted">· takes about 10 to 15 minutes. You can leave this page; come back and refresh.</span>
    <div class="row"><button class="p" id="pcgo" ${run||!s.password_set?'disabled':''}>${run?'Recording…':'Create the video'}</button>${run?'<button id="pccx">Stop</button>':''}
     ${s.video_ready?`<a class="btn" href="/api/pocvideo/download">Download MP4 (${(s.video_bytes/1048576).toFixed(1)} MB)</a>`:''}<button id="pcrf">Refresh</button></div>
    <div style="margin-top:8px">${tag(s.state||'idle',s.state==='done'?'ok':s.state==='failed'?'bad':s.state==='running'?'run':'')} <span class="muted">${esc(s.note||'')}</span></div>
    ${log?`<pre style="max-height:240px;overflow:auto;background:var(--surface2);padding:8px;border-radius:6px;font-size:12px;margin-top:8px">${log}</pre>`:''}</div>`};
 V.pocvideo.after=()=>{const again=()=>go('pocvideo');
  $('#pcsave').onclick=async()=>{const v=$('#pcpw').value;if(!v){$('#pcmsg').textContent='Nothing to save';return}const r=await api('/api/pocvideo/password',{method:'POST',body:{password:v}});$('#pcmsg').textContent=r.detail||'Saved';if(!r.detail)again()};
+ $('#pcup').onclick=async()=>{const f=$('#pcfile').files[0];if(!f){$('#pcsm').textContent='Choose a JSON file first';return}const r=await api('/api/pocvideo/script',{method:'POST',body:{text:await f.text()}});$('#pcsm').textContent=r.detail||'Script saved';if(!r.detail)again()};
+ const rs=$('#pcrs');if(rs)rs.onclick=async()=>{await api('/api/pocvideo/script/reset',{method:'POST',body:{}});again()};
+ $('#pcdl').onclick=async(e)=>{e.preventDefault();const r=await api('/api/pocvideo/script');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r.script,null,1)],{type:'application/json'}));a.download='pocvideo_script.json';a.click()};
  $('#pcgo').onclick=async()=>{const r=await api('/api/pocvideo/start',{method:'POST',body:{}});if(r.detail){$('#pcmsg').textContent=r.detail;return}again()};
  const cx=$('#pccx');if(cx)cx.onclick=async()=>{await api('/api/pocvideo/cancel',{method:'POST',body:{}});again()};
  $('#pcrf').onclick=again;

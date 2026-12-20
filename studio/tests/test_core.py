@@ -411,3 +411,39 @@ def test_create_role_home_page_and_file_extension_setting():
     assert CreateRole(role_name="X", home_page="/supplier-home").home_page == "/supplier-home"
     assert CreateRole(role_name="Y").home_page is None
     assert "allowed_file_extensions" in SETTING_FIELDS_ONLY["System Settings"]
+
+
+def test_pocvideo_script_is_validated_and_stored(tmp_path):
+    import json
+    from studio.pocvideo import PocVideo, PocVideoError
+    from studio.pocvideo_script import ScriptError, load_default, validate
+    from studio.vault import Vault
+    d = load_default()
+    assert len(d["chapters"]) >= 14 and any(c["phone"] for c in d["chapters"])
+    text = json.dumps(d)
+    for banned in ("HTTPS", "stand-in", "Stand-in", "sandbox"):
+        assert banned not in text
+    ok = {"chapters": [{"persona": "csk", "title": "A", "steps": [{"path": "/app/home"}]}]}
+    assert validate(ok)["chapters"][0]["steps"][0]["hold"] == 5.0
+    for bad in ({}, {"chapters": []}, {"chapters": [{"persona": "Bad User", "title": "A", "steps": [{"path": "/x"}]}]},
+                {"chapters": [{"persona": "csk", "title": "A", "steps": [{"path": "http://evil.example/"}]}]},
+                {"chapters": [{"persona": "csk", "title": "A", "steps": [{"path": "//evil.example"}]}]},
+                {"chapters": [{"persona": "csk", "title": "A", "steps": [{"path": "/x", "hold": 99}]}]},
+                {"chapters": [{"persona": "csk", "title": "A", "steps": [{"path": "/x", "tags": [{"selector": "a"}]}]}]}):
+        try:
+            validate(bad)
+            raise AssertionError(f"accepted {bad}")
+        except ScriptError:
+            pass
+    pv = PocVideo(tmp_path, Vault(tmp_path, "k"))
+    assert not pv.status()["script_custom"] and pv.status()["chapters"] == len(d["chapters"])
+    pv.set_script(json.dumps(ok))
+    assert pv.status()["script_custom"] and pv.status()["chapters"] == 1
+    try:
+        pv.set_script("{not json")
+        raise AssertionError("accepted broken json")
+    except PocVideoError:
+        pass
+    assert pv.status()["chapters"] == 1
+    pv.reset_script()
+    assert not pv.status()["script_custom"]
