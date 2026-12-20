@@ -699,12 +699,20 @@ def _check_record(op, ctx, snap, add, i) -> None:
         for sc in op.shortcuts:
             if not ctx.doctype_exists(sc.doctype):
                 add("error", "doctype_missing", f'Shortcut DocType "{sc.doctype}" does not exist.' + _close(sc.doctype, snap.doctypes()), i)
+        for q in op.quick_lists:
+            if not ctx.doctype_exists(q.doctype):
+                add("error", "doctype_missing", f'Live list DocType "{q.doctype}" does not exist.' + _close(q.doctype, snap.doctypes()), i)
+                continue
+            qf = ctx.fields(q.doctype) | {"name", "creation", "modified", "owner", "docstatus"}
+            for f in q.filters:
+                if f.field not in qf:
+                    add("error", "field_missing", f'Live list filter "{f.field}" is not a field of {q.doctype}.' + _close(f.field, qf), i)
         for r in op.roles:
             if not ctx.role_exists(r):
                 add("error", "role_missing", f'Role "{r}" does not exist.' + _close(r, snap.roles()), i)
         if op.module not in snap.modules():
             add("error", "module_missing", f'Module "{op.module}" does not exist.', i)
-        if not (op.cards or op.charts or op.shortcuts or op.html_blocks):
+        if not (op.cards or op.charts or op.shortcuts or op.html_blocks or op.quick_lists):
             add("error", "workspace_empty", "A workspace needs at least one block.", i)
         return
     dt = op.doctype

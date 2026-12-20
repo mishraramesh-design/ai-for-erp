@@ -284,6 +284,10 @@ def workspace_payload(op) -> dict:
         add("number_card", number_card_name=n, col=4)
     if op.cards:
         add("spacer", col=12)
+    for q in op.quick_lists:
+        add("quick_list", quick_list_name=q.label, col=6)
+    if op.quick_lists:
+        add("spacer", col=12)
     for n in op.charts:
         add("chart", chart_name=n, col=6)
     if op.shortcuts:
@@ -298,6 +302,8 @@ def workspace_payload(op) -> dict:
          "charts": [{"chart_name": n, "label": n} for n in op.charts],
          "shortcuts": [{"type": "DocType", "link_to": sc.doctype, "label": sc.label, "doc_view": sc.view}
                        for sc in op.shortcuts],
+         "quick_lists": [{"document_type": q.doctype, "label": q.label, "quick_list_filter": _filter_json(q.doctype, q.filters)}
+                         for q in op.quick_lists],
          "roles": [{"role": r} for r in op.roles]}
     return d
 

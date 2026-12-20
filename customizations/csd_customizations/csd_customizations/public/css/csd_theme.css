@@ -236,3 +236,24 @@ input[type="checkbox"]:disabled { background: var(--csd-readonly) !important; bo
   body { -webkit-text-size-adjust: 100%; }
   .page-head .page-actions .btn { padding: 8px 12px; }
 }
+
+
+/* ---- Home screens (20 Dec 2026): live lists, greeting, tile rhythm, phone bottom bar ---- */
+.widget.quick-list-widget-box { border-top: 4px solid var(--csd-navy); }
+.widget.quick-list-widget-box .quick-list-item { border-top: 1px solid var(--csd-line); padding: 8px 0; }
+.widget.quick-list-widget-box .quick-list-item:hover { background: var(--csd-saffron-wash); }
+.widget.quick-list-widget-box .widget-title { color: var(--csd-navy); }
+.widget.number-widget-box .number { font-size: 26px; }
+.widget.shortcut-widget-box { border-top: 4px solid var(--csd-navy-soft); }
+.widget.shortcut-widget-box:hover { border-top-color: var(--csd-saffron); }
+#csd-greeting { color: var(--csd-muted); font-size: 13px; margin-top: 2px; }
+#csd-bottom-nav { display: none; }
+@media (max-width: 768px) {
+  #csd-bottom-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; background: #fff;
+    border-top: 3px solid var(--csd-saffron); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  #csd-bottom-nav a { flex: 1; text-align: center; padding: 12px 4px; min-height: 48px; font-size: 13px; font-weight: 600; color: var(--csd-navy); text-decoration: none; }
+  #csd-bottom-nav a:active { background: var(--csd-saffron-wash); }
+  body.csd-has-bottom-nav { padding-bottom: 64px; }
+  .widget-group .widget { margin-bottom: 8px; }
+  .ce-block__content .widget.number-widget-box .number { font-size: 24px; }
+}
