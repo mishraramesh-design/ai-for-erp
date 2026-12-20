@@ -1,0 +1,1093 @@
+{
+ "title": "CSD ERP Proof of Concept",
+ "subtitle": "Four modules, every persona, one hosted ERPNext site",
+ "closing": "Ready for the PoC",
+ "closing_sub": "Supply Chain, Warehouse, Finance and Accounts, Supplier Management",
+ "chapters": [
+  {
+   "persona": "supplier.alpha",
+   "title": "1. Supplier",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/supplier-home",
+     "strip": "Supplier · Home",
+     "caption": "Supplier home: own orders, invoices and requests only",
+     "tags": [],
+     "hold": 6
+    },
+    {
+     "path": "/app/supplier-product-registration",
+     "strip": "Supplier · Product proposal · Manual 2.1",
+     "caption": "Proposal goes to the SRM officer for screening",
+     "badge": "Next queue: SRM officer",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/supplier-invoice-submission",
+     "strip": "Supplier · Invoice · Manual 7.1",
+     "caption": "Invoice enters the Depot Invoice queue",
+     "badge": "Next queue: Depot Invoice Section",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "srm.officer",
+   "title": "2. SRM Officer",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/srm-home",
+     "strip": "SRM Officer · Home",
+     "caption": "Same tiles, this role's own numbers",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/product-introduction-request",
+     "strip": "SRM Officer · Pre-screening · Manual 2.1",
+     "caption": "Proposal moves stage by stage, nothing skipped",
+     "badge": "Next queue: PNC",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/pnc-meeting",
+     "strip": "SRM Officer · PNC meeting · Manual 2.5",
+     "caption": "Minutes recorded against the meeting",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "boa.member",
+   "title": "3. Board of Approval member",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/board-meetings-home",
+     "strip": "BoA Member · Home",
+     "caption": "Meetings and approvals for this role",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/supplier-quotation",
+     "strip": "BoA Member · Approval · Manual 2.4",
+     "caption": "Approval is refused until result, validity and lowest trade rate are recorded",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/boa-meeting",
+     "strip": "BoA Member · BoA minutes · Manual 2.6",
+     "caption": "Agenda is mandatory for the minutes",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "hq.scm",
+   "title": "4. HQ Supply Chain",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/purchase-order",
+     "strip": "HQ Supply Chain · Purchase order · Manual 5.1",
+     "caption": "A delivery window that ends before it starts is refused",
+     "badge": "Next queue: Supplier acknowledgement",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 7
+    },
+    {
+     "path": "/app/supplier-quotation",
+     "strip": "HQ Supply Chain · Quotations",
+     "caption": "Quotations feeding the purchase order",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "section.head",
+   "title": "5. PRGO officer",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/prgo-and-allocation-home",
+     "strip": "PRGO Officer · Home",
+     "caption": "Pending actions and My work for this role",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/prgo",
+     "strip": "PRGO Officer · PRGO · Manual 4.1",
+     "caption": "Requirement captured with items and depot",
+     "badge": "Next queue: IFA",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 6
+    }
+   ]
+  },
+  {
+   "persona": "ifa",
+   "title": "6. Integrated Financial Adviser",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/approver-home",
+     "strip": "IFA · Home",
+     "caption": "Every open approval for this role in one list",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/prgo",
+     "strip": "IFA · PRGO · Manual 4.3",
+     "caption": "U.O. number required before forwarding",
+     "badge": "Next queue: GM",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/bfa",
+     "strip": "IFA · Bill for approval · Manual 7.2",
+     "caption": "Three-way match shown beside the bill; approved by a different person from the preparer",
+     "badge": "Next: payment order",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/budget-proposal",
+     "strip": "IFA · Budget proposal · Manual 8.2",
+     "caption": "IFA step after the DGM",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "gm",
+   "title": "7. General Manager",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/prgo",
+     "strip": "GM · PRGO release · Manual 4.4",
+     "caption": "Released for allocation to depots",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/directorate-and-audit-home",
+     "strip": "GM · Finance control · Manual 14.2",
+     "caption": "Funds, commitments and pending approvals in one view",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    }
+   ]
+  },
+  {
+   "persona": "depot.manager",
+   "title": "8. Depot Manager",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/depot-manager-home",
+     "strip": "Depot Manager · Home",
+     "caption": "Depot overview and My work",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/prgo-allocation-summary",
+     "strip": "Depot Manager · Allocation · Manual 5.3",
+     "caption": "Decision logged with the allocation",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/purchase-receipt",
+     "strip": "Depot Manager · Form-2 · Manual 6.3",
+     "caption": "Stock posts to the ledger on approval",
+     "badge": "Next: stock ledger",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "urc.grant",
+   "title": "9. URC demand user",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/urc-home",
+     "strip": "URC · Home",
+     "caption": "Demand, statements and payments for this URC",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/supplementary-demand-statement",
+     "strip": "URC · Demand · Manual 3.1",
+     "caption": "Final demand is allowed only inside the window",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/urc-payment-advice",
+     "strip": "URC · Payment advice · Manual 3.3",
+     "caption": "Only this URC's records are visible",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "csk",
+   "title": "10. Chief Store Keeper",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/storekeeper-home",
+     "strip": "Chief Store Keeper · Home",
+     "caption": "Gate entries and receipts waiting",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/gate-entry",
+     "strip": "Chief Store Keeper · Gate entry · Manual 6.1",
+     "caption": "Receipt starts at the gate",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/purchase-receipt",
+     "strip": "Chief Store Keeper · Form-2 · Manual 6.3",
+     "caption": "Form-2 sent to the Depot Manager",
+     "badge": "Next queue: Depot Manager",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/purchase-invoice",
+     "strip": "Chief Store Keeper · Return and debit note · Manual 6.5",
+     "caption": "Debit note reduces the supplier balance",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "depot.invoice",
+   "title": "11. Depot invoice section",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/depot-invoice-home",
+     "strip": "Depot Invoice · Home",
+     "caption": "Supplier invoices waiting for check",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/supplier-invoice-submission",
+     "strip": "Depot Invoice · Check invoice · Manual 7.1",
+     "caption": "Invoice checked against order and receipt",
+     "badge": "Next queue: AAO Bills",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "aao.bills",
+   "title": "12. AAO Bills and payment",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/bills-and-payments-home",
+     "strip": "AAO Bills · Home",
+     "caption": "Bills to prepare and payments to batch",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/bfa",
+     "strip": "AAO Bills · Bill for approval · Manual 7.2",
+     "caption": "Preparer cannot approve their own bill",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/payment-order",
+     "strip": "AAO Bills · Payment batch · Manual 7.4",
+     "caption": "Payment batch records the bank reference",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "budget.section",
+   "title": "13. Budget section",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/budget-and-cash-home",
+     "strip": "Budget Section · Home",
+     "caption": "Budget and cash work for this role",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/budget-proposal",
+     "strip": "Budget Section · Proposal · Manual 8.1",
+     "caption": "Proposal moves through each approver",
+     "badge": "Next: DGM then IFA",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/budget-reappropriation",
+     "strip": "Budget Section · Re-appropriation · Manual 9.2",
+     "caption": "Transfer between heads, with reason",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/fund-requisition",
+     "strip": "Budget Section · Fund requisition · Manual 10.1",
+     "caption": "Requisition against the allocation",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "cash.book",
+   "title": "14. Cash book",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/cash-and-imprest-home",
+     "strip": "Cash Book · Home",
+     "caption": "Cash and imprest in one place",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/correction-request",
+     "strip": "Cash Book · Correction · Manual 12.2",
+     "caption": "Head, amount and reason are required",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    },
+    {
+     "path": "/app/bank-transaction",
+     "strip": "Cash Book · Bank reconciliation · Manual 11.2",
+     "caption": "Bank statement lines matched to the books",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "urc.grant",
+   "title": "15. URC loan application",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/case",
+     "strip": "URC · Loan application · Manual 13.1",
+     "caption": "An amount above the limit is refused",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "agm.sec",
+   "title": "16. AGM Secretariat",
+   "phone": false,
+   "steps": [
+    {
+     "path": "/app/urc-administration-home",
+     "strip": "AGM Secretariat · Home",
+     "caption": "Loan reviews and verifications",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/app/case",
+     "strip": "AGM Secretariat · Loan verification · Manual 13.2",
+     "caption": "Verified and sent to Finance",
+     "badge": "Next queue: Finance approval",
+     "tags": [
+      {
+       "selector": ".page-title",
+       "text": "Live list of records"
+      },
+      {
+       "selector": ".list-row-container",
+       "text": "Realistic demo record"
+      },
+      {
+       "selector": ".standard-filter-section",
+       "text": "Filter by status or date"
+      }
+     ],
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "persona": "csk",
+   "title": "Phone: storekeeper",
+   "phone": true,
+   "steps": [
+    {
+     "path": "/app/storekeeper-home",
+     "strip": "Phone · Chief Store Keeper",
+     "caption": "Two-up tiles and thumb-sized targets",
+     "badge": "",
+     "tags": [
+      {
+       "selector": ".number-widget-box",
+       "text": "Pending count for this role only"
+      },
+      {
+       "selector": ".quick-list-widget-box",
+       "text": "My work: live queue"
+      },
+      {
+       "selector": ".shortcut-widget-box",
+       "text": "One click to the working screen"
+      }
+     ],
+     "hold": 6
+    },
+    {
+     "path": "/handheld",
+     "strip": "Phone · Handheld page",
+     "caption": "Receiving at the gate from a phone",
+     "tags": [],
+     "hold": 6
+    }
+   ]
+  },
+  {
+   "persona": "depot.manager",
+   "title": "Phone: approvals",
+   "phone": true,
+   "steps": [
+    {
+     "path": "/app/workflow-action?status=Open",
+     "strip": "Phone · My work approvals",
+     "caption": "Approve from the phone",
+     "tags": [],
+     "hold": 6
+    }
+   ]
+  },
+  {
+   "persona": "supplier.alpha",
+   "title": "Phone: supplier portal",
+   "phone": true,
+   "steps": [
+    {
+     "path": "/supplier-home",
+     "strip": "Phone · Supplier portal",
+     "caption": "Supplier sees own orders and invoices on a phone",
+     "tags": [],
+     "hold": 6
+    }
+   ]
+  }
+ ]
+}

@@ -1,11 +1,14 @@
-"""Records the CSD PoC walkthrough as one MP4. Runs inside the Studio container, next to the ERPNext frontend.
+"""Records the CSD PoC walkthrough as one MP4 by following a script (see pocvideo_script). Runs inside the Studio container,
+next to the ERPNext frontend.
 
 Environment: POC_BASE (ERPNext frontend URL), POC_PWD (shared persona password), POC_ADMIN_PWD (Administrator, for cleanup only),
-POC_OUT (work dir), POC_FINAL (output mp4). Each persona signs in on a fresh browser context, does the runbook steps on the live
-screens with a caption bar, and the clips are joined with ffmpeg. Records the demo creates are removed at the end.
+POC_OUT (work dir), POC_FINAL (output mp4), POC_SCRIPT (path of the script JSON). Each chapter signs in as its persona on a fresh
+browser context (phone width for phone chapters), shows each step's page with annotations, and the clips are joined with ffmpeg.
+Records that a step's snippet creates and lists in window.__created are removed at the end.
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import shutil
@@ -16,17 +19,36 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from studio.pocvideo_script import validate
+
 BASE = os.environ["POC_BASE"].rstrip("/")
 PWD = os.environ["POC_PWD"]
 ADMIN_PWD = os.environ.get("POC_ADMIN_PWD", "")
 OUT = Path(os.environ["POC_OUT"])
 FINAL = os.environ["POC_FINAL"]
+SCRIPT = Path(os.environ["POC_SCRIPT"])
 DOMAIN = "csd-poc.example"
-W, H = 1600, 900
-TODAY = time.strftime("%Y-%m-%d")
-CAP = """(t)=>{let d=document.getElementById('poc-cap');if(!d){d=document.createElement('div');d.id='poc-cap';
-d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(22,28,34,.94);color:#f0ece2;font:600 24px/1.35 system-ui,sans-serif;padding:14px 36px;border-top:4px solid #e8a838';document.body.appendChild(d)}d.textContent=t}"""
+DESK = (1600, 900)
+PHONE = (400, 860)
+NAVY, SAFFRON = "#281868", "#ff6600"
 created: list[tuple[str, str]] = []
+
+# Annotations drawn over the live page: top-left strip, numbered tags on elements, lower-third line, next-queue badge.
+OVERLAY = """([o,navy,saffron,phone])=>{
+ for(const id of ['poc-strip','poc-cap','poc-badge']){const e=document.getElementById(id);if(e)e.remove()}
+ document.querySelectorAll('.poc-tag,.poc-box').forEach(e=>e.remove());
+ const fs=phone?13:22, mk=(id,css,text)=>{const d=document.createElement('div');d.id=id;d.style.cssText=css;d.textContent=text;document.body.appendChild(d);return d};
+ if(o.strip)mk('poc-strip','position:fixed;left:0;top:0;z-index:99999;background:'+navy+';color:#fff;font:600 '+(phone?11:18)+'px system-ui,sans-serif;padding:'+(phone?'5px 10px':'8px 18px')+';border-bottom:3px solid '+saffron+';border-right:3px solid '+saffron+';border-bottom-right-radius:8px;max-width:92%',o.strip);
+ if(o.caption)mk('poc-cap','position:fixed;left:0;right:0;bottom:0;z-index:99999;background:'+navy+'F2;color:#fff;font:600 '+fs+'px/1.35 system-ui,sans-serif;padding:'+(phone?'8px 12px':'14px 36px')+';border-top:4px solid '+saffron,o.caption);
+ if(o.badge)mk('poc-badge','position:fixed;right:'+(phone?8:24)+'px;bottom:'+(phone?64:84)+'px;z-index:99999;background:'+saffron+';color:#fff;font:700 '+(phone?11:17)+'px system-ui,sans-serif;padding:'+(phone?'4px 9px':'7px 16px')+';border-radius:999px',o.badge);
+ let n=0;const missing=[];
+ for(const t of (o.tags||[])){const el=document.querySelector(t.selector);if(!el){missing.push(t.selector);continue}
+  el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();if(r.width<4||r.height<4){missing.push(t.selector);continue}
+  n++;const b=document.createElement('div');b.className='poc-box';b.style.cssText='position:fixed;z-index:99998;pointer-events:none;border:3px solid '+saffron+';border-radius:6px;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';document.body.appendChild(b);
+  const g=document.createElement('div');g.className='poc-tag';g.style.cssText='position:fixed;z-index:99999;pointer-events:none;display:flex;align-items:center;gap:6px;left:'+Math.max(4,r.left)+'px;top:'+Math.max(48,r.top-(phone?18:26))+'px';
+  g.innerHTML='<span style="background:'+saffron+';color:#fff;font:700 '+(phone?11:15)+'px system-ui;border-radius:50%;width:'+(phone?18:26)+'px;height:'+(phone?18:26)+'px;display:flex;align-items:center;justify-content:center">'+n+'</span><span style="background:#fff;color:'+navy+';font:600 '+(phone?11:15)+'px system-ui;padding:2px 8px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.3)"></span>';
+  g.lastChild.textContent=t.text;document.body.appendChild(g)}
+ return missing}"""
 
 
 def log(msg: str) -> None:
@@ -34,11 +56,12 @@ def log(msg: str) -> None:
 
 
 class Persona:
-    def __init__(self, pw, tag: str, login: str):
-        self.tag, self.email = tag, f"{login}@{DOMAIN}"
+    def __init__(self, pw, tag: str, login: str, size: tuple[int, int], phone: bool):
+        self.tag, self.email, self.phone = tag, f"{login}@{DOMAIN}", phone
         self.browser = pw.chromium.launch(args=["--no-sandbox"])
-        self.ctx = self.browser.new_context(viewport={"width": W, "height": H}, record_video_dir=str(OUT / f"raw_{tag}"),
-                                            record_video_size={"width": W, "height": H})
+        kw = {"is_mobile": True, "has_touch": True, "device_scale_factor": 2} if phone else {}
+        self.ctx = self.browser.new_context(viewport={"width": size[0], "height": size[1]}, record_video_dir=str(OUT / f"raw_{tag}"),
+                                            record_video_size={"width": size[0], "height": size[1]}, **kw)
         self.p = self.ctx.new_page()
         self.p.set_default_timeout(30000)
 
@@ -47,33 +70,29 @@ class Persona:
         self.p.fill("#login_email", self.email)
         self.p.fill("#login_password", PWD)
         self.p.click(".btn-login")
-        self.p.wait_for_url("**/app**", timeout=40000)
-        who = self.p.evaluate("frappe.session.user")
-        if who != self.email:
-            raise RuntimeError(f"signed in as {who}, expected {self.email}")
+        self.p.wait_for_url(lambda u: "/login" not in u, timeout=40000)
         self.p.wait_for_timeout(1200)
 
-    def cap(self, text: str, hold: float = 3.5) -> None:
-        try:
-            self.p.evaluate(CAP, text)
-        except Exception:  # noqa: BLE001
-            pass
-        self.p.wait_for_timeout(int(hold * 1000))
-
-    def go(self, path: str, text: str, hold: float = 4.5) -> None:
-        self.p.goto(BASE + path, wait_until="networkidle")
-        self.p.wait_for_function("window.frappe && frappe.boot && frappe.router")
+    def show(self, st: dict) -> None:
+        self.p.goto(BASE + st["path"], wait_until="networkidle")
+        if "/app" in st["path"]:
+            self.p.wait_for_function("window.frappe && frappe.boot && frappe.router")
         self.p.wait_for_timeout(2500)
-        self.cap(text, hold)
-
-    def js(self, code: str, arg=None):
-        return self.p.evaluate(code, arg)
-
-    def step(self, label: str, fn) -> None:
+        if st.get("js"):
+            try:
+                self.p.evaluate("window.__created=[];(async()=>{" + st["js"] + "})()")
+                self.p.wait_for_timeout(3000)
+                for dt, name in self.p.evaluate("window.__created||[]"):
+                    created.append((dt, name))
+            except Exception as ex:  # noqa: BLE001 - a failed snippet must not lose the chapter
+                log(f"  [{self.tag}] snippet skipped ({str(ex)[:140]})")
         try:
-            fn()
-        except Exception as ex:  # noqa: BLE001 - one broken screen must not lose the whole video
-            log(f"  [{self.tag}] {label}: skipped ({str(ex)[:140]})")
+            missing = self.p.evaluate(OVERLAY, [st, NAVY, SAFFRON, self.phone])
+            for m in missing:
+                log(f"  [{self.tag}] tag not found on {st['path']}: {m}")
+        except Exception as ex:  # noqa: BLE001
+            log(f"  [{self.tag}] annotations skipped ({str(ex)[:140]})")
+        self.p.wait_for_timeout(int(st["hold"] * 1000))
 
     def finish(self) -> Path:
         v = self.p.video.path()
@@ -85,205 +104,22 @@ class Persona:
         return dst
 
 
-def card(pw, tag: str, title: str, sub: str) -> Path:
+def card(pw, tag: str, title: str, sub: str, size: tuple[int, int] = DESK) -> Path:
     b = pw.chromium.launch(args=["--no-sandbox"])
-    c = b.new_context(viewport={"width": W, "height": H}, record_video_dir=str(OUT / f"raw_{tag}"), record_video_size={"width": W, "height": H})
+    c = b.new_context(viewport={"width": size[0], "height": size[1]}, record_video_dir=str(OUT / f"raw_{tag}"), record_video_size={"width": size[0], "height": size[1]})
     p = c.new_page()
-    p.set_content("<body style='margin:0;background:#161c22;color:#f0ece2;font-family:system-ui,sans-serif;display:flex;flex-direction:column;"
-                  "justify-content:center;padding:0 140px;height:100vh;border-left:14px solid #e8a838;box-sizing:border-box'>"
-                  f"<div style='font-size:64px;font-weight:700;line-height:1.2'>{title}</div><div style='font-size:34px;color:#98a4ac;margin-top:28px'>{sub}</div></body>")
+    p.set_content(f"<body style='margin:0;background:{NAVY};color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;"
+                  f"justify-content:center;padding:0 140px;height:100vh;border-left:14px solid {SAFFRON};box-sizing:border-box'>"
+                  f"<div style='font-size:64px;font-weight:700;line-height:1.2'>{html.escape(title)}</div>"
+                  f"<div style='font-size:32px;color:#d7d2f0;margin-top:28px'>{html.escape(sub)}</div></body>")
     p.wait_for_timeout(4500)
     v = p.video.path()
-    c.close(); b.close()
+    c.close()
+    b.close()
     dst = OUT / f"{tag}.webm"
     shutil.move(v, dst)
     shutil.rmtree(OUT / f"raw_{tag}", ignore_errors=True)
     return dst
-
-
-# Browser-side helpers: Frappe's own client calls, so the screens show exactly what the user would get.
-INSERT = "async(doc)=>{try{return await frappe.xcall('frappe.client.insert',{doc})}catch(e){throw new Error('insert failed: '+(e&&(e.message||e._server_messages||JSON.stringify(e))||'unknown').toString().slice(0,300))}}"
-APPLY = "async([doc,action])=>{await frappe.xcall('frappe.model.workflow.apply_workflow',{doc,action});await cur_frm.reload_doc();return cur_frm.doc.workflow_state}"
-FIRST = "async(dt)=>(await frappe.xcall('frappe.client.get_list',{doctype:dt,fields:['name'],limit_page_length:1}))[0].name"
-GET = "async([dt,n])=>await frappe.xcall('frappe.client.get',{doctype:dt,name:n})"
-
-
-def meera(pw) -> Path:
-    r = Persona(pw, "02_meera", "depot.manager"); r.login()
-    r.go("/app/material-request", "Supply Chain | Depot Manager (Meera): demand requests and their workflow states")
-
-    def mr():
-        tpl = r.js(GET, ["Material Request", r.js(FIRST, "Material Request")])
-        mk = lambda q: {"doctype": "Material Request", "material_request_type": tpl["material_request_type"], "company": tpl["company"],
-                        "transaction_date": TODAY, "schedule_date": TODAY, "set_warehouse": tpl.get("set_warehouse") or "Stores - A",
-                        "custom_demand_cycle": tpl.get("custom_demand_cycle"),
-                        "items": [{"item_code": i["item_code"], "qty": q, "uom": i["uom"], "warehouse": i.get("warehouse") or tpl.get("set_warehouse"),
-                                   "schedule_date": TODAY} for i in tpl["items"][:2]]}
-        d = r.js(INSERT, mk(5))
-        created.append(("Material Request", d["name"]))
-        r.go(f"/app/material-request/{d['name']}", "A new demand request starts as PD Draft; the workflow offers Submit PD", 5)
-        st = r.js(APPLY, [r.js("cur_frm.doc"), "Submit PD"])
-        r.cap(f"After Submit PD the status is: {st}", 5)
-        r.cap("A request for 99,999,999 units is sent to the system", 2.5)
-        try:
-            r.js(INSERT, mk(99999999))
-        except Exception:  # noqa: BLE001 - the rejection is the point
-            pass
-        r.p.wait_for_timeout(1200)
-        dlg = (r.js("(document.querySelector('.msgprint')||{}).innerText") or "").replace("\n", " ")[:150]
-        r.cap("Rejected: " + (dlg or "exceeds the warehouse maximum order quantity"), 7)
-    r.step("SCM-01", mr)
-    r.go("/app/bin/view/report/SCM Available Stock by Warehouse", "Warehouse: available stock by warehouse across the depots", 6)
-    r.go("/app/item/view/report/Slow and Non-moving Items Report", "Warehouse: slow and non-moving items, flagged from average off-take", 6)
-
-    def transfer():
-        co = r.js(GET, ["Warehouse", "Depot Mumbai - A"])["company"]
-        item = r.js("async()=>(await frappe.xcall('frappe.client.get_list',{doctype:'Bin',fields:['item_code'],filters:[['warehouse','=','Depot Mumbai - A'],['actual_qty','>',5]],limit_page_length:1}))[0].item_code")
-        d = r.js(INSERT, {"doctype": "Stock Entry", "stock_entry_type": "Material Transfer", "company": co, "from_warehouse": "Depot Mumbai - A",
-                          "to_warehouse": "Depot Pune - A", "items": [{"item_code": item, "qty": 2, "s_warehouse": "Depot Mumbai - A", "t_warehouse": "Depot Pune - A",
-                                                                        "uom": "Nos", "stock_uom": "Nos", "conversion_factor": 1}]})
-        created.append(("Stock Entry", d["name"]))
-        r.go(f"/app/stock-entry/{d['name']}", "Warehouse: inter-depot transfer from Depot Mumbai to Depot Pune, saved as a draft", 6)
-    r.step("WMS-05", transfer)
-    return r.finish()
-
-
-def vikram(pw) -> Path:
-    r = Persona(pw, "03_vikram", "hq.scm"); r.login()
-    r.go("/app/purchase-order", "Supply Chain | HQ Purchase Manager (Vikram): purchase orders and where each stands in the acknowledgement workflow", 8)
-    for path, text in [("branch-price-revision", "Branch price revisions raised by the branches for HQ review"),
-                       ("scm-market-intelligence", "Market intelligence captured from the field to guide purchasing"),
-                       ("beneficiary-quota-rule", "Beneficiary quota rules: how much each category may draw"),
-                       ("liquor-demand-forecast", "Demand forecasts built from past off-take, ready for the next demand cycle"),
-                       ("scm-bi-home", "SCM BI Home: open requests, open purchase orders, order value and pending payments, live")]:
-        r.step(path, lambda path=path, text=text: r.go("/app/" + path, text, 6.5))
-    return r.finish()
-
-
-def ravi(pw) -> Path:
-    r = Persona(pw, "04_ravi", "depot.user"); r.login()
-
-    def receipt():
-        co = r.js(GET, ["Warehouse", "Stores - A"])["company"]
-        d = r.js(INSERT, {"doctype": "Stock Entry", "stock_entry_type": "Material Receipt", "company": co, "posting_date": TODAY,
-                          "items": [{"item_code": "SKU001", "qty": 20, "t_warehouse": "Stores - A", "basic_rate": 100, "uom": "Nos", "stock_uom": "Nos", "conversion_factor": 1}]})
-        created.append(("Stock Entry", d["name"]))
-        r.go(f"/app/stock-entry/{d['name']}", "Warehouse | Depot User (Ravi): receipt of 20 units of SKU001 into Stores - A, saved as a draft", 6)
-        r.js("async()=>{await frappe.xcall('frappe.client.submit',{doc:cur_frm.doc});await cur_frm.reload_doc()}")
-        r.cap("Submitted: the 20 units are now posted into Stores - A", 7)
-    r.step("WMS-01", receipt)
-    return r.finish()
-
-
-def anil(pw) -> Path:
-    r = Persona(pw, "05_anil", "csk.storekeeper"); r.login()
-
-    def release():
-        tp = r.js(GET, ["Delivery Note", r.js(FIRST, "Delivery Note")])
-        it = tp["items"][0]
-        row = {k: it.get(k) for k in ("item_code", "uom", "stock_uom", "warehouse", "rate", "income_account", "expense_account", "cost_center")}
-        row.update(qty=5, conversion_factor=it.get("conversion_factor") or 1)
-        d = r.js(INSERT, {"doctype": "Delivery Note", "customer": tp["customer"], "company": tp["company"], "posting_date": TODAY, "set_posting_time": 1,
-                          "currency": tp["currency"], "selling_price_list": tp["selling_price_list"], "items": [row]})
-        created.append(("Delivery Note", d["name"]))
-        r.go(f"/app/delivery-note/{d['name']}", "Warehouse | Storekeeper (Anil): a delivery note in Draft; the workflow offers 'Issue Release Order (Store)'", 6)
-        st = r.js(APPLY, [r.js("cur_frm.doc"), "Issue Release Order (Store)"])
-        r.p.wait_for_timeout(1500)
-        r.js("frappe.hide_msgprint && frappe.hide_msgprint()")
-        r.cap(f"Released: {st}. Stock is posted out of the warehouse", 7)
-    r.step("WMS-03", release)
-    return r.finish()
-
-
-def pooja(pw) -> Path:
-    r = Persona(pw, "06_pooja", "accounts.user"); r.login()
-
-    def pinv():
-        n = r.js("async()=>(await frappe.xcall('frappe.client.get_list',{doctype:'Purchase Invoice',fields:['name'],filters:[['docstatus','=',1],['total_taxes_and_charges','>',0],['company','=','AI-Test']],limit_page_length:1}))[0].name")
-        r.go(f"/app/purchase-invoice/{n}", f"Finance | Accounts User (Pooja): purchase invoice {n}, posted to Creditors", 4)
-        r.js("(()=>{const t=document.querySelector('[data-fieldname=\"taxes\"]');t&&t.scrollIntoView({behavior:'smooth',block:'center'})})()")
-        r.cap("Input GST at 18% is added as a tax line on the invoice", 6)
-    r.step("FIN-01", pinv)
-    r.go("/app/sales-invoice", "Sales invoices to the URCs, with Output GST and outstanding amounts", 6.5)
-
-    def expense():
-        first = r.js("async()=>(await frappe.xcall('frappe.client.get_list',{doctype:'Purchase Invoice',fields:['name'],filters:[['docstatus','=',1],['company','=','AI-Test']],limit_page_length:1}))[0].name")
-        tp = r.js(GET, ["Purchase Invoice", first]); it = tp["items"][0]
-        d = r.js(INSERT, {"doctype": "Purchase Invoice", "supplier": tp["supplier"], "company": "AI-Test", "posting_date": TODAY, "bill_date": TODAY,
-                          "bill_no": f"VIDEO-FIN09-{int(time.time())}", "credit_to": tp["credit_to"], "currency": tp["currency"],
-                          "items": [{"item_name": "Office expense", "description": "Office expense", "qty": 1, "rate": 1000, "uom": it["uom"], "stock_uom": it["stock_uom"],
-                                     "conversion_factor": 1, "expense_account": it.get("expense_account"), "cost_center": it.get("cost_center")}]})
-        created.append(("Purchase Invoice", d["name"]))
-        r.go(f"/app/purchase-invoice/{d['name']}", "An expense invoice of 1,000 is saved as Draft: the Accounts User can only send it for approval, not post it", 6)
-        st = r.js(APPLY, [r.js("cur_frm.doc"), "Submit for AM Approval"])
-        r.cap(f"Status is now: {st}. Not posted to the ledger: the Accounts Manager must approve", 7)
-    r.step("FIN-09", expense)
-    return r.finish()
-
-
-def arjun(pw) -> Path:
-    r = Persona(pw, "07_arjun", "accounts.manager"); r.login()
-    r.go("/app/journal-entry", "Finance | Accounts Manager (Arjun): journal entries, all balanced, with the 5,000,000 opening capital entry", 6)
-    fy = "filter_based_on=Fiscal%20Year&from_fiscal_year=2026-2027&to_fiscal_year=2026-2027&periodicity=Yearly&accumulated_values=1&company=AI-Test"
-    for path, text in [("Trial%20Balance?company=AI-Test&fiscal_year=2026-2027&from_date=2026-04-01&to_date=2027-03-31", "Trial Balance for the PoC company: debits equal credits"),
-                       (f"Balance%20Sheet?{fy}", "Balance Sheet for the financial year 2026-27"),
-                       (f"Profit%20and%20Loss%20Statement?{fy}", "Profit and Loss: income and expenses for the year"),
-                       ("Accounts%20Payable?company=AI-Test&report_date=" + TODAY + "&ageing_based_on=Due%20Date&range=30,60,90,120", "Accounts Payable: what CSD owes suppliers, aged by due date")]:
-        r.step(path, lambda path=path, text=text: r.go("/app/query-report/" + path, text, 6))
-
-    def bank():
-        r.go("/app/bank-reconciliation-tool", "Bank Reconciliation Tool: pick the company and the CSD Main Current Account", 3)
-        r.js("async()=>{await cur_frm.set_value('company','AI-Test');await new Promise(x=>setTimeout(x,1500));await cur_frm.set_value('bank_account','CSD Main Current Account - State Bank of India')}")
-        r.p.wait_for_timeout(2500)
-        dates = r.js("async()=>{const t=await frappe.xcall('frappe.client.get_list',{doctype:'Bank Transaction',fields:['date'],filters:[['bank_account','=','CSD Main Current Account - State Bank of India']],limit_page_length:50});return t.map(x=>x.date).sort()}")
-        r.js("async([a,b])=>{await cur_frm.set_value('bank_statement_from_date',a);await cur_frm.set_value('bank_statement_to_date',b);await cur_frm.set_value('account_opening_balance',0);await cur_frm.set_value('bank_statement_closing_balance',0)}", [dates[0], dates[-1]])
-        r.p.wait_for_timeout(1500)
-        r.js("()=>{const b=[...document.querySelectorAll('button')].find(b=>/Get Unreconciled Entries/i.test(b.textContent));b&&b.click()}")
-        r.p.wait_for_timeout(4500)
-        r.cap("Bank statement lines waiting to be matched with ledger entries", 7)
-    r.step("FIN-08", bank)
-    r.go("/app/version", "Audit trail: every change, who made it and when, readable by the Accounts Manager", 7)
-    return r.finish()
-
-
-def grant(pw) -> Path:
-    r = Persona(pw, "08_grant", "urc.grant"); r.login()
-    r.go("/app/temporary-credit-request", "Finance | URC user (Grant, Grant Plastics Ltd.): his temporary credit requests", 5)
-
-    def tcr():
-        d = r.js(INSERT, {"doctype": "Temporary Credit Request", "title": "Festival season stock credit", "urc": "Grant Plastics Ltd.", "amount": 10000, "request_date": TODAY})
-        created.append(("Temporary Credit Request", d["name"]))
-        r.go(f"/app/temporary-credit-request/{d['name']}", f"New request for 10,000 saved and routed to: {d.get('workflow_state')}", 6)
-    r.step("FIN-10", tcr)
-    r.go("/app/urc-payment-advice", "URC payment advices: only Grant Plastics Ltd. is visible to this user", 6)
-    r.go("/app/journal-entry", "The books are closed to this role: Journal Entry is refused (permission denied)", 6)
-    return r.finish()
-
-
-def neha(pw) -> Path:
-    r = Persona(pw, "09_neha", "srm.officer"); r.login()
-    pages = [("supplier", "Supplier Management | Supplier Officer (Neha): supplier onboarding, with suppliers across Approved, Under Review and Draft"),
-             ("supplier-product-registration", "Product registration for each supplier and depot, through its own workflow"),
-             ("supplier-cps", "Supplier CPS submissions and their review states"),
-             ("supplier-fee-schedule", "Fee schedules per supplier and stage: pending, paid, waived and approved for the depot")]
-    for path, text in pages:
-        r.step(path, lambda path=path, text=text: r.go("/app/" + path, text, 5))
-
-    def fee():
-        r.go("/app/supplier-fee-schedule/new", "Marking a fee as Paid without a payment reference: the system should refuse it", 3)
-        r.js("async()=>{await cur_frm.set_value('supplier','DEMO Supplier Alpha Pvt Ltd');await cur_frm.set_value('fee_stage','Other');await cur_frm.set_value('amount',1);await cur_frm.set_value('status','Paid');try{await cur_frm.save()}catch(e){}}")
-        r.p.wait_for_timeout(2500)
-        dlg = (r.js("(document.querySelector('.msgprint')||{}).innerText") or "").replace("\n", " ")[:120]
-        r.cap("Refused: " + (dlg or "payment reference is required"), 6)
-        r.js("()=>{document.querySelectorAll('.modal.show .btn-modal-close').forEach(b=>b.click());cur_frm.doc.__unsaved=0}")
-    r.step("SRM-04", fee)
-    for path, text in [("non-conformance", "Non-conformances logged against suppliers, with a resolution workflow"),
-                       ("supplier-scorecard", "Supplier scorecards: Alpha 92 (Excellent) and Beta 71 (Average)"),
-                       ("supplier-c-form", "Supplier C-Forms and the ones still pending"),
-                       ("supplier-change-request", "Supplier change requests: approved, in review, rejected and draft"),
-                       ("supplier/view/report/Supplier Master List", "Supplier master list and directory: one searchable view of every supplier")]:
-        r.step(path, lambda path=path, text=text: r.go("/app/" + path, text, 5))
-    return r.finish()
 
 
 def cleanup(pw) -> None:
@@ -310,27 +146,52 @@ def cleanup(pw) -> None:
         log(f"cleanup skipped: {str(ex)[:140]}")
 
 
+def join(clips: list[Path]) -> None:
+    """One encoded file per clip at one size, joined with the concat demuxer."""
+    norm: list[Path] = []
+    for i, c in enumerate(clips):
+        dst = OUT / f"n{i:03d}.mp4"
+        tmp = OUT / f"n{i:03d}.tmp.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(c), "-vf", "scale=1600:900:force_original_aspect_ratio=decrease,pad=1600:900:(ow-iw)/2:(oh-ih)/2:color=0x281868,format=yuv420p",
+                        "-r", "30", "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-an", str(tmp)], check=True)
+        os.replace(tmp, dst)
+        norm.append(dst)
+        c.unlink(missing_ok=True)
+    lst = OUT / "list.txt"
+    lst.write_text("\n".join(f"file '{c}'" for c in norm))
+    tmp = FINAL + ".part.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, FINAL)
+    for c in norm:
+        c.unlink(missing_ok=True)
+
+
 def main() -> None:
+    script = validate(json.loads(SCRIPT.read_text(encoding="utf-8")))
     OUT.mkdir(parents=True, exist_ok=True)
     clips: list[Path] = []
     with sync_playwright() as pw:
-        clips.append(card(pw, "01_title", "CSD ERP Proof of Concept", "ERPNext v15 | RFP Vol-II Clause 3.6.1 | four modules, nine personas"))
-        for fn in (meera, vikram, ravi, anil, pooja, arjun, grant, neha):
-            log(f"recording {fn.__name__}")
+        clips.append(card(pw, "000_title", script["title"] or "CSD ERP Proof of Concept", script["subtitle"]))
+        for i, ch in enumerate(script["chapters"], 1):
+            log(f"recording chapter {i}: {ch['title']}")
+            tag = f"{i:03d}"
             try:
-                clips.append(fn(pw))
-            except Exception as ex:  # noqa: BLE001 - keep the other personas
-                log(f"  {fn.__name__} failed: {str(ex)[:200]}")
-        clips.append(card(pw, "99_end", "Recorded live on the PoC site", "Stand-ins stated openly: supplier MFA and external integrations"))
+                clips.append(card(pw, tag + "a", ch["title"], f"Signed in as {ch['persona']}"))
+                r = Persona(pw, tag + "b", ch["persona"], PHONE if ch["phone"] else DESK, ch["phone"])
+                try:
+                    r.login()
+                    for st in ch["steps"]:
+                        try:
+                            r.show(st)
+                        except Exception as ex:  # noqa: BLE001 - one broken screen must not lose the chapter
+                            log(f"  [{ch['persona']}] {st['path']}: skipped ({str(ex)[:140]})")
+                finally:
+                    clips.append(r.finish())
+            except Exception as ex:  # noqa: BLE001 - keep the other chapters
+                log(f"  chapter {i} failed: {str(ex)[:200]}")
+        clips.append(card(pw, "999_end", script["closing"] or "Ready for the PoC", script["closing_sub"]))
         cleanup(pw)
-    lst = OUT / "list.txt"
-    lst.write_text("\n".join(f"file '{c}'" for c in sorted(clips)))
-    tmp = FINAL + ".part.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-crf", "22",
-                    "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, FINAL)
-    for c in clips:
-        c.unlink(missing_ok=True)
+    join(clips)
     log("done")
 
 

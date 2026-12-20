@@ -1,4 +1,4 @@
-"""PoC walkthrough video: one button in the Studio records the live ERPNext as each persona and returns an MP4.
+"""PoC walkthrough video: one button in the Studio records the live ERPNext as each persona, following a script, and returns an MP4.
 
 The recorder (pocvideo_runner) runs as a child process so a browser crash never takes the Studio down. The shared password
 of the PoC users is kept encrypted in the Studio vault; it is typed into the Studio UI by the person, never by an agent.
@@ -12,6 +12,8 @@ import sys
 import threading
 import time
 from pathlib import Path
+
+from .pocvideo_script import ScriptError, load_default, validate
 
 FINAL = "CSD_PoC_Walkthrough.mp4"
 
@@ -46,6 +48,30 @@ class PocVideo:
         enc = self.vault.load().get("poc", {}).get("password", "")
         return self.vault.dec(enc) if enc else ""
 
+    # --- the script the video follows (the bundled one until the person uploads their own)
+    def script_path(self) -> Path:
+        return self.dir / "script.json"
+
+    def get_script(self) -> dict:
+        f = self.script_path()
+        if f.exists():
+            try:
+                return validate(json.loads(f.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                pass
+        return load_default()
+
+    def set_script(self, text: str) -> dict:
+        try:
+            clean = validate(json.loads(text))
+        except ValueError as ex:  # JSONDecodeError and ScriptError are both ValueError
+            raise PocVideoError(f"The script is not valid: {ex}")
+        self.script_path().write_text(json.dumps(clean, indent=1, ensure_ascii=False), encoding="utf-8")
+        return clean
+
+    def reset_script(self) -> None:
+        self.script_path().unlink(missing_ok=True)
+
     # --- state
     def _read_state(self) -> dict:
         f = self.dir / "state.json"
@@ -65,7 +91,9 @@ class PocVideo:
         log = self.dir / "run.log"
         tail = log.read_text(errors="replace").splitlines()[-25:] if log.exists() else []
         v = self.video_path()
-        return {**self._state, "password_set": self.password_set(), "log": tail,
+        sc = self.get_script()
+        return {**self._state, "password_set": self.password_set(), "log": tail, "script_custom": self.script_path().exists(),
+                "chapters": len(sc["chapters"]), "steps": sum(len(c["steps"]) for c in sc["chapters"]),
                 "video_bytes": v.stat().st_size if v else 0, "video_ready": bool(v)}
 
     # --- run
@@ -78,11 +106,12 @@ class PocVideo:
                 raise PocVideoError("A recording is already running.")
             out = self.dir / "work"
             out.mkdir(exist_ok=True)
+            (self.dir / "script_run.json").write_text(json.dumps(self.get_script(), ensure_ascii=False), encoding="utf-8")
             (self.dir / "run.log").write_text("")
             self._state = {"state": "running", "started": time.time(), "note": "Recording the personas"}
             self._write_state()
         env = {**os.environ, "POC_BASE": base_url.rstrip("/"), "POC_PWD": pw, "POC_ADMIN_PWD": erp_admin_password,
-               "POC_OUT": str(out), "POC_FINAL": str(self.dir / FINAL)}
+               "POC_OUT": str(out), "POC_FINAL": str(self.dir / FINAL), "POC_SCRIPT": str(self.dir / "script_run.json")}
         threading.Thread(target=self._run, args=(env,), daemon=True).start()
 
     def _run(self, env: dict) -> None:
