@@ -4767,6 +4767,68 @@
    "risk": "high",
    "session": "95648f28d579",
    "title": "Explicit operations for 100423"
+  },
+  {
+   "change_set": "01MA9BXAKGA9CZHJDQPHYEVNNK",
+   "created_by": "run:acbd988ca3db",
+   "operations": [
+    "Create number card \"Vehicles at gate\": Count on Gate Entry",
+    "Create number card \"Form-2 returned to me\": Count on Purchase Receipt",
+    "Create number card \"My pending actions\": Count on Workflow Action",
+    "Create number card \"My pending actions\": Count on Workflow Action",
+    "Create number card \"My invoices under check\": Count on Supplier Invoice Submission",
+    "Create number card \"My open purchase orders\": Count on Purchase Order",
+    "Create workspace \"Storekeeper Home\" with 5 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)",
+    "Create workspace \"Approver Home\" with 4 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)",
+    "Create workspace \"Supplier Home\" with 3 number card(s), 0 chart(s) and 6 shortcut(s) and 2 live list(s)"
+   ],
+   "requirements": [
+    100424,
+    100425,
+    100426
+   ],
+   "risk": "low",
+   "session": "acbd988ca3db",
+   "title": "Explicit operations for 100424, 100425, 100426"
+  },
+  {
+   "change_set": "01MA9D9TXGF688XG80XYHQ4QQW",
+   "created_by": "run:4143c6076299",
+   "operations": [
+    "Create website page \"Supplier home\" at /supplier-home"
+   ],
+   "requirements": [
+    100428
+   ],
+   "risk": "low",
+   "session": "4143c6076299",
+   "title": "Explicit operations for 100428"
+  },
+  {
+   "change_set": "01MA9DB312N2BFBSFYHEBSRGK6",
+   "created_by": "run:e18b064fca8b",
+   "operations": [
+    "Create website page \"Supplier home\" at /supplier-home"
+   ],
+   "requirements": [
+    100429
+   ],
+   "risk": "low",
+   "session": "e18b064fca8b",
+   "title": "Explicit operations for 100429"
+  },
+  {
+   "change_set": "01MA9DC8DKDXAWMZQZ70JYFHT4",
+   "created_by": "run:66e6df1ca6fe",
+   "operations": [
+    "Create website page \"Supplier home\" at /supplier-home"
+   ],
+   "requirements": [
+    100430
+   ],
+   "risk": "low",
+   "session": "66e6df1ca6fe",
+   "title": "Explicit operations for 100430"
   }
  ]
 }

@@ -540,5 +540,65 @@
   "show_percentage_stats": 1,
   "stats_time_interval": "Daily",
   "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Gate Entry",
+  "filters_json": "[[\"Gate Entry\", \"workflow_state\", \"=\", \"Gate Checking\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Vehicles at gate",
+  "name": "Vehicles at gate",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Purchase Receipt",
+  "filters_json": "[[\"Purchase Receipt\", \"workflow_state\", \"=\", \"Returned to CSK\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "Form-2 returned to me",
+  "name": "Form-2 returned to me",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Workflow Action",
+  "filters_json": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "My pending actions",
+  "name": "My pending actions",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Supplier Invoice Submission",
+  "filters_json": "[[\"Supplier Invoice Submission\", \"status\", \"=\", \"Under check\", false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "My invoices under check",
+  "name": "My invoices under check",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
+ },
+ {
+  "doctype": "Number Card",
+  "document_type": "Purchase Order",
+  "filters_json": "[[\"Purchase Order\", \"docstatus\", \"=\", 1, false], [\"Purchase Order\", \"status\", \"in\", [\"To Receive and Bill\", \"To Receive\", \"To Bill\"], false]]",
+  "function": "Count",
+  "is_public": 1,
+  "label": "My open purchase orders",
+  "name": "My open purchase orders",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Document Type"
  }
 ]

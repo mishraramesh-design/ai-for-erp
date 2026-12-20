@@ -2513,3 +2513,29 @@ CSV
   - Create workflow "URC Loan Request Workflow" on URC Loan Request: 7 states, 6 transitions
   - Grant role "AGM Secretariat" on URC Loan Request (level 0): read, write
 
+## Explicit operations for 100424, 100425, 100426  (`01MA9BXAKGA9CZHJDQPHYEVNNK`, risk low)
+- Requirement 100424: [[studio-ops]][{"op":"create_number_card","label":"Vehicles at gate","doctype":"Gate Entry","function":"Count","filters":[{"field":"workflow_state","operator":"=","value":"Gate Checking"}]},{"op":"create_number_card","label":"Form-2 returne
+- Requirement 100425: [[studio-ops]][{"op":"create_number_card","label":"My pending actions","doctype":"Workflow Action","function":"Count","filters":[{"field":"status","operator":"=","value":"Open"}]},{"op":"create_workspace","title":"Approver Home","module":"C
+- Requirement 100426: [[studio-ops]][{"op":"create_number_card","label":"My invoices under check","doctype":"Supplier Invoice Submission","function":"Count","filters":[{"field":"status","operator":"=","value":"Under check"}]},{"op":"create_number_card","label":"
+  - Create number card "Vehicles at gate": Count on Gate Entry
+  - Create number card "Form-2 returned to me": Count on Purchase Receipt
+  - Create number card "My pending actions": Count on Workflow Action
+  - Create number card "My pending actions": Count on Workflow Action
+  - Create number card "My invoices under check": Count on Supplier Invoice Submission
+  - Create number card "My open purchase orders": Count on Purchase Order
+  - Create workspace "Storekeeper Home" with 5 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)
+  - Create workspace "Approver Home" with 4 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)
+  - Create workspace "Supplier Home" with 3 number card(s), 0 chart(s) and 6 shortcut(s) and 2 live list(s)
+
+## Explicit operations for 100428  (`01MA9D9TXGF688XG80XYHQ4QQW`, risk low)
+- Requirement 100428: [[studio-ops]][{"op":"create_web_page","title":"Supplier home","route":"supplier-home","html":"<div class=\"sh\">\n<div class=\"sh-hd\"><div class=\"sh-hi\">{% set u = frappe.session.user_fullname or \"Supplier\" %}Welcome, {{ u }}</div><di
+  - Create website page "Supplier home" at /supplier-home
+
+## Explicit operations for 100429  (`01MA9DB312N2BFBSFYHEBSRGK6`, risk low)
+- Requirement 100429: [[studio-ops]][{"op":"create_web_page","title":"Supplier home","route":"supplier-home","html":"<div class=\"sh\">\n<div class=\"sh-hd\"><div class=\"sh-hi\">Welcome, {{ frappe.utils.get_fullname(frappe.session.user) }}</div><div class=\"sh-
+  - Create website page "Supplier home" at /supplier-home
+
+## Explicit operations for 100430  (`01MA9DC8DKDXAWMZQZ70JYFHT4`, risk low)
+- Requirement 100430: [[studio-ops]][{"op":"create_web_page","title":"Supplier home","route":"supplier-home","html":"<div class=\"sh\">\n<div class=\"sh-hd\"><div class=\"sh-hi\">Welcome, {{ frappe.db.get_value(\"User\", frappe.session.user, \"first_name\") }}</
+  - Create website page "Supplier home" at /supplier-home
+
