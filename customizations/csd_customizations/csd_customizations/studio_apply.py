@@ -3846,6 +3846,7 @@ PERMISSIONS = [
   "permlevel": 0,
   "rights": [
    "read",
+   "write",
    "report"
   ],
   "role": "DGM"
@@ -3906,6 +3907,7 @@ PERMISSIONS = [
   "permlevel": 0,
   "rights": [
    "read",
+   "write",
    "report"
   ],
   "role": "GM"
@@ -5903,6 +5905,17 @@ PERMISSIONS = [
    "create"
   ],
   "role": "CSD Portal User"
+ },
+ {
+  "doctype": "Imprest Consolidation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report"
+  ],
+  "role": "Cash Book"
  }
 ]
 
