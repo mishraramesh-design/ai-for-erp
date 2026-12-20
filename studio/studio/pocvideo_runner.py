@@ -28,6 +28,7 @@ OUT = Path(os.environ["POC_OUT"])
 FINAL = os.environ["POC_FINAL"]
 SCRIPT = Path(os.environ["POC_SCRIPT"])
 DOMAIN = "csd-poc.example"
+OTP = os.environ.get("POC_OTP", "123456")  # the demo sites' fixed verification code; not a password
 DESK = (1600, 900)
 PHONE = (400, 860)
 NAVY, SAFFRON = "#281868", "#ff6600"
@@ -70,7 +71,16 @@ class Persona:
         self.p.fill("#login_email", self.email)
         self.p.fill("#login_password", PWD)
         self.p.click(".btn-login")
-        self.p.wait_for_url(lambda u: "/login" not in u, timeout=40000)
+        # The site asks for a verification code after the password. The demo sites accept one fixed code (POC_OTP);
+        # a site without the demo switch sends a real code by e-mail and the recording stops with a clear message.
+        self.p.wait_for_function("!location.pathname.includes('/login') || (document.querySelector('#login_token') && document.querySelector('#login_token').offsetParent)", timeout=40000)
+        if "/login" in self.p.url:
+            self.p.fill("#login_token", OTP)
+            self.p.click("#verify_token")
+            try:
+                self.p.wait_for_url(lambda u: "/login" not in u, timeout=40000)
+            except Exception as ex:  # noqa: BLE001
+                raise RuntimeError(f"{self.email}: sign-in did not complete after the verification code (wrong code, lockout or a real code is required)") from ex
         self.p.wait_for_timeout(1200)
 
     def show(self, st: dict) -> None:
