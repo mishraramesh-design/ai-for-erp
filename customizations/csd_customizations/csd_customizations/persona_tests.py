@@ -192,6 +192,35 @@ def _boa_minutes(results, made):
         frappe.db.rollback(save_point="persona_boa")
 
 
+def _home_widgets(results, made):
+    """Every home: each role that can see it must be able to read what its tiles and live lists count."""
+    homes = frappe.get_all("Workspace", filters={"public": 1, "title": ["like", "%Home"]}, fields=["name"])
+    for h in homes:
+        ws = frappe.get_doc("Workspace", h.name)
+        roles = [r.role for r in ws.roles]
+        if not roles:
+            continue
+        doctypes = set()
+        for c in ws.number_cards:
+            dt = frappe.db.get_value("Number Card", c.number_card_name, "document_type")
+            if dt:
+                doctypes.add(dt)
+        for q in ws.get("quick_lists") or []:
+            doctypes.add(q.document_type)
+        bad = []
+        for role in roles:
+            for dt in doctypes:
+                if dt == "Workflow Action":
+                    continue
+                if not frappe.db.exists("DocType", dt):
+                    bad.append(f"{dt} missing")
+                    continue
+                has = frappe.db.exists("DocPerm", {"parent": dt, "role": role, "read": 1}) or frappe.db.exists("Custom DocPerm", {"parent": dt, "role": role, "read": 1})
+                if not has:
+                    bad.append(f"{role} cannot read {dt}")
+        _check(results, "home: " + h.name + " tiles and lists are readable by its roles", not bad, "; ".join(bad[:6]))
+
+
 @frappe.whitelist()
 def run():
     original = frappe.session.user
@@ -218,7 +247,7 @@ def run():
                 continue
             got = bool(frappe.has_permission(dt, ptype, user=_u(user)))
             _check(results, "perm: %s %s %s %s" % (user, "can" if expected else "cannot", ptype, dt), got == expected, "has" if got else "does not have")
-        for flow in (_correction_flow, _reapp_flow, lambda r, m: _po_window(r), lambda r, m: _loan_limit(r), lambda r, m: _masters_hub(r), _loan_chain, _boa_minutes):
+        for flow in (_correction_flow, _reapp_flow, lambda r, m: _po_window(r), lambda r, m: _loan_limit(r), lambda r, m: _masters_hub(r), _loan_chain, _boa_minutes, _home_widgets):
             try:
                 flow(results, made)
             except Exception as e:
