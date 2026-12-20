@@ -17,6 +17,7 @@ HOMES = [
     ("fund.controller", "Finance Control Room"), ("depot.invoice", "Depot Invoice Home"), ("depot.cashier", "Cash and Imprest Home"),
     ("dgm", "Approver Home"), ("srm.officer", "Supplier Management Home"), ("budget.section", "Budget and Cash Home"),
     ("ifa", "Approver Home"), ("gm", "Approver Home"), ("section.head", "PRGO and Allocation Home"),
+    ("boa.member", "Board Meetings Home"), ("boa.member", "Screening and Products Home"),
 ]
 # (user, doctype, ptype, expected) - expected True means the permission must be there
 PERMS = [
@@ -107,6 +108,48 @@ def _reapp_flow(results, made):
     _check(results, "flow: DGM forwards to IFA", d.workflow_state == "IFA Review", d.workflow_state)
 
 
+def _rule_refused(doctype, fix, label, results, as_user="Administrator"):
+    """Take the first record, change it so a rule must fire, save inside a savepoint, then roll back.
+    Passes when the save is refused by a validation (not by a permission error)."""
+    row = _first(doctype)
+    if not row:
+        return _check(results, label, False, "no %s record to test with" % doctype)
+    _as(as_user)
+    frappe.db.savepoint("persona_rule")
+    try:
+        d = frappe.get_doc(doctype, row.name)
+        fix(d)
+        d.save()
+        _check(results, label, False, "the change was allowed")
+    except frappe.PermissionError as e:
+        _check(results, label, False, "permission error, not the rule: %s" % e)
+    except Exception as e:
+        _check(results, label, True, str(e)[:160])
+    finally:
+        frappe.db.rollback(save_point="persona_rule")
+
+
+def _po_window(results):
+    names = [f.fieldname for f in frappe.get_meta("Purchase Order").fields if f.fieldname in ("custom_delivery_from", "custom_delivery_to")]
+    if len(names) < 2:
+        return _check(results, "rule: purchase order delivery window", False, "window fields not found")
+
+    def fix(d):
+        d.custom_delivery_from = "2026-12-20"
+        d.custom_delivery_to = "2026-12-10"
+    _rule_refused("Purchase Order", fix, "rule: delivery window end before start is refused", results)
+
+
+def _loan_limit(results):
+    def fix(d):
+        d.amount = 10 ** 10
+    _rule_refused("URC Loan Request", fix, "rule: URC loan above three times the unit load is refused", results)
+
+
+def _masters_hub(results):
+    _check(results, "home: CSD Masters Hub exists for the administrator", bool(frappe.db.exists("Workspace", "CSD Masters Hub")), "")
+
+
 @frappe.whitelist()
 def run():
     original = frappe.session.user
@@ -133,11 +176,11 @@ def run():
                 continue
             got = bool(frappe.has_permission(dt, ptype, user=_u(user)))
             _check(results, "perm: %s %s %s %s" % (user, "can" if expected else "cannot", ptype, dt), got == expected, "has" if got else "does not have")
-        for flow in (_correction_flow, _reapp_flow):
+        for flow in (_correction_flow, _reapp_flow, lambda r, m: _po_window(r), lambda r, m: _loan_limit(r), lambda r, m: _masters_hub(r)):
             try:
                 flow(results, made)
             except Exception as e:
-                _check(results, "flow: " + flow.__name__, False, e)
+                _check(results, "flow: " + getattr(flow, "__name__", "step"), False, e)
     finally:
         frappe.set_user("Administrator")
         for dt, name in reversed(made):
