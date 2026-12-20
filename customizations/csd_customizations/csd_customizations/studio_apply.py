@@ -5828,6 +5828,8 @@ PERMISSIONS = [
   "permlevel": 0,
   "rights": [
    "read",
+   "write",
+   "create",
    "report"
   ],
   "role": "MS Branch"
@@ -5838,6 +5840,8 @@ PERMISSIONS = [
   "permlevel": 0,
   "rights": [
    "read",
+   "write",
+   "create",
    "report"
   ],
   "role": "Stores Branch Reviewer"
@@ -5848,6 +5852,8 @@ PERMISSIONS = [
   "permlevel": 0,
   "rights": [
    "read",
+   "write",
+   "create",
    "report"
   ],
   "role": "Purchase Manager"
@@ -5858,6 +5864,8 @@ PERMISSIONS = [
   "permlevel": 0,
   "rights": [
    "read",
+   "write",
+   "create",
    "report"
   ],
   "role": "Quality Manager"

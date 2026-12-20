@@ -2298,12 +2298,107 @@ QD on field "custom_demand_cycle" of Material Request
   - Grant role "Purchase Manager" on Case (level 0): read, report
   - Grant role "Quality Manager" on Case (level 0): read, report
 
+## Explicit operations for 100380  (`01MA7TGE2MH4HB0F6FFGMX53ST`, risk medium)
+- Requirement 100380: Process screens (print format fixed): PO delivery window and dispatch type (5.1), gate reason (6.1), Form-2 summary and print (6.3, 6.5), stock position with days cover (6.4), three-way match settings (7.3), MoD record (8.4), correction det
+  - Add Date field "Delivery window from" (custom_delivery_from) to Purchase Order after custom_depot
+  - Add Date field "Delivery window to" (custom_delivery_to) to Purchase Order after custom_delivery_from
+  - Add Select field "Dispatch type" (custom_dispatch_type) to Purchase Order after custom_delivery_to, options: Full truck load / Part load / Rail wagon
+  - Add Float field "Invoiced quantity (as per supplier invoice)" (custom_invoiced_qty) to Purchase Receipt after posting_date
+  - Add Float field "Scanned quantity" (custom_scanned_qty) to Purchase Receipt after custom_invoiced_qty
+  - Add Float field "Accepted quantity" (custom_accepted_qty) to Purchase Receipt after custom_scanned_qty
+  - Add Float field "Short quantity" (custom_short_qty) to Purchase Receipt after custom_accepted_qty
+  - Add Float field "Damaged quantity" (custom_damaged_qty) to Purchase Receipt after custom_short_qty
+  - Add Small Text field "Examination report" (custom_examination_report) to Purchase Receipt after custom_damaged_qty
+  - Add Float field "Days cover" (custom_days_cover) to Bin after actual_qty
+  - Add Data field "MoD decision reference" (custom_mod_reference) to Budget Proposal after justification
+  - Add Date field "MoD decision date" (custom_mod_date) to Budget Proposal after custom_mod_reference
+  - Add Currency field "MoD approved amount" (custom_mod_amount) to Budget Proposal after custom_mod_date
+  - Add Currency field "Original amount" (custom_original_amount) to Correction Request after correction
+  - Add Link field "Corrected account head" (custom_corrected_head) to Correction Request after custom_original_amount, options: Account
+  - Add Currency field "Corrected amount" (custom_corrected_amount) to Correction Request after custom_corrected_head
+  - Add Small Text field "Reason for correction" (custom_correction_reason) to Correction Request after custom_corrected_amount
+  - Add server script "PO delivery window order" on Purchase Order (before save)
+  - Add server script "Gate hold or reject needs reason" on Gate Entry (before save)
+  - Add server script "Form-2 quantity summary" on Purchase Receipt (before save)
+  - Add server script "Bin days cover" on Bin (before save)
+  - Add server script "Approved budget needs MoD record" on Budget Proposal (before save)
+  - Add server script "Correction needs head amount and reason" on Correction Request (before save)
+  - Add server script "Demand only inside an open window" on Material Request (before save)
+  - Set Buying Settings › po_required = Yes
+  - Set Buying Settings › pr_required = Yes
+  - Create print format "Form-2 Goods Received Statement" for Purchase Receipt
+  - Create report "Stock Position" on Bin with 5 columns
+
+## Explicit operations for 100382  (`01MA7TPHZ8KTJ4KK1Q396NKR2E`, risk medium)
+- Requirement 100382: Process screens batch 3: supplier document checks (1.2), screening and post-screening fields (2.3-2.6), PD/FD suggestion (3.1), MSTC source ledger (3.3), PRGO index rows, committee, U.O. (4.1-4.3), allocation decision (5.3), scan mismatch (
+  - Create child table "Registration Document Check" in module Custom with 3 fields and 1 role permission(s)
+  - Create child table "PRGO Line" in module Custom with 11 fields and 1 role permission(s)
+  - Add Table field "Document checks" (custom_document_checks) to Supplier Registration after verifier_remarks, options: Registration Document Check
+  - Add Small Text field "Screening remarks" (custom_screening_remarks) to Product Introduction Request after screening_inspection
+  - Add Attach field "Screening attachment" (custom_screening_attachment) to Product Introduction Request after custom_screening_remarks
+  - Add Select field "Post-screening result" (custom_result) to Product Introduction Request after pre_screening_remarks, options:  / Accepted / Conditionally accepted / Rejected
+  - Add Int field "Validity (months)" (custom_validity_months) to Product Introduction Request after custom_result
+  - Add Currency field "Lowest trade rate" (custom_lowest_trade_rate) to Product Introduction Request after custom_validity_months
+  - Add Check field "Fee waiver" (custom_fee_waiver) to Product Introduction Request after custom_lowest_trade_rate
+  - Add Currency field "Stage fee" (custom_stage_fee) to Product Introduction Request after custom_fee_waiver
+  - Add Data field "Functional equivalent" (custom_functional_equivalent) to PNC Meeting after agenda
+  - Add Currency field "Break-even price" (custom_break_even) to PNC Meeting after custom_functional_equivalent
+  - Add Small Text field "Point for the BoA agenda" (custom_boa_agenda_point) to PNC Meeting after custom_break_even
+  - Add Select field "Stage" (custom_stage) to BoA Meeting after meeting_date, options: Pre-screening / Screening / Post-screening / Final
+  - Add Link field "Supplier concerned" (custom_supplier) to BoA Meeting after custom_stage, options: Supplier
+  - Add Float field "Last off-take" (custom_last_offtake) to Material Request after custom_demand_cycle
+  - Add Float field "Suggested provisional demand" (custom_suggested_pd) to Material Request after custom_last_offtake
+  - Add Float field "Own provisional demand" (custom_own_pd) to Material Request after custom_suggested_pd
+  - Add Link field "Alternate item" (custom_alternate_item) to Material Request after custom_own_pd, options: Item
+  - Add Table field "Index rows" (custom_lines) to PRGO after requirement_summary, options: PRGO Line
+  - Add Select field "Committee decision" (custom_committee_decision) to PRGO after committee, options:  / Concur / Concur with modification / Return / Query
+  - Add Small Text field "Committee remarks" (custom_committee_remarks) to PRGO after custom_committee_decision
+  - Add Date field "U.O. date" (custom_uo_date) to PRGO after ifa_uo_number
+  - Add Small Text field "IFA remarks" (custom_ifa_remarks) to PRGO after custom_uo_date
+  - Add Select field "Depot decision" (custom_decision) to PRGO Allocation Summary after summary_date, options:  / Accept / Prepone / Cancel
+  - Add Check field "Schedule published" (custom_published) to PRGO Allocation Summary after custom_decision
+  - Add Small Text field "Reason for manual accept" (custom_manual_accept_reason) to Purchase Receipt after custom_examination_report
+  - Add Link field "Debit note" (custom_debit_note) to BFA after purchase_receipt, options: Purchase Invoice
+  - Add Attach field "Bill copy" (custom_bill_copy) to BFA after custom_debit_note
+  - Add Currency field "Deductions" (custom_deductions) to BFA after grand_total
+  - Add Currency field "Net payable" (custom_net_payable) to BFA after custom_deductions
+  - Add Select field "Scrutiny outcome" (custom_scrutiny_outcome) to BFA after match_status, options:  / Pass / Hold / Return
+  - Add Currency field "Previous year amount" (custom_previous_year_amount) to Budget Proposal after proposed_amount
+  - Add Check field "Anomaly flag" (custom_anomaly_flag) to Budget Proposal after custom_previous_year_amount
+  - Add Small Text field "Remark on edit" (custom_edit_remark) to Budget Proposal after custom_anomaly_flag
+  - Add Select field "Allocation rule" (custom_allocation_rule) to Fund Allocation after allocated_amount, options:  / Pro-rata to demand / Quota based / Manual
+  - Add server script "Each document verified before approval" on Supplier Registration (before save)
+  - Add server script "Approval needs result validity and rate" on Product Introduction Request (before save)
+  - Add server script "Decision recorded before minutes issued" on BoA Meeting (before save)
+  - Add server script "Suggested demand from off-take" on Material Request (before save)
+  - Add server script "PRGO rounding and checks" on PRGO (before save)
+  - Add server script "Committee remarks when not a plain concur" on PRGO (before save)
+  - Add server script "U.O. date with U.O. number" on PRGO (before save)
+  - Add server script "Scan mismatch needs a reason" on Purchase Receipt (before save)
+  - Add server script "BFA net payable" on BFA (before save)
+  - Add server script "Budget anomaly flag" on Budget Proposal (before save)
+  - Create bar chart "Screening results" on Quality Inspection
+  - Create report "MSTC Source Ledger" on Stock Ledger Entry with 6 columns
+  - Create print format "Official Receipt" for Payment Entry
+  - Create report "Budget Variance" on Budget Proposal with 6 columns
+
 ## Explicit operations for 100385  (`01MA7TWN9D5ZXE0MEY6FR18WJM`, risk medium)
 - Requirement 100385: Portal homes, sign-in rules and administration (H01, H02, C4, C9, A1, L1, L8): supplier and URC home pages as role home, Hindi labels, depot restriction example, scheduled report. [[studio-ops]][{"op":"seed_records","doctype":"Web Page","ke
   - Insert 2 starter record(s) into Web Page
   - Insert 15 starter record(s) into Translation
   - Insert 1 starter record(s) into User Permission
   - Insert 1 starter record(s) into Auto Email Report
+
+## Explicit operations for 100386  (`01MA7TZ65QJEC8V2QMFT0W6CNX`, risk high)
+- Requirement 100386: Supplier portal and loans (5.2, 7.5, 13.2): PO acknowledgement with schedule, permit, LR and bank guarantee upload; invoice deductions, UTR and query; loan checked against URC unit load. [[studio-ops]][{"op":"add_custom_field","doctype":"Su
+  - Create DocType "PO Supplier Response" in module Custom with 7 fields and 3 role permission(s)
+  - Add Currency field "Deductions" (custom_deductions) to Supplier Invoice Submission after amount
+  - Add Data field "UTR number" (custom_utr) to Supplier Invoice Submission after status
+  - Add Small Text field "Query to CSD" (custom_query) to Supplier Invoice Submission after custom_utr
+  - Add Currency field "URC unit load (monthly sales)" (custom_unit_load) to URC Loan Request after amount
+  - Add server script "Acknowledgement needs a delivery date" on PO Supplier Response (before save)
+  - Add server script "Loan within unit load" on URC Loan Request (before save)
+  - Create portal web form "PO acknowledgement and documents" (/po-response) on PO Supplier Response with 7 field(s)
 
 ## Explicit operations for 100387  (`01MA7VVTYTF0GENGHBC9X15PSS`, risk high)
 - Requirement 100387: Portal role home pages and permitted file types (H01, H02, C8): suppliers and URC users land on their own home page after sign-in; only PDF, image, Excel, Word and CSV files can be uploaded. [[studio-ops]][{"op":"create_role","role_name":"S
@@ -2338,9 +2433,20 @@ CSV
   - Create system notification notification "PNC meeting held" on PNC Meeting (Value Change)
   - Create system notification notification "BoA minutes issued" on BoA Meeting (Value Change)
 
+## Explicit operations for 100392  (`01MA7WJM8G146W5E3C5P2K9JW6`, risk medium)
+- Requirement 100392: Scan mismatch alert: scanned quantity different from the invoice needs a reason for manual accept (6.2). [[studio-ops]][{"op":"add_server_validation","doctype":"Purchase Receipt","name":"Scan mismatch needs a reason","event":"before_save","
+  - Add server script "Scan mismatch needs a reason" on Purchase Receipt (before save)
+
 ## Explicit operations for 100393  (`01MA8QNCJT2J8EBGKSNT1HS76X`, risk high)
 - Requirement 100393: Roles that act on a workflow step need write access to the document (found in the GM persona test): GM on Budget Proposal, DGM on Budget Reappropriation, Cash Book on Imprest Consolidation. [[studio-ops]][{"op":"add_permission","doctype":"B
   - Grant role "GM" on Budget Proposal (level 0): read, write, report
   - Grant role "DGM" on Budget Reappropriation (level 0): read, write, report
   - Grant role "Cash Book" on Imprest Consolidation (level 0): read, write, report
+
+## Explicit operations for 100394  (`01MA8SBN7M9ARE51BSCJ7BCB8P`, risk high)
+- Requirement 100394: Supplier Management Home offers Raise a grievance: roles on that home may create a Case (found in the srm.officer persona test). [[studio-ops]][{"op":"add_permission","doctype":"Case","role":"MS Branch","read":true,"write":true,"create":tru
+  - Grant role "MS Branch" on Case (level 0): read, write, create, report
+  - Grant role "Stores Branch Reviewer" on Case (level 0): read, write, create, report
+  - Grant role "Purchase Manager" on Case (level 0): read, write, create, report
+  - Grant role "Quality Manager" on Case (level 0): read, write, create, report
 

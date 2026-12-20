@@ -750,5 +750,35 @@
     "role": "GM"
    }
   ]
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [], \"fields\": [[\"item_code\", \"Bin\"], [\"warehouse\", \"Bin\"], [\"actual_qty\", \"Bin\"], [\"projected_qty\", \"Bin\"], [\"custom_days_cover\", \"Bin\"]], \"order_by\": \"`tabBin`.`custom_days_cover` asc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "Stock Position",
+  "ref_doctype": "Bin",
+  "report_name": "Stock Position",
+  "report_type": "Report Builder",
+  "roles": []
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [], \"fields\": [[\"posting_date\", \"Stock Ledger Entry\"], [\"item_code\", \"Stock Ledger Entry\"], [\"warehouse\", \"Stock Ledger Entry\"], [\"actual_qty\", \"Stock Ledger Entry\"], [\"voucher_type\", \"Stock Ledger Entry\"], [\"voucher_no\", \"Stock Ledger Entry\"]], \"order_by\": \"`tabStock Ledger Entry`.`posting_date` desc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "MSTC Source Ledger",
+  "ref_doctype": "Stock Ledger Entry",
+  "report_name": "MSTC Source Ledger",
+  "report_type": "Report Builder",
+  "roles": []
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [], \"fields\": [[\"financial_year\", \"Budget Proposal\"], [\"cost_center\", \"Budget Proposal\"], [\"proposed_amount\", \"Budget Proposal\"], [\"custom_previous_year_amount\", \"Budget Proposal\"], [\"custom_mod_amount\", \"Budget Proposal\"], [\"custom_anomaly_flag\", \"Budget Proposal\"]], \"order_by\": \"`tabBudget Proposal`.`financial_year` desc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "Budget Variance",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Budget Variance",
+  "report_type": "Report Builder",
+  "roles": []
  }
 ]

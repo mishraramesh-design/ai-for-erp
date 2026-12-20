@@ -631,5 +631,176 @@
   "reference_doctype": "URC Registration",
   "script": "if doc.otp:\n    if doc.otp != '123456':\n        frappe.throw('The one-time code is not correct. In this demonstration use the sandbox code 123456.')\n    doc.otp_verified = 1\n    doc.otp = ''\nif not doc.otp_verified:\n    frappe.throw('Enter the one-time code. In this demonstration use the sandbox code 123456.')\nif doc.gstin and len(doc.gstin) != 15:\n    frappe.throw('GSTIN must be 15 characters.')\nif frappe.db.exists('URC Registration', {'gstin': doc.gstin, 'name': ['!=', doc.name]}):\n    frappe.throw('A URC with this GSTIN is already registered.')\nif frappe.db.exists('URC Registration', {'pan': doc.pan, 'name': ['!=', doc.name]}):\n    frappe.throw('A URC with this PAN is already registered.')\nif doc.workflow_state == 'Rejected' and not doc.verifier_remarks:\n    frappe.throw('Enter the reason for rejecting this registration.')",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Purchase Order - PO delivery window order",
+  "reference_doctype": "Purchase Order",
+  "script": "if doc.custom_delivery_from and doc.custom_delivery_to and doc.custom_delivery_to < doc.custom_delivery_from:\n    frappe.throw('The delivery window must end on or after the day it starts.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Gate Entry - Gate hold or reject needs reason",
+  "reference_doctype": "Gate Entry",
+  "script": "st = doc.workflow_state\nif st in ('On Hold', 'Rejected') and not (doc.hold_reason or '').strip():\n    frappe.throw('Give the reason before holding or rejecting the vehicle.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Purchase Receipt - Form-2 quantity summary",
+  "reference_doctype": "Purchase Receipt",
+  "script": "sc = 0.0\nac = 0.0\ndm = 0.0\nfor row in doc.items:\n    sc = sc + (row.received_qty or 0)\n    ac = ac + (row.qty or 0)\n    dm = dm + (row.rejected_qty or 0)\ndoc.custom_scanned_qty = sc\ndoc.custom_accepted_qty = ac\ndoc.custom_damaged_qty = dm\ninv = doc.custom_invoiced_qty or 0\nif inv > sc:\n    doc.custom_short_qty = inv - sc\nelse:\n    doc.custom_short_qty = 0",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Bin days cover",
+  "reference_doctype": "Bin",
+  "script": "off = frappe.db.get_value('Item', doc.item_code, 'custom_avg_offtake') or 0\nif off > 0:\n    doc.custom_days_cover = frappe.utils.flt((doc.actual_qty or 0) / (off / 30.0), 1)\nelse:\n    doc.custom_days_cover = 0",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Budget Proposal - Approved budget needs MoD record",
+  "reference_doctype": "Budget Proposal",
+  "script": "if doc.workflow_state == 'Approved' and not ((doc.custom_mod_reference or '').strip() and doc.custom_mod_date and doc.custom_mod_amount):\n    frappe.throw('Record the MoD decision reference, date and approved amount before the budget is approved.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Correction Request - Correction needs head amount and reason",
+  "reference_doctype": "Correction Request",
+  "script": "if doc.workflow_state == 'Approved' and not (doc.custom_corrected_head and doc.custom_corrected_amount and (doc.custom_correction_reason or '').strip()):\n    frappe.throw('Give the corrected account head, the corrected amount and the reason before the correction is approved.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Material Request - Demand only inside an open window",
+  "reference_doctype": "Material Request",
+  "script": "cycle = doc.get('custom_demand_cycle')\nif cycle in ('PD', 'FD') and doc.is_new():\n    wt = 'Provisional Demand'\n    if cycle == 'FD':\n        wt = 'Final Demand'\n    today = frappe.utils.nowdate()\n    n = frappe.db.count('Demand Window', {'window_type': wt, 'status': 'Open', 'opens_on': ['<=', today], 'closes_on': ['>=', today]})\n    if n == 0:\n        frappe.throw('The ' + wt + ' window is not open today. Submit the demand when the window opens.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Supplier Registration - Each document verified before approval",
+  "reference_doctype": "Supplier Registration",
+  "script": "rows = doc.get('custom_document_checks') or []\nfor r in rows:\n    if r.status in ('Returned', 'Rejected') and not (r.remarks or '').strip():\n        frappe.throw('Give a remark for the document ' + str(r.document_type) + ' that is returned or rejected.')\nif doc.workflow_state == 'Approved':\n    for r in rows:\n        if r.status != 'Verified':\n            frappe.throw('Every document must be Verified before the registration is approved. Check: ' + str(r.document_type))",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Product Introduction Request - Approval needs result validity and rate",
+  "reference_doctype": "Product Introduction Request",
+  "script": "if doc.workflow_state == 'Approved' and not (doc.custom_result and doc.custom_validity_months and doc.custom_lowest_trade_rate):\n    frappe.throw('Record the post-screening result, the validity in months and the lowest trade rate before the product is approved.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "BoA Meeting - Decision recorded before minutes issued",
+  "reference_doctype": "BoA Meeting",
+  "script": "if doc.workflow_state == 'Minutes Issued' and not ((doc.decisions or '').strip() and (doc.minutes or '').strip() and doc.custom_stage):\n    frappe.throw('Record the stage, the decisions and the minutes before the minutes are issued.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Material Request - Suggested demand from off-take",
+  "reference_doctype": "Material Request",
+  "script": "SUGGESTION_FACTOR = 1.1\nrows = doc.get('items') or []\nif len(rows) > 0 and rows[0].item_code:\n    off = frappe.db.get_value('Item', rows[0].item_code, 'custom_avg_offtake') or 0\n    doc.custom_last_offtake = off\n    doc.custom_suggested_pd = frappe.utils.flt(off * SUGGESTION_FACTOR, 1)",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "PRGO rounding and checks",
+  "reference_doctype": "PRGO",
+  "script": "total = 0.0\nfor r in (doc.get('custom_lines') or []):\n    t = r.truck_load_qty or 0\n    q = r.required_qty or 0\n    if t > 0:\n        n = frappe.utils.cint(q / t)\n        if n * t < q:\n            n = n + 1\n        r.rounded_qty = n * t\n    else:\n        r.rounded_qty = q\n    total = total + (r.rounded_qty or 0)\nif doc.workflow_state == 'Committee Review':\n    rows = doc.get('custom_lines') or []\n    if len(rows) == 0:\n        frappe.throw('Add the index rows before sending the PRGO to the committee.')\n    for r in rows:\n        if not (r.lr_checked and r.bg_checked):\n            frappe.throw('Tick the LR and bank guarantee checks for ' + str(r.item) + '.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "PRGO - Committee remarks when not a plain concur",
+  "reference_doctype": "PRGO",
+  "script": "d = doc.get('custom_committee_decision')\nif d in ('Concur with modification', 'Return', 'Query') and not (doc.custom_committee_remarks or '').strip():\n    frappe.throw('Give the committee remarks for: ' + str(d) + '.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "PRGO - U.O. date with U.O. number",
+  "reference_doctype": "PRGO",
+  "script": "if doc.ifa_uo_number and not doc.custom_uo_date:\n    frappe.throw('Enter the date of the U.O. with the U.O. number.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Purchase Receipt - Scan mismatch needs a reason",
+  "reference_doctype": "Purchase Receipt",
+  "script": "inv = doc.custom_invoiced_qty or 0\nsc = 0.0\nfor row in doc.items:\n    sc = sc + (row.received_qty or 0)\nif inv > 0 and inv != sc and not (doc.custom_manual_accept_reason or '').strip():\n    frappe.throw('The scanned quantity (' + str(sc) + ') differs from the invoiced quantity (' + str(inv) + '). Give the reason for the manual accept.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "BFA net payable",
+  "reference_doctype": "BFA",
+  "script": "doc.custom_net_payable = (doc.grand_total or 0) - (doc.custom_deductions or 0)",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Budget Proposal - Budget anomaly flag",
+  "reference_doctype": "Budget Proposal",
+  "script": "ANOMALY_FACTOR = 1.2\nprev = doc.custom_previous_year_amount or 0\nif prev > 0 and (doc.proposed_amount or 0) > prev * ANOMALY_FACTOR:\n    doc.custom_anomaly_flag = 1\n    if doc.workflow_state in ('IFA Review', 'IFA Concurred') and not (doc.custom_edit_remark or '').strip():\n        frappe.throw('The proposal is more than 20 percent above last year. Give a remark before it goes to the IFA.')\nelse:\n    doc.custom_anomaly_flag = 0",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "PO Supplier Response - Acknowledgement needs a delivery date",
+  "reference_doctype": "PO Supplier Response",
+  "script": "if doc.acknowledged and not doc.confirmed_schedule_date:\n    frappe.throw('Give the delivery date you confirm when you acknowledge the order.')",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "URC Loan Request - Loan within unit load",
+  "reference_doctype": "URC Loan Request",
+  "script": "LOAN_MULTIPLE = 3\nload = doc.custom_unit_load or 0\nif load > 0 and (doc.amount or 0) > load * LOAN_MULTIPLE:\n    frappe.throw('The loan is more than ' + str(LOAN_MULTIPLE) + ' times the URC unit load. Reduce the amount or ask for a review by the depot.')",
+  "script_type": "DocType Event"
  }
 ]
