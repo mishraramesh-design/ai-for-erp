@@ -688,5 +688,155 @@
   "property": "mandatory_depends_on",
   "property_type": "Code",
   "value": "eval:doc.material_request_type==\"Customer Provided\""
+ },
+ {
+  "doc_type": "Gate Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "hold_reason",
+  "name": "Gate Entry-hold_reason-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Required when the vehicle is held or rejected."
+ },
+ {
+  "doc_type": "Gate Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "allocation_balance",
+  "name": "Gate Entry-allocation_balance-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Balance of the allocation left for this supplier at this depot."
+ },
+ {
+  "doc_type": "Gate Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "eway_bill_number",
+  "name": "Gate Entry-eway_bill_number-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "E-way bill number printed on the supplier invoice."
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_scanned_qty",
+  "name": "Purchase Receipt-custom_scanned_qty-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Counted by barcode scan. It is compared with the invoiced quantity."
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_manual_accept_reason",
+  "name": "Purchase Receipt-custom_manual_accept_reason-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Needed only when the scanned quantity differs from the invoiced quantity."
+ },
+ {
+  "doc_type": "Budget Proposal",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "justification",
+  "name": "Budget Proposal-justification-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Explain any rise of more than 20 percent over last year; the IFA reads this remark."
+ },
+ {
+  "doc_type": "Budget Proposal",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "proposed_amount",
+  "name": "Budget Proposal-proposed_amount-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Amount for the year in rupees. Previous-year amount is shown for comparison."
+ },
+ {
+  "doc_type": "Budget Reappropriation",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "reason",
+  "name": "Budget Reappropriation-reason-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Why funds move between heads. The DGM and then the IFA review it."
+ },
+ {
+  "doc_type": "PRGO",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "ifa_uo_number",
+  "name": "PRGO-ifa_uo_number-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "U.O. number given by the IFA after concurrence; enter its date too."
+ },
+ {
+  "doc_type": "PRGO",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "gm_esign_reference",
+  "name": "PRGO-gm_esign_reference-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Reference of the GM e-sign (integration stand-in until Aadhaar e-sign is connected)."
+ },
+ {
+  "doc_type": "Correction Request",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "correction",
+  "name": "Correction Request-correction-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "What is wrong and what it should be. The IFA needs head, amount and reason to approve."
+ },
+ {
+  "doc_type": "Material Request",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_own_pd",
+  "name": "Material Request-custom_own_pd-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Your own provisional demand. Allowed only inside an open demand window."
+ },
+ {
+  "doc_type": "Material Request",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_suggested_pd",
+  "name": "Material Request-custom_suggested_pd-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Last off-take plus ten percent, worked out by the system."
+ },
+ {
+  "doc_type": "Purchase Order",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_delivery_to",
+  "name": "Purchase Order-custom_delivery_to-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "End of the delivery window. It cannot be before the start date."
+ },
+ {
+  "doc_type": "BFA",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "hold_reason",
+  "name": "BFA-hold_reason-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "Required when the bill is put on hold."
  }
 ]
