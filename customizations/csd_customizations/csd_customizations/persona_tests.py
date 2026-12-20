@@ -33,6 +33,8 @@ PERMS = [
     ("aao.bills", "BFA", "create", True), ("aao.bills", "PRGO", "create", False), ("depot.manager", "PRGO", "create", False),
     ("srm.officer", "Case", "create", True), ("srm.officer", "Supplier Registration", "create", True),
     ("fund.controller", "Correction Request", "create", False),
+    ("supplier.alpha", "Supplier Product Registration", "read", True), ("supplier.alpha", "PO Supplier Response", "create", True),
+    ("supplier.alpha", "PRGO", "create", False), ("urc.grant", "Supplier Product Registration", "read", False),
 ]
 
 
