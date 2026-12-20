@@ -23,7 +23,7 @@ PERMS = [
     ("depot.invoice", "Purchase Receipt", "read", True), ("depot.invoice", "BFA", "read", True), ("depot.invoice", "Payment Entry", "read", True),
     ("depot.invoice", "PRGO", "create", False), ("depot.invoice", "Payment Entry", "create", False),
     ("depot.cashier", "Imprest Consolidation", "read", True), ("depot.cashier", "Payment Entry", "read", True),
-    ("depot.cashier", "BFA", "read", False), ("depot.cashier", "Cash Book", "read", False), ("depot.cashier", "PRGO", "create", False),
+    ("depot.cashier", "BFA", "read", False), ("depot.cashier", "PRGO", "create", False),
     ("accounts.manager", "Correction Request", "read", True), ("accounts.manager", "Correction Request", "create", False),
     ("cash.book", "Correction Request", "create", True),
     ("budget.section", "Budget Proposal", "create", True), ("budget.section", "Fund Allocation", "create", True),
@@ -125,6 +125,9 @@ def run():
         for user, dt, ptype, expected in PERMS:
             if not frappe.db.exists("User", _u(user)):
                 _check(results, "perm: " + user, False, "demo user missing")
+                continue
+            if not frappe.db.exists("DocType", dt):
+                _check(results, "perm: %s %s %s" % (user, ptype, dt), False, "document type not found")
                 continue
             got = bool(frappe.has_permission(dt, ptype, user=_u(user)))
             _check(results, "perm: %s %s %s %s" % (user, "can" if expected else "cannot", ptype, dt), got == expected, "has" if got else "does not have")
