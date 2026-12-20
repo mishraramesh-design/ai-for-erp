@@ -94,7 +94,7 @@ def head_js():
         "if(document.getElementById('csd-greeting')||!window.frappe||!frappe.boot||!frappe.boot.user)return;"
         "var h=new Date().getHours();var g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';"
         "var nm=(frappe.boot.user.first_name||frappe.session.user_fullname||'').split(' ')[0];"
-        "var d=document.createElement('div');d.id='csd-greeting';d.textContent=g+(nm?', '+nm:'');t.parentNode.insertBefore(d,t.nextSibling);}"
+        "var d=document.createElement('div');d.id='csd-greeting';d.textContent=g+(nm?', '+nm:'');var ed=document.querySelector('.codex-editor');if(!ed)return;ed.parentNode.insertBefore(d,ed);}"
         "function tick(){try{bar();greet();}catch(e){}}"
         "var iv=setInterval(tick,700);setTimeout(function(){clearInterval(iv);setInterval(tick,3000);},20000);"
         "window.addEventListener('resize',tick);})();"

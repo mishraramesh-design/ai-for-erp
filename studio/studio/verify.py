@@ -150,6 +150,9 @@ def verify_changeset(cs, erp) -> list[Check]:
             elif t in RECORD_OPS:
                 dt = RECORD_OPS[t]
                 nm = record_payload(op)["name"]
+                if dt == "Web Page":
+                    fw = erp.list_docs(dt, fields=["name"], filters=[["route", "=", op.route]], limit=1)
+                    nm = fw[0]["name"] if fw else nm
                 d = erp.get_doc(dt, nm)
                 add(i, f"{dt} '{nm}' exists", d is not None)
                 if d:
@@ -318,6 +321,9 @@ def _record_checks(op, d, add, i) -> None:
         add(i, "template stored", (d.get("html") or "").strip() == op.html.strip())
     elif t == "create_html_block":
         add(i, "HTML stored", (d.get("html") or "").strip() == op.html.strip())
+    elif t == "create_web_page":
+        add(i, "page is published at its route", bool(d.get("published")) and d.get("route") == op.route)
+        add(i, "page content stored", (d.get("main_section_html") or "").strip() == op.html.strip())
     elif t == "create_workspace":
         add(i, "workspace is public", bool(d.get("public")))
         add(i, "workspace blocks stored", len(d.get("number_cards") or []) == len(op.cards) and len(d.get("charts") or []) == len(op.charts)

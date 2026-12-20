@@ -228,6 +228,13 @@ def html_block_payload(op) -> dict:
     return {"doctype": "Custom HTML Block", "name": op.name, "html": op.html, "style": op.style, "private": 0}
 
 
+def web_page_payload(op) -> dict:
+    # the name is looked up by route when applying (a Web Page's own name is generated)
+    return {"doctype": "Web Page", "name": op.route, "title": op.title, "route": op.route, "published": 1,
+            "content_type": "HTML", "main_section_html": op.html, "css": op.style, "show_title": 0,
+            "dynamic_template": 1, "enable_comments": 0, "full_width": 1}
+
+
 def print_format_payload(op) -> dict:
     return {"doctype": "Print Format", "name": op.name, "doc_type": op.doctype, "print_format_type": "Jinja",
             "custom_format": 1, "standard": "No", "disabled": 0, "html": op.html, "css": op.css}
@@ -313,4 +320,4 @@ def record_payload(op) -> dict:
             "create_number_card": number_card_payload, "create_dashboard_chart": dashboard_chart_payload,
             "create_dashboard": dashboard_payload, "create_web_form": web_form_payload, "create_html_block": html_block_payload,
             "create_print_format": print_format_payload, "create_scheduled_job": scheduled_job_payload,
-            "create_workspace": workspace_payload}[op.op](op)
+            "create_workspace": workspace_payload, "create_web_page": web_page_payload}[op.op](op)

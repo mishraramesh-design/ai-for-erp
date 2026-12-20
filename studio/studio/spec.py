@@ -287,6 +287,14 @@ class CreateHtmlBlock(_Op):
     style: str = ""  # CSS scoped to the block
 
 
+class CreateWebPage(_Op):
+    op: Literal["create_web_page"] = "create_web_page"
+    title: str
+    route: str          # lowercase url slug; an existing page with the same route is overwritten
+    html: str           # may use Jinja, e.g. {{ frappe.get_list("Purchase Order", pluck="name")|length }} (runs as the viewer)
+    style: str = ""     # CSS for the page
+
+
 class CreateScheduledJob(_Op):
     op: Literal["create_scheduled_job"] = "create_scheduled_job"
     name: str
@@ -361,7 +369,7 @@ class CreateWorkspace(_Op):
     roles: list[str] = Field(default_factory=list)        # empty = everyone with access to the linked data
 
 
-RECORD_OPS = {"create_html_block": "Custom HTML Block", "create_workspace": "Workspace", "create_notification": "Notification", "create_report": "Report", "create_number_card": "Number Card",
+RECORD_OPS = {"create_web_page": "Web Page", "create_html_block": "Custom HTML Block", "create_workspace": "Workspace", "create_notification": "Notification", "create_report": "Report", "create_number_card": "Number Card",
               "create_dashboard_chart": "Dashboard Chart", "create_dashboard": "Dashboard", "create_web_form": "Web Form",
               "create_print_format": "Print Format", "create_scheduled_job": "Server Script"}
 
@@ -370,7 +378,7 @@ Op = Annotated[
     Union[
         AddCustomField, SetProperty, AddClientScript, AddServerValidation, SetSetting,
         CreateRole, AddPermission, CreateDocType, CreateWorkflow, CreateNotification, CreateReport,
-        CreateNumberCard, CreateDashboardChart, CreateDashboard, CreateHtmlBlock, CreateWorkspace, CreateWebForm, CreatePrintFormat, SeedRecords, CreateScheduledJob,
+        CreateNumberCard, CreateDashboardChart, CreateDashboard, CreateHtmlBlock, CreateWebPage, CreateWorkspace, CreateWebForm, CreatePrintFormat, SeedRecords, CreateScheduledJob,
     ],
     Field(discriminator="op"),
 ]
@@ -381,7 +389,7 @@ RISK = {
     "set_property": 1, "add_client_script": 1, "add_server_validation": 1, "set_setting": 1,
     "add_permission": 2, "create_workflow": 2,
     "create_notification": 1, "create_report": 0, "create_number_card": 0, "create_dashboard_chart": 0, "create_dashboard": 0,
-    "create_html_block": 0, "create_workspace": 0, "create_web_form": 2,
+    "create_html_block": 0, "create_web_page": 0, "create_workspace": 0, "create_web_form": 2,
     "create_print_format": 0, "seed_records": 1, "create_scheduled_job": 1,
 }
 RISK_LEVELS = ("low", "medium", "high")
@@ -443,6 +451,8 @@ def describe(op) -> str:
         return f'Create print format "{op.name}" for {op.doctype}'
     if t == "seed_records":
         return f'Insert {len(op.records)} starter record(s) into {op.doctype}'
+    if t == "create_web_page":
+        return f'Create website page "{op.title}" at /{op.route}'
     if t == "create_html_block":
         return f'Create workspace HTML block "{op.name}"'
     if t == "create_workspace":

@@ -63,7 +63,7 @@ class Applier:
                 step["note"] = "overwrote existing script"
             else:
                 doc = self.erp.insert(dt, payload)
-                step["created"].append([dt, doc.get("name") or payload["name"]])
+                step["created"].append([dt, doc.get("name") or payload.get("name")])
         elif t == "set_setting":
             cur = self.erp.get_doc(op.doctype, op.doctype) or {}
             step["single"] = [op.doctype, op.field, cur.get(op.field)]
@@ -120,7 +120,13 @@ class Applier:
         elif t in RECORD_OPS:
             dt = RECORD_OPS[t]
             payload = record_payload(op)
-            existing = self.erp.get_doc(dt, payload["name"])
+            if dt == "Web Page":
+                found = self.erp.list_docs(dt, fields=["name"], filters=[["route", "=", op.route]], limit=1)
+                if found:
+                    payload["name"] = found[0]["name"]
+                else:
+                    payload.pop("name", None)
+            existing = self.erp.get_doc(dt, payload["name"]) if payload.get("name") else None
             if existing:
                 keys = [k for k in payload if k not in ("doctype", "name")]
                 step["updated"].append([dt, payload["name"], {k: existing.get(k) for k in keys if k in existing}])

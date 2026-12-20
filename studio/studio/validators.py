@@ -69,7 +69,7 @@ STANDARD_DOC_METHODS = {
 PHASE = {"create_role": 0, "create_doctype": 1, "add_custom_field": 2, "set_property": 3, "add_client_script": 4,
          "add_server_validation": 4, "create_workflow": 5, "set_setting": 5, "add_permission": 6,
          "create_notification": 7, "create_report": 7, "create_number_card": 7, "create_dashboard_chart": 7,
-         "create_dashboard": 8, "create_html_block": 7, "create_workspace": 9, "create_web_form": 7, "create_print_format": 7, "seed_records": 8, "create_scheduled_job": 7}
+         "create_dashboard": 8, "create_html_block": 7, "create_web_page": 7, "create_workspace": 9, "create_web_form": 7, "create_print_format": 7, "seed_records": 8, "create_scheduled_job": 7}
 
 
 @dataclass
@@ -607,8 +607,10 @@ def _check_record(op, ctx, snap, add, i) -> None:
     label = {"create_notification": "Notification", "create_report": "Report", "create_number_card": "Number Card",
              "create_dashboard_chart": "Dashboard Chart", "create_dashboard": "Dashboard",
              "create_html_block": "Custom HTML Block", "create_workspace": "Workspace", "create_web_form": "Web Form",
-             "create_print_format": "Print Format", "create_scheduled_job": "Server Script"}[t]
-    name = op.label if t == "create_number_card" else op.title if t in ("create_workspace", "create_web_form") else op.name
+             "create_web_page": "Web Page", "create_print_format": "Print Format", "create_scheduled_job": "Server Script"}[t]
+    name = op.label if t == "create_number_card" else op.title if t in ("create_workspace", "create_web_form", "create_web_page") else op.name
+    if t == "create_web_page":
+        name = op.route
     if t == "create_notification" and op.doctype in SYSTEM_DOCTYPES_NO_NOTIFY:
         add("error", "notify_system", f'A notification on "{op.doctype}" would fire on the platform\'s own records (and can loop). '
             "Set doctype to the business DocType the event happens on, e.g. Purchase Order or Material Request.", i)
@@ -672,6 +674,21 @@ def _check_record(op, ctx, snap, add, i) -> None:
             add("error", "print_unsafe", "A print format may not contain scripts, event handlers, imports or dunder access.", i)
         if not op.html.strip():
             add("error", "html_empty", "The print format is empty.", i)
+        return
+    if t == "create_web_page":
+        low = op.html.lower() + op.style.lower()
+        if not re.match(r"^[a-z0-9][a-z0-9\-/]{1,80}$", op.route):
+            add("error", "page_route", "A page route is lowercase letters, digits, - and / only.", i)
+        if "<script" in low or "javascript:" in low or re.search(r"\bon[a-z]+\s*=", low):
+            add("error", "html_script", "Pages may not contain scripts or event handlers.", i)
+        if "@import" in low or "url(http" in low:
+            add("error", "html_external", "Pages may not load external resources.", i)
+        for bad in ("__", "get_all", "get_doc", "sql", "import", "eval", "exec", "frappe.db.set", "frappe.db.delete", "enqueue"):
+            if bad in low:
+                add("error", "page_unsafe", f'A page template may not use "{bad}"; use frappe.get_list(...) or frappe.db.count(...), which run with the viewer\'s own permissions.', i)
+                break
+        if not op.html.strip():
+            add("error", "html_empty", "The page is empty.", i)
         return
     if t == "create_html_block":
         low = op.html.lower() + op.style.lower()
