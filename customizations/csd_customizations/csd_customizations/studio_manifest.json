@@ -4877,6 +4877,19 @@
    "risk": "low",
    "session": "f3ebed17abb2",
    "title": "Explicit operations for 100432, 100433, 100434"
+  },
+  {
+   "change_set": "01MA9H5XAZX1G5P04Q3VHGZ12W",
+   "created_by": "run:64b91290407b",
+   "operations": [
+    "Create workspace \"SRM Home\" with 3 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)"
+   ],
+   "requirements": [
+    100435
+   ],
+   "risk": "low",
+   "session": "64b91290407b",
+   "title": "Explicit operations for 100435"
   }
  ]
 }
