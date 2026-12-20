@@ -2338,3 +2338,9 @@ CSV
   - Create system notification notification "PNC meeting held" on PNC Meeting (Value Change)
   - Create system notification notification "BoA minutes issued" on BoA Meeting (Value Change)
 
+## Explicit operations for 100393  (`01MA8QNCJT2J8EBGKSNT1HS76X`, risk high)
+- Requirement 100393: Roles that act on a workflow step need write access to the document (found in the GM persona test): GM on Budget Proposal, DGM on Budget Reappropriation, Cash Book on Imprest Consolidation. [[studio-ops]][{"op":"add_permission","doctype":"B
+  - Grant role "GM" on Budget Proposal (level 0): read, write, report
+  - Grant role "DGM" on Budget Reappropriation (level 0): read, write, report
+  - Grant role "Cash Book" on Imprest Consolidation (level 0): read, write, report
+

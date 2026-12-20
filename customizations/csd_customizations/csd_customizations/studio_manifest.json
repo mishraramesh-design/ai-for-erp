@@ -4439,6 +4439,21 @@
    "risk": "high",
    "session": "816f049bd024",
    "title": "Explicit operations for 100391"
+  },
+  {
+   "change_set": "01MA8QNCJT2J8EBGKSNT1HS76X",
+   "created_by": "run:577f5551ff6c",
+   "operations": [
+    "Grant role \"GM\" on Budget Proposal (level 0): read, write, report",
+    "Grant role \"DGM\" on Budget Reappropriation (level 0): read, write, report",
+    "Grant role \"Cash Book\" on Imprest Consolidation (level 0): read, write, report"
+   ],
+   "requirements": [
+    100393
+   ],
+   "risk": "high",
+   "session": "577f5551ff6c",
+   "title": "Explicit operations for 100393"
   }
  ]
 }
