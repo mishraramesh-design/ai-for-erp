@@ -208,23 +208,11 @@
     {
      "path": "/app/purchase-order",
      "strip": "HQ Supply Chain · Purchase order · Manual 5.1",
-     "caption": "A delivery window that ends before it starts is refused",
+     "caption": "Rule enforced: a delivery window that ends before it starts is refused",
      "badge": "Next queue: Supplier acknowledgement",
-     "tags": [
-      {
-       "selector": ".page-title",
-       "text": "Live list of records"
-      },
-      {
-       "selector": ".list-row-container",
-       "text": "Realistic demo record"
-      },
-      {
-       "selector": ".standard-filter-section",
-       "text": "Filter by status or date"
-      }
-     ],
-     "hold": 7
+     "tags": [],
+     "hold": 8,
+     "js": "const dt='Purchase Order';const l=await frappe.xcall('frappe.client.get_list',{doctype:dt,fields:['name'],filters:[['docstatus','=',0]],limit_page_length:1});if(!l.length)return;await frappe.set_route('Form',dt,l[0].name);await new Promise(r=>setTimeout(r,2500));await cur_frm.set_value('custom_delivery_from','2026-12-20');await cur_frm.set_value('custom_delivery_to','2026-12-10');try{await cur_frm.save()}catch(e){}await new Promise(r=>setTimeout(r,1500));cur_frm.doc.__unsaved=0;/*keep the refusal on screen, discard the edit*/"
     },
     {
      "path": "/app/supplier-quotation",
@@ -955,25 +943,13 @@
    "phone": false,
    "steps": [
     {
-     "path": "/app/case",
+     "path": "/app/urc-loan-request",
      "strip": "URC · Loan application · Manual 13.1",
-     "caption": "An amount above the limit is refused",
+     "caption": "Rule enforced: a loan above the limit is refused",
      "badge": "",
-     "tags": [
-      {
-       "selector": ".page-title",
-       "text": "Live list of records"
-      },
-      {
-       "selector": ".list-row-container",
-       "text": "Realistic demo record"
-      },
-      {
-       "selector": ".standard-filter-section",
-       "text": "Filter by status or date"
-      }
-     ],
-     "hold": 5
+     "tags": [],
+     "hold": 8,
+     "js": "const dt='URC Loan Request';const l=await frappe.xcall('frappe.client.get_list',{doctype:dt,fields:['name'],filters:[['docstatus','=',0]],limit_page_length:1});if(!l.length)return;await frappe.set_route('Form',dt,l[0].name);await new Promise(r=>setTimeout(r,2500));await cur_frm.set_value('amount',10000000000);try{await cur_frm.save()}catch(e){}await new Promise(r=>setTimeout(r,1500));cur_frm.doc.__unsaved=0;/*keep the refusal on screen, discard the edit*/"
     }
    ]
   },
@@ -983,7 +959,7 @@
    "phone": false,
    "steps": [
     {
-     "path": "/app/urc-administration-home",
+     "path": "/app/urc-loan-request",
      "strip": "AGM Secretariat · Home",
      "caption": "Loan reviews and verifications",
      "badge": "",
@@ -1004,7 +980,7 @@
      "hold": 6
     },
     {
-     "path": "/app/case",
+     "path": "/app/urc-loan-request",
      "strip": "AGM Secretariat · Loan verification · Manual 13.2",
      "caption": "Verified and sent to Finance",
      "badge": "Next queue: Finance approval",
