@@ -278,3 +278,7 @@ input[type="checkbox"]:disabled { background: var(--csd-readonly) !important; bo
   .widget.number-widget-box .widget-title, .widget.number-widget-box .widget-label { font-size: 11px; }
   .widget.number-widget-box .number { font-size: 24px; }
 }
+
+/* website footer: no sideways scroll on phones (bootstrap row margins) */
+.web-footer .row, .web-footer .footer-col-right, .page-content-wrapper .row { margin-left: 0; margin-right: 0; }
+html, body { overflow-x: clip; }
