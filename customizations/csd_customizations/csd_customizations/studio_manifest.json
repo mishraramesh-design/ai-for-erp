@@ -4631,6 +4631,20 @@
    "risk": "medium",
    "session": "f76575409b1f",
    "title": "Explicit operations for 100411"
+  },
+  {
+   "change_set": "01MA8YXMRJTK8CMDE7XGZBE9R0",
+   "created_by": "run:962fb8229a60",
+   "operations": [
+    "Insert 1 starter record(s) into Help Category",
+    "Insert 7 starter record(s) into Help Article"
+   ],
+   "requirements": [
+    100415
+   ],
+   "risk": "medium",
+   "session": "962fb8229a60",
+   "title": "Explicit operations for 100415"
   }
  ]
 }
