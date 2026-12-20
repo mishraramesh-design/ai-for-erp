@@ -225,3 +225,14 @@ input[type="checkbox"]:disabled { background: var(--csd-readonly) !important; bo
   .widget.number-widget-box { border-left-width: 3px; }
 }
 @media print { .navbar, .page-head { border-color: #999; } }
+
+/* Phone layout (PWA phase, 20 Dec 2026): larger touch targets and no sideways scroll on small screens */
+@media (max-width: 768px) {
+  .btn, .form-control, .awesomplete input, .frappe-control input, .frappe-control select { min-height: 44px; font-size: 16px; }
+  .layout-main-section-wrapper, .page-body .container { padding-left: 8px; padding-right: 8px; }
+  .page-form .form-group { margin-bottom: 10px; }
+  .list-row-container .list-row { padding: 12px 8px; }
+  .web-form-container, .web-form-wrapper { padding-left: 8px; padding-right: 8px; }
+  body { -webkit-text-size-adjust: 100%; }
+  .page-head .page-actions .btn { padding: 8px 12px; }
+}
