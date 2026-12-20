@@ -1377,6 +1377,11 @@
     "state": "Depot Review"
    },
    {
+    "allow_edit": "AGM Secretariat",
+    "doc_status": "0",
+    "state": "AGM Review"
+   },
+   {
     "allow_edit": "Accounts Manager",
     "doc_status": "0",
     "state": "Finance Approval"
@@ -1390,6 +1395,11 @@
     "allow_edit": "Accounts Manager",
     "doc_status": "0",
     "state": "Disbursed"
+   },
+   {
+    "allow_edit": "AGM Secretariat",
+    "doc_status": "0",
+    "state": "Rejected"
    }
   ],
   "transitions": [
@@ -1401,11 +1411,25 @@
     "state": "Draft"
    },
    {
-    "action": "Send to Finance",
+    "action": "Send to AGM Review",
     "allow_self_approval": 1,
     "allowed": "Depot Manager",
-    "next_state": "Finance Approval",
+    "next_state": "AGM Review",
     "state": "Depot Review"
+   },
+   {
+    "action": "Verify and Send to Finance",
+    "allow_self_approval": 1,
+    "allowed": "AGM Secretariat",
+    "next_state": "Finance Approval",
+    "state": "AGM Review"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "AGM Secretariat",
+    "next_state": "Rejected",
+    "state": "AGM Review"
    },
    {
     "action": "Approve",

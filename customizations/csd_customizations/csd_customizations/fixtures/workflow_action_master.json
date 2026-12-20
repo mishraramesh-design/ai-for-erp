@@ -443,5 +443,15 @@
   "doctype": "Workflow Action Master",
   "name": "Start Verification",
   "workflow_action_name": "Start Verification"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Send to AGM Review",
+  "workflow_action_name": "Send to AGM Review"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Verify and Send to Finance",
+  "workflow_action_name": "Verify and Send to Finance"
  }
 ]

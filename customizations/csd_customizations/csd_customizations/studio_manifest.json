@@ -4711,6 +4711,62 @@
    "risk": "medium",
    "session": "eb11689c2a1b",
    "title": "Explicit operations for 100419"
+  },
+  {
+   "change_set": "01MA97NJFPTF6P46H9XR1JA132",
+   "created_by": "run:4f2ee7894ac0",
+   "operations": [
+    "Grant role \"Depot Manager\" on PRGO Allocation Summary (level 0): read, write"
+   ],
+   "requirements": [
+    100420
+   ],
+   "risk": "high",
+   "session": "4f2ee7894ac0",
+   "title": "Explicit operations for 100420"
+  },
+  {
+   "change_set": "01MA9876AVT0TRDGRQ5Z9CS2XP",
+   "created_by": "run:e3316e82493e",
+   "operations": [
+    "Grant role \"URC Demand User\" on Item (level 0): read",
+    "Grant role \"URC Demand User\" on UOM (level 0): read",
+    "Grant role \"URC Demand User\" on Warehouse (level 0): read",
+    "Grant role \"URC Demand User\" on Item Group (level 0): read"
+   ],
+   "requirements": [
+    100421
+   ],
+   "risk": "high",
+   "session": "e3316e82493e",
+   "title": "Explicit operations for 100421"
+  },
+  {
+   "change_set": "01MA98BDVZ9W2G0M1FAQZT501J",
+   "created_by": "run:db563ac9b5af",
+   "operations": [
+    "Create portal web form \"SCM Provisional Demand\" (/scm-provisional-demand) on Material Request with 8 field(s)"
+   ],
+   "requirements": [
+    100422
+   ],
+   "risk": "high",
+   "session": "db563ac9b5af",
+   "title": "Explicit operations for 100422"
+  },
+  {
+   "change_set": "01MA98GZHAG01G7VEK88TS6E8K",
+   "created_by": "run:95648f28d579",
+   "operations": [
+    "Create workflow \"URC Loan Request Workflow\" on URC Loan Request: 7 states, 6 transitions",
+    "Grant role \"AGM Secretariat\" on URC Loan Request (level 0): read, write"
+   ],
+   "requirements": [
+    100423
+   ],
+   "risk": "high",
+   "session": "95648f28d579",
+   "title": "Explicit operations for 100423"
   }
  ]
 }

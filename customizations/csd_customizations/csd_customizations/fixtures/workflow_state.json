@@ -363,5 +363,10 @@
   "doctype": "Workflow State",
   "name": "Forwarded to RM",
   "workflow_state_name": "Forwarded to RM"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "AGM Review",
+  "workflow_state_name": "AGM Review"
  }
 ]
