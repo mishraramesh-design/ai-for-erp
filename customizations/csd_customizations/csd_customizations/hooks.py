@@ -1044,7 +1044,8 @@ fixtures = [{'dt': 'Role',
                 'supplier-cps-portal',
                 'supplier-source-declaration-portal',
                 'temporary-credit-request',
-                'urc-invoice-payment']]]}]
+                'urc-invoice-payment']]]},
+ {'dt': 'Web Page', 'filters': [['name', 'in', ['supplier-home']]]}]
 after_migrate = ["csd_customizations.studio_apply.run"]
 # GENERATED BLOCK END
 
