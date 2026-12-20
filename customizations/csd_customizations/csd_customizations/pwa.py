@@ -72,6 +72,17 @@ def head_js():
         "a('meta',{name:'apple-mobile-web-app-title',content:'" + NAME + "'});"
         "a('link',{rel:'apple-touch-icon',href:'" + BASE + "icon?size=192'});"
         "})();"
+        # Role label in the desk top bar: the user's own (non-standard) roles, so each person sees which hat they wear.
+        "(function(){var skip={'All':1,'Guest':1,'Desk User':1,'Employee':1,'Administrator':0,'Report Manager':1,"
+        "'Dashboard Manager':1,'Workspace Manager':1,'Translator':1,'Newsletter Manager':1,'Blogger':1,'Website Manager':1,"
+        "'Inbox User':1,'Prepared Report User':1,'Script Manager':1,'Customer':1,'Supplier':0};"
+        "var tries=0;function put(){var b=window.frappe&&frappe.boot&&frappe.boot.user;var nav=document.querySelector('.navbar .navbar-nav, header.navbar .nav');"
+        "if(!b||!b.roles){if(tries++<60)setTimeout(put,500);return;}if(!nav){if(tries++<60)setTimeout(put,500);return;}"
+        "if(document.getElementById('csd-role-label'))return;var r=b.roles.filter(function(x){return !skip[x];});if(!r.length)return;"
+        "var li=document.createElement('li');li.id='csd-role-label';li.className='nav-item';"
+        "li.style.cssText='display:flex;align-items:center;padding:0 10px;font-size:12px;color:#1f3a5f;font-weight:600;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis';"
+        "li.title=r.join(', ');li.textContent=r.slice(0,2).join(' / ')+(r.length>2?' +'+(r.length-2):'');nav.insertBefore(li,nav.firstChild);}"
+        "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put();})();"
     )
     frappe.local.response.filename = "csd_pwa.js"
     frappe.local.response.filecontent = js.encode("utf-8")
