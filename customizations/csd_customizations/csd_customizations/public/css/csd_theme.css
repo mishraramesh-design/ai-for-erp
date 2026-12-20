@@ -282,3 +282,6 @@ input[type="checkbox"]:disabled { background: var(--csd-readonly) !important; bo
 /* website footer: no sideways scroll on phones (bootstrap row margins) */
 .web-footer .row, .web-footer .footer-col-right, .page-content-wrapper .row { margin-left: 0; margin-right: 0; }
 html, body { overflow-x: clip; }
+
+/* website footer: no newsletter box and no "Powered by ERPNext" line */
+.web-footer .footer-logo-extension, .web-footer .footer-powered, .web-footer .footer-info { display: none !important; }
