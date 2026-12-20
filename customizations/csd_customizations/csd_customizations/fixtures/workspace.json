@@ -652,13 +652,17 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>PRGO and Allocation Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"PRGOs awaiting committee\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"PRGOs awaiting GM\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b06\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Extension requests pending\", \"col\": 4}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PRGO\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New PRGO\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Allocation summaries\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Extension requests\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase orders\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consolidated demand\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product introductions\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>PRGO and Allocation Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"PRGOs awaiting committee\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"PRGOs awaiting GM\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b06\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b07\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Extension requests pending\", \"col\": 4}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b10\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b11\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b12\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PRGO\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New PRGO\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Allocation summaries\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Extension requests\", \"col\": 3}}, {\"id\": \"b17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase orders\", \"col\": 3}}, {\"id\": \"b18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Consolidated demand\", \"col\": 3}}, {\"id\": \"b19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product introductions\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "PRGO and Allocation Home",
   "module": "Custom",
   "name": "PRGO and Allocation Home",
   "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   },
    {
     "label": "PRGOs awaiting committee",
     "number_card_name": "PRGOs awaiting committee"
@@ -681,7 +685,13 @@
    }
   ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "Stores Section Head"
@@ -756,15 +766,26 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Screening and Products Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product introductions\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quality inspections\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection templates\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Items\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Screening and Products Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product introductions\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quality inspections\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection templates\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Items\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Screening and Products Home",
   "module": "Buying",
   "name": "Screening and Products Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "Screening Committee"
@@ -815,15 +836,26 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Board Meetings Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New BoA meeting\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC decisions\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier quotations\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Board Meetings Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New BoA meeting\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC decisions\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier quotations\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Board Meetings Home",
   "module": "Buying",
   "name": "Board Meetings Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "PNC Member"
@@ -871,15 +903,26 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Budget and Cash Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund allocations\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Re-appropriations\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budgets\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Budget and Cash Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund allocations\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Re-appropriations\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budgets\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Budget and Cash Home",
   "module": "Accounts",
   "name": "Budget and Cash Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "Budget Section"
@@ -951,13 +994,17 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Bills and Payments Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bills awaiting IFA\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bills on hold\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier invoices submitted\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase invoices\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment orders\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank transactions (reconcile)\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Summary sheet\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Bills and Payments Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bills awaiting IFA\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bills on hold\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier invoices submitted\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase invoices\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment orders\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank transactions (reconcile)\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Summary sheet\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Bills and Payments Home",
   "module": "Custom",
   "name": "Bills and Payments Home",
   "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   },
    {
     "label": "Bills awaiting IFA",
     "number_card_name": "Bills awaiting IFA"
@@ -968,7 +1015,13 @@
    }
   ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "AAO Bills"
@@ -1021,7 +1074,7 @@
     "type": "DocType"
    },
    {
-    "doc_view": "Report Builder",
+    "doc_view": "List",
     "label": "Summary sheet",
     "link_to": "BFA",
     "type": "DocType"
@@ -1222,15 +1275,26 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>URC Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Apply for a loan\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My loans\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Temporary credit\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment advices\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My demand\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>URC Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Apply for a loan\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My loans\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Temporary credit\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment advices\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My demand\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "URC Home",
   "module": "Selling",
   "name": "URC Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "URC Officer-in-Charge"
@@ -1278,15 +1342,26 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Depot Invoice Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier invoices submitted\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase invoices\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Depot Invoice Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier invoices submitted\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase invoices\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Depot Invoice Home",
   "module": "Accounts",
   "name": "Depot Invoice Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "Depot Invoice Section"
@@ -1328,15 +1403,26 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Cash and Imprest Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Imprest consolidation\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Journal entries\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank transactions\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Cash and Imprest Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Imprest consolidation\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Journal entries\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank transactions\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Cash and Imprest Home",
   "module": "Accounts",
   "name": "Cash and Imprest Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "Cash Book"
@@ -1390,15 +1476,26 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Directorate and Audit Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PRGO\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund allocations\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit trail\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Directorate and Audit Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PRGO\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund allocations\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit trail\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Directorate and Audit Home",
   "module": "Accounts",
   "name": "Directorate and Audit Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "CS Directorate"
@@ -1581,15 +1678,26 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>URC Administration Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"URC registrations\", \"col\": 3}}, {\"id\": \"b05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New URC registration\", \"col\": 3}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"URC loan requests\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>URC Administration Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"URC registrations\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New URC registration\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"URC loan requests\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "URC Administration Home",
   "module": "Custom",
   "name": "URC Administration Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "CS Directorate"
@@ -1625,13 +1733,17 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Depot Manager Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Form-2 awaiting approval\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplementary demands pending\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gate entries on hold\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Form-2 approvals\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Allocation review\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock position\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplementary demand\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Demand validation\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gate entries\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock ledger report\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Depot Manager Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Form-2 awaiting approval\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplementary demands pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gate entries on hold\", \"col\": 4}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b10\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Form-2 approvals\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Allocation review\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock position\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplementary demand\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Demand validation\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gate entries\", \"col\": 3}}, {\"id\": \"b17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock ledger report\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Depot Manager Home",
   "module": "Custom",
   "name": "Depot Manager Home",
   "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   },
    {
     "label": "Form-2 awaiting approval",
     "number_card_name": "Form-2 awaiting approval"
@@ -1646,7 +1758,13 @@
    }
   ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "Depot Manager"
@@ -1700,13 +1818,17 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supplier Management Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier records\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pre-screening\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Grievances\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Raise a grievance\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supplier Management Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier records\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pre-screening\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Grievances\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Raise a grievance\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Supplier Management Home",
   "module": "Custom",
   "name": "Supplier Management Home",
   "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   },
    {
     "label": "Supplier applications pending",
     "number_card_name": "Supplier applications pending"
@@ -1717,7 +1839,13 @@
    }
   ],
   "public": 1,
-  "quick_lists": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
   "roles": [
    {
     "role": "MS Branch"

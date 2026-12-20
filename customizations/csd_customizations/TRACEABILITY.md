@@ -2539,3 +2539,33 @@ CSV
 - Requirement 100430: [[studio-ops]][{"op":"create_web_page","title":"Supplier home","route":"supplier-home","html":"<div class=\"sh\">\n<div class=\"sh-hd\"><div class=\"sh-hi\">Welcome, {{ frappe.db.get_value(\"User\", frappe.session.user, \"first_name\") }}</
   - Create website page "Supplier home" at /supplier-home
 
+## Explicit operations for 100431  (`01MA9EBVWEF2AN6METW44FXHHM`, risk low)
+- Requirement 100431: [[studio-ops]][{"op":"create_number_card","label":"My pending actions","doctype":"Workflow Action","function":"Count","filters":[{"field":"status","operator":"=","value":"Open"}]},{"op":"create_workspace","title":"PRGO and Allocation Home",
+  - Create number card "My pending actions": Count on Workflow Action
+  - Create workspace "PRGO and Allocation Home" with 6 number card(s), 0 chart(s) and 8 shortcut(s) and 1 live list(s)
+  - Create workspace "Screening and Products Home" with 1 number card(s), 0 chart(s) and 4 shortcut(s) and 1 live list(s)
+  - Create workspace "Board Meetings Home" with 1 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)
+  - Create workspace "Budget and Cash Home" with 1 number card(s), 0 chart(s) and 6 shortcut(s) and 1 live list(s)
+  - Create workspace "Bills and Payments Home" with 3 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)
+  - Create workspace "URC Home" with 1 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)
+  - Create workspace "Depot Invoice Home" with 1 number card(s), 0 chart(s) and 4 shortcut(s) and 1 live list(s)
+  - Create workspace "Cash and Imprest Home" with 1 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)
+  - Create workspace "Directorate and Audit Home" with 1 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)
+  - Create workspace "URC Administration Home" with 1 number card(s), 0 chart(s) and 3 shortcut(s) and 1 live list(s)
+  - Create workspace "Depot Manager Home" with 4 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)
+  - Create workspace "Supplier Management Home" with 3 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)
+
+## Explicit operations for 100432, 100433, 100434  (`01MA9EK1G55S2RKE1P783CYEH2`, risk low)
+- Requirement 100432: [[studio-ops]][{"op":"create_number_card","label":"Vehicles at gate","doctype":"Gate Entry","function":"Count","filters":[{"field":"workflow_state","operator":"=","value":"Gate Checking"}]},{"op":"create_number_card","label":"Form-2 returne
+- Requirement 100433: [[studio-ops]][{"op":"create_number_card","label":"My pending actions","doctype":"Workflow Action","function":"Count","filters":[{"field":"status","operator":"=","value":"Open"}]},{"op":"create_workspace","title":"Approver Home","module":"C
+- Requirement 100434: [[studio-ops]][{"op":"create_number_card","label":"My invoices under check","doctype":"Supplier Invoice Submission","function":"Count","filters":[{"field":"status","operator":"=","value":"Under check"}]},{"op":"create_number_card","label":"
+  - Create number card "Vehicles at gate": Count on Gate Entry
+  - Create number card "Form-2 returned to me": Count on Purchase Receipt
+  - Create number card "My pending actions": Count on Workflow Action
+  - Create number card "My pending actions": Count on Workflow Action
+  - Create number card "My invoices under check": Count on Supplier Invoice Submission
+  - Create number card "My open purchase orders": Count on Purchase Order
+  - Create workspace "Storekeeper Home" with 5 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)
+  - Create workspace "Approver Home" with 4 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)
+  - Create workspace "Supplier Home" with 3 number card(s), 0 chart(s) and 6 shortcut(s) and 2 live list(s)
+
