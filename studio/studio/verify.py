@@ -321,7 +321,8 @@ def _record_checks(op, d, add, i) -> None:
     elif t == "create_workspace":
         add(i, "workspace is public", bool(d.get("public")))
         add(i, "workspace blocks stored", len(d.get("number_cards") or []) == len(op.cards) and len(d.get("charts") or []) == len(op.charts)
-            and len(d.get("shortcuts") or []) == len(op.shortcuts) and len(d.get("custom_blocks") or []) == len(op.html_blocks))
+            and len(d.get("shortcuts") or []) == len(op.shortcuts) and len(d.get("custom_blocks") or []) == len(op.html_blocks)
+            and len(d.get("quick_lists") or []) == len(op.quick_lists))
     elif t == "create_dashboard":
         add(i, "dashboard charts stored", len(d.get("charts") or []) == len(op.charts), f"{len(d.get('charts') or [])} of {len(op.charts)}")
         add(i, "dashboard cards stored", len(d.get("cards") or []) == len(op.cards), f"{len(d.get('cards') or [])} of {len(op.cards)}")

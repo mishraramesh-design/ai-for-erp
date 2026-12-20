@@ -317,6 +317,12 @@ class WorkspaceShortcut(_Op):
     view: Literal["List", "New", "Report Builder", "Dashboard"] = "List"
 
 
+class WorkspaceQuickList(_Op):
+    label: str
+    doctype: str
+    filters: list[ReportFilter] = Field(default_factory=list)  # e.g. Workflow Action, status = Open: the user's own pending work
+
+
 class WebFormField(_Op):
     fieldname: str
     fieldtype: str
@@ -351,6 +357,7 @@ class CreateWorkspace(_Op):
     cards: list[str] = Field(default_factory=list)        # number card labels
     charts: list[str] = Field(default_factory=list)       # dashboard chart names
     shortcuts: list[WorkspaceShortcut] = Field(default_factory=list)
+    quick_lists: list[WorkspaceQuickList] = Field(default_factory=list)  # live lists of documents shown on the page
     roles: list[str] = Field(default_factory=list)        # empty = everyone with access to the linked data
 
 
@@ -440,7 +447,7 @@ def describe(op) -> str:
         return f'Create workspace HTML block "{op.name}"'
     if t == "create_workspace":
         return (f'Create workspace "{op.title}" with {len(op.cards)} number card(s), {len(op.charts)} chart(s) and '
-                f'{len(op.shortcuts)} shortcut(s)')
+                f'{len(op.shortcuts)} shortcut(s)' + (f' and {len(op.quick_lists)} live list(s)' if op.quick_lists else ''))
     if t == "create_doctype":
         kind = "child table" if op.is_child_table else "DocType"
         s = f'Create {kind} "{op.name}" in module {op.module} with {len(op.fields)} fields'

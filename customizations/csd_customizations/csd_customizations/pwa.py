@@ -83,6 +83,21 @@ def head_js():
         "li.style.cssText='display:flex;align-items:center;padding:0 10px;font-size:12px;color:#1f3a5f;font-weight:600;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis';"
         "li.title=r.join(', ');li.textContent=r.slice(0,2).join(' / ')+(r.length>2?' +'+(r.length-2):'');nav.insertBefore(li,nav.firstChild);}"
         "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put();})();"
+        # Phone bottom bar (desk only, width up to 768px) and a greeting under the title of every Home page.
+        "(function(){function bar(){if(!window.frappe||!frappe.boot||!frappe.boot.user||window.innerWidth>768||document.getElementById('csd-bottom-nav'))return;"
+        "var n=document.createElement('nav');n.id='csd-bottom-nav';n.setAttribute('aria-label','Main');"
+        "var items=[['Home','/app'],['My work','/app/workflow-action?status=Open'],['Search',''],['Profile','/app/user/'+encodeURIComponent(frappe.session.user)]];"
+        "items.forEach(function(x){var a=document.createElement('a');a.textContent=x[0];if(x[1])a.href=x[1];else{a.href='#';a.addEventListener('click',function(e){e.preventDefault();"
+        "var i=document.querySelector('.navbar .search-bar input, #navbar-search');if(i){i.focus();}});}n.appendChild(a);});"
+        "document.body.appendChild(n);document.body.classList.add('csd-has-bottom-nav');}"
+        "function greet(){var t=document.querySelector('.page-head .title-text');if(!t||!/home$/i.test((t.textContent||'').trim()))return;"
+        "if(document.getElementById('csd-greeting')||!window.frappe||!frappe.boot||!frappe.boot.user)return;"
+        "var h=new Date().getHours();var g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';"
+        "var nm=(frappe.boot.user.first_name||frappe.session.user_fullname||'').split(' ')[0];"
+        "var d=document.createElement('div');d.id='csd-greeting';d.textContent=g+(nm?', '+nm:'');t.parentNode.insertBefore(d,t.nextSibling);}"
+        "function tick(){try{bar();greet();}catch(e){}}"
+        "var iv=setInterval(tick,700);setTimeout(function(){clearInterval(iv);setInterval(tick,3000);},20000);"
+        "window.addEventListener('resize',tick);})();"
     )
     frappe.local.response.filename = "csd_pwa.js"
     frappe.local.response.filecontent = js.encode("utf-8")
