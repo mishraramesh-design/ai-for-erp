@@ -4645,6 +4645,19 @@
    "risk": "medium",
    "session": "962fb8229a60",
    "title": "Explicit operations for 100415"
+  },
+  {
+   "change_set": "01MA94JEG2NBVWQ8Z606YXP76T",
+   "created_by": "run:a8f948c65ef4",
+   "operations": [
+    "Create portal web form \"My Product Registrations\" (/my-product-registrations) on Supplier Product Registration with 3 field(s)"
+   ],
+   "requirements": [
+    100416
+   ],
+   "risk": "high",
+   "session": "a8f948c65ef4",
+   "title": "Explicit operations for 100416"
   }
  ]
 }

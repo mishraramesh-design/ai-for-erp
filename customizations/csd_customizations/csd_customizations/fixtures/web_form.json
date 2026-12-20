@@ -1382,5 +1382,65 @@
     "reqd": 0
    }
   ]
+ },
+ {
+  "allow_edit": 0,
+  "allow_multiple": 1,
+  "anonymous": 0,
+  "apply_document_permissions": 1,
+  "button_label": "Submit",
+  "doc_type": "Supplier Product Registration",
+  "doctype": "Web Form",
+  "introduction_text": "Your product registrations and where each one stands.",
+  "is_standard": 0,
+  "list_columns": [
+   {
+    "fieldname": "submission_date",
+    "fieldtype": "Date",
+    "label": "Submission date"
+   },
+   {
+    "fieldname": "status",
+    "fieldtype": "Select",
+    "label": "Status"
+   }
+  ],
+  "login_required": 1,
+  "module": "Custom",
+  "name": "my-product-registrations",
+  "published": 1,
+  "route": "my-product-registrations",
+  "show_list": 1,
+  "success_message": "Saved.",
+  "title": "My Product Registrations",
+  "web_form_fields": [
+   {
+    "default": "",
+    "fieldname": "submission_date",
+    "fieldtype": "Date",
+    "label": "Submission date",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "status",
+    "fieldtype": "Select",
+    "label": "Status",
+    "options": "Draft\nSubmitted\nApproved\nRejected",
+    "read_only": 1,
+    "reqd": 0
+   },
+   {
+    "default": "",
+    "fieldname": "notes",
+    "fieldtype": "Text",
+    "label": "Notes",
+    "options": "",
+    "read_only": 0,
+    "reqd": 0
+   }
+  ]
  }
 ]

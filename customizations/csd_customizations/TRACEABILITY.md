@@ -2463,3 +2463,7 @@ CSV
   - Insert 1 starter record(s) into Help Category
   - Insert 7 starter record(s) into Help Article
 
+## Explicit operations for 100416  (`01MA94JEG2NBVWQ8Z606YXP76T`, risk high)
+- Requirement 100416: [[studio-ops]][{"op":"create_web_form","title":"My Product Registrations","route":"my-product-registrations","doctype":"Supplier Product Registration","intro":"Your product registrations and where each one stands.","fields":[{"fieldname":"s
+  - Create portal web form "My Product Registrations" (/my-product-registrations) on Supplier Product Registration with 3 field(s)
+
