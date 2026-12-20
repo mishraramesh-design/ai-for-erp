@@ -2458,3 +2458,8 @@ CSV
 - Requirement 100411: [[studio-ops]][{"op":"add_server_validation","doctype":"MSTC Statement","event":"before_save","name":"MSTC Statement - pull demanded quantities from the depot demands","script":"if doc.get(\"depot\") and doc.get(\"period_from\") and doc.get
   - Add server script "MSTC Statement - pull demanded quantities from the depot demands" on MSTC Statement (before save)
 
+## Explicit operations for 100415  (`01MA8YXMRJTK8CMDE7XGZBE9R0`, risk medium)
+- Requirement 100415: [[studio-ops]][{"op":"seed_records","doctype":"Help Category","key_field":"category_name","update_existing":true,"records":[{"category_name":"CSD Screen Help","published":1}]},{"op":"seed_records","doctype":"Help Article","key_field":"title
+  - Insert 1 starter record(s) into Help Category
+  - Insert 7 starter record(s) into Help Article
+
