@@ -802,5 +802,14 @@
   "reference_doctype": "URC Loan Request",
   "script": "LOAN_MULTIPLE = 3\nload = doc.custom_unit_load or 0\nif load > 0 and (doc.amount or 0) > load * LOAN_MULTIPLE:\n    frappe.throw('The loan is more than ' + str(LOAN_MULTIPLE) + ' times the URC unit load. Reduce the amount or ask for a review by the depot.')",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "MSTC Statement - pull demanded quantities from the depot demands",
+  "reference_doctype": "MSTC Statement",
+  "script": "if doc.get(\"depot\") and doc.get(\"period_from\") and doc.get(\"period_to\") and not doc.get(\"lines\"):\n    rows = frappe.get_all(\"Material Request Item\", filters={\"warehouse\": doc.get(\"depot\"), \"schedule_date\": [\"between\", [doc.get(\"period_from\"), doc.get(\"period_to\")]]}, fields=[\"item_code\", \"qty\"])\n    tot = {}\n    for r in rows:\n        tot[r.get(\"item_code\")] = frappe.utils.flt(tot.get(r.get(\"item_code\"))) + frappe.utils.flt(r.get(\"qty\"))\n    for k in tot:\n        doc.append(\"lines\", {\"naming_series\": \"ML-.#####\", \"item_code\": k, \"demanded_qty\": tot[k]})",
+  "script_type": "DocType Event"
  }
 ]

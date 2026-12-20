@@ -4605,6 +4605,32 @@
    "risk": "high",
    "session": "fa770cffbdfc",
    "title": "Explicit operations for 100394"
+  },
+  {
+   "change_set": "01MA8WVM8FMV1CG7QQF271EHNG",
+   "created_by": "run:d8393a27d015",
+   "operations": [
+    "Add server script \"MSTC Statement - pull demanded quantities from the depot demands\" on MSTC Statement (before save)"
+   ],
+   "requirements": [
+    100403
+   ],
+   "risk": "medium",
+   "session": "d8393a27d015",
+   "title": "Populate MSTC demanded quantities"
+  },
+  {
+   "change_set": "01MA8XH602Q9F7702YAS1FZ0K2",
+   "created_by": "run:f76575409b1f",
+   "operations": [
+    "Add server script \"MSTC Statement - pull demanded quantities from the depot demands\" on MSTC Statement (before save)"
+   ],
+   "requirements": [
+    100411
+   ],
+   "risk": "medium",
+   "session": "f76575409b1f",
+   "title": "Explicit operations for 100411"
   }
  ]
 }

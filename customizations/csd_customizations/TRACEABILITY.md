@@ -2450,3 +2450,11 @@ CSV
   - Grant role "Purchase Manager" on Case (level 0): read, write, create, report
   - Grant role "Quality Manager" on Case (level 0): read, write, create, report
 
+## Populate MSTC demanded quantities  (`01MA8WVM8FMV1CG7QQF271EHNG`, risk medium)
+- Requirement 100403: [{"op":"add_server_validation","doctype":"MSTC Statement","event":"before_save","name":"MSTC Statement - pull demanded quantities from the depot demands","script":"if doc.get(\"depot\") and doc.get(\"period_from\") and doc.get(\"period_to\"
+  - Add server script "MSTC Statement - pull demanded quantities from the depot demands" on MSTC Statement (before save)
+
+## Explicit operations for 100411  (`01MA8XH602Q9F7702YAS1FZ0K2`, risk medium)
+- Requirement 100411: [[studio-ops]][{"op":"add_server_validation","doctype":"MSTC Statement","event":"before_save","name":"MSTC Statement - pull demanded quantities from the depot demands","script":"if doc.get(\"depot\") and doc.get(\"period_from\") and doc.get
+  - Add server script "MSTC Statement - pull demanded quantities from the depot demands" on MSTC Statement (before save)
+
