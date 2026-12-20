@@ -2569,3 +2569,7 @@ CSV
   - Create workspace "Approver Home" with 4 number card(s), 0 chart(s) and 8 shortcut(s) and 2 live list(s)
   - Create workspace "Supplier Home" with 3 number card(s), 0 chart(s) and 6 shortcut(s) and 2 live list(s)
 
+## Explicit operations for 100435  (`01MA9H5XAZX1G5P04Q3VHGZ12W`, risk low)
+- Requirement 100435: [[studio-ops]][{"op":"create_workspace","title":"SRM Home","module":"Custom","cards":["My pending actions","Supplier applications pending","Product requests pending"],"quick_lists":[{"label":"My work","doctype":"Workflow Action","filters":[
+  - Create workspace "SRM Home" with 3 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)
+

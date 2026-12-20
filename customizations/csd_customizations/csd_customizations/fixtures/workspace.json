@@ -1,26 +1,92 @@
 [
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>SRM Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"demo-pilot banner\", \"col\": 12}}, {\"id\": \"b03\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"SRM Tiles\", \"col\": 12}}]",
-  "custom_blocks": [
-   {
-    "custom_block_name": "demo-pilot banner",
-    "label": "demo-pilot banner"
-   },
-   {
-    "custom_block_name": "SRM Tiles",
-    "label": "SRM Tiles"
-   }
-  ],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>SRM Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier records\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pre-screening\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Grievances\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Raise a grievance\", \"col\": 3}}]",
+  "custom_blocks": [],
   "doctype": "Workspace",
   "label": "SRM Home",
-  "module": "Buying",
+  "module": "Custom",
   "name": "SRM Home",
-  "number_cards": [],
+  "number_cards": [
+   {
+    "label": "My pending actions",
+    "number_card_name": "My pending actions"
+   },
+   {
+    "label": "Supplier applications pending",
+    "number_card_name": "Supplier applications pending"
+   },
+   {
+    "label": "Product requests pending",
+    "number_card_name": "Product requests pending"
+   }
+  ],
   "public": 1,
-  "quick_lists": [],
-  "roles": [],
-  "shortcuts": [],
+  "quick_lists": [
+   {
+    "document_type": "Workflow Action",
+    "label": "My work",
+    "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+   }
+  ],
+  "roles": [
+   {
+    "role": "MS Branch"
+   },
+   {
+    "role": "Stores Branch Reviewer"
+   },
+   {
+    "role": "Purchase Manager"
+   },
+   {
+    "role": "Quality Manager"
+   }
+  ],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Supplier applications",
+    "link_to": "Supplier Registration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier records",
+    "link_to": "Supplier",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Pre-screening",
+    "link_to": "Product Introduction Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "PNC meetings",
+    "link_to": "PNC Meeting",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "BoA meetings",
+    "link_to": "BoA Meeting",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Grievances",
+    "link_to": "Case",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "Raise a grievance",
+    "link_to": "Case",
+    "type": "DocType"
+   }
+  ],
   "title": "SRM Home"
  },
  {
