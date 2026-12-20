@@ -2467,3 +2467,29 @@ CSV
 - Requirement 100416: [[studio-ops]][{"op":"create_web_form","title":"My Product Registrations","route":"my-product-registrations","doctype":"Supplier Product Registration","intro":"Your product registrations and where each one stands.","fields":[{"fieldname":"s
   - Create portal web form "My Product Registrations" (/my-product-registrations) on Supplier Product Registration with 3 field(s)
 
+## Explicit operations for 100417  (`01MA95YDJV6AKZE8YJARC6HHX5`, risk medium)
+- Requirement 100417: [[studio-ops]][{"op":"set_property","doctype":"Gate Entry","fieldname":"hold_reason","property":"description","value":"Required when the vehicle is held or rejected."},{"op":"set_property","doctype":"Gate Entry","fieldname":"allocation_bala
+  - Set description = Required when the vehicle is held or rejected. on field "hold_reason" of Gate Entry
+  - Set description = Balance of the allocation left for this supplier at this depot. on field "allocation_balance" of Gate Entry
+  - Set description = E-way bill number printed on the supplier invoice. on field "eway_bill_number" of Gate Entry
+  - Set description = Counted by barcode scan. It is compared with the invoiced quantity. on field "custom_scanned_qty" of Purchase Receipt
+  - Set description = Needed only when the scanned quantity differs from the invoiced quantity. on field "custom_manual_accept_reason" of Purchase Receipt
+  - Set description = Explain any rise of more than 20 percent over last year; the IFA reads this remark. on field "justification" of Budget Proposal
+  - Set description = Amount for the year in rupees. Previous-year amount is shown for comparison. on field "proposed_amount" of Budget Proposal
+  - Set description = Why funds move between heads. The DGM and then the IFA review it. on field "reason" of Budget Reappropriation
+  - Set description = U.O. number given by the IFA after concurrence; enter its date too. on field "ifa_uo_number" of PRGO
+  - Set description = Reference of the GM e-sign (integration stand-in until Aadhaar e-sign is connected). on field "gm_esign_reference" of PRGO
+  - Set description = What is wrong and what it should be. The IFA needs head, amount and reason to approve. on field "correction" of Correction Request
+  - Set description = Your own provisional demand. Allowed only inside an open demand window. on field "custom_own_pd" of Material Request
+  - Set description = Last off-take plus ten percent, worked out by the system. on field "custom_suggested_pd" of Material Request
+  - Set description = End of the delivery window. It cannot be before the start date. on field "custom_delivery_to" of Purchase Order
+  - Set description = Required when the bill is put on hold. on field "hold_reason" of BFA
+
+## Explicit operations for 100418  (`01MA95ZKT85XDZMG56X0R3FJPN`, risk medium)
+- Requirement 100418: [[studio-ops]][{"op":"seed_records","doctype":"Web Page","key_field":"route","update_existing":true,"records":[{"title":"Handheld","route":"handheld","published":1,"content_type":"HTML","main_section_html":"<div style='max-width:480px;margi
+  - Insert 1 starter record(s) into Web Page
+
+## Explicit operations for 100419  (`01MA9612BQYA48QFBXZDDMTSKX`, risk medium)
+- Requirement 100419: [[studio-ops]][{"op":"seed_records","doctype":"Web Page","key_field":"route","update_existing":true,"records":[{"title":"Handheld","route":"handheld","published":1,"content_type":"HTML","main_section_html":"<div style='max-width:480px;margi
+  - Insert 1 starter record(s) into Web Page
+
