@@ -179,7 +179,7 @@ def _boa_minutes(results, made):
     frappe.db.savepoint("persona_boa")
     try:
         if not row:
-            d = frappe.get_doc({"doctype": "BoA Meeting", "meeting_date": frappe.utils.today()}).insert(ignore_permissions=True)
+            d = frappe.get_doc({"doctype": "BoA Meeting", "meeting_date": frappe.utils.today(), "agenda": "Persona test"}).insert(ignore_permissions=True)
             d.db_set("workflow_state", "Held")
             row = frappe._dict(name=d.name)
         _as("boa.member")
