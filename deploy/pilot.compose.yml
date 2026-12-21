@@ -2,7 +2,7 @@
 # Paste into Hostinger Docker Manager. Change only the three passwords near the top.
 #
 #   Studio UI      http://<server-ip>:18100
-#   ERPNext (dev)  http://<server-ip>:18080     login: Administrator / <ERP_ADMIN_PASSWORD below>
+#   ERPNext (dev)  http://<server-ip>:18080  or  https://srv2079443.hstgr.cloud   login: Administrator / <ERP_ADMIN_PASSWORD below>
 #
 # Development only: this ERPNext has developer mode on and is the place the Studio builds.
 # Production is a separate deployment that pulls the release image (erp-<tag>); the Studio never touches it.
@@ -147,7 +147,13 @@ services:
       PROXY_READ_TIMEOUT: "300"
       CLIENT_MAX_BODY_SIZE: 50m
     ports:
-      - "18080:8080"
+      - "18080:8080"          # plain-HTTP fallback; keep until HTTPS is proven
+    labels:                   # HTTPS through the Traefik app on the same server (host network)
+      - "traefik.enable=true"
+      - "traefik.http.routers.erp.rule=Host(`srv2079443.hstgr.cloud`)"
+      - "traefik.http.routers.erp.entrypoints=websecure"
+      - "traefik.http.routers.erp.tls.certresolver=letsencrypt"
+      - "traefik.http.services.erp.loadbalancer.server.port=8080"
     depends_on:
       backend: {condition: service_started}
 
