@@ -1,0 +1,41 @@
+name: mobile-apk
+
+on:
+  pull_request:
+    paths: ["mobile/**", ".github/workflows/mobile-apk.yml"]
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/mobile-apk.yml"]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Site the app opens (https once enabled)"
+        default: "http://187.127.115.92:18080"
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: |
+          URL="${{ github.event.inputs.base_url }}"
+          gradle --no-daemon assembleDebug ${URL:+-PbaseUrl="$URL"}
+      - name: Name the APK
+        run: cp mobile/android/app/build/outputs/apk/debug/app-debug.apk csd-erp-mobile.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: csd-erp-mobile-apk, path: csd-erp-mobile.apk }
+      - name: Publish to the mobile-latest release
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view mobile-latest >/dev/null 2>&1 || gh release create mobile-latest --title "CSD ERP mobile (test build)" --notes "Android WebView test app. Install csd-erp-mobile.apk." --prerelease
+          gh release upload mobile-latest csd-erp-mobile.apk --clobber
