@@ -5156,6 +5156,189 @@
    "risk": "low",
    "session": "210b5634b725",
    "title": "Explicit operations for 100460"
+  },
+  {
+   "change_set": "01MB0DKR3M86CN0WGCPYHSTK0A",
+   "created_by": "run:c1c00e298e88",
+   "operations": [
+    "Insert 1 starter record(s) into Contact"
+   ],
+   "requirements": [
+    100461
+   ],
+   "risk": "medium",
+   "session": "c1c00e298e88",
+   "title": "Explicit operations for 100461"
+  },
+  {
+   "change_set": "01MB0DSA2ZZQ2K4KB0XA75B388",
+   "created_by": "run:fc359d81b80e",
+   "operations": [
+    "Insert 3 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100462
+   ],
+   "risk": "medium",
+   "session": "fc359d81b80e",
+   "title": "Explicit operations for 100462"
+  },
+  {
+   "change_set": "01MB0E0DB58QGB5B40QCKBKGJS",
+   "created_by": "run:b863afc474b9",
+   "operations": [
+    "Insert 2 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100463
+   ],
+   "risk": "medium",
+   "session": "b863afc474b9",
+   "title": "Explicit operations for 100463"
+  },
+  {
+   "change_set": "01MB0E1QKWC7FT21X5JB0GQDYT",
+   "created_by": "run:ba03b65306c5",
+   "operations": [
+    "Grant role \"URC Demand User\" on Customer (level 0): read"
+   ],
+   "requirements": [
+    100464
+   ],
+   "risk": "high",
+   "session": "ba03b65306c5",
+   "title": "Explicit operations for 100464"
+  },
+  {
+   "change_set": "01MB0EQJT9ZYZRS2PDJ851Q75V",
+   "created_by": "run:93966e90e1d9",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100466
+   ],
+   "risk": "medium",
+   "session": "93966e90e1d9",
+   "title": "Explicit operations for 100466"
+  },
+  {
+   "change_set": "01MB0ESFHX6ER6WJZ6Q80WQ8XE",
+   "created_by": "run:0857c6574748",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100467
+   ],
+   "risk": "medium",
+   "session": "0857c6574748",
+   "title": "Explicit operations for 100467"
+  },
+  {
+   "change_set": "01MB0EZ95BRHQP3Y2B2ASPK0NF",
+   "created_by": "run:a6c69c1e205a",
+   "operations": [
+    "Insert 3 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100468
+   ],
+   "risk": "medium",
+   "session": "a6c69c1e205a",
+   "title": "Explicit operations for 100468"
+  },
+  {
+   "change_set": "01MB0F4MM6WY9VFJ891BFMB6M5",
+   "created_by": "run:bd9e460df4f9",
+   "operations": [
+    "Insert 2 starter record(s) into Demand Window"
+   ],
+   "requirements": [
+    100469
+   ],
+   "risk": "medium",
+   "session": "bd9e460df4f9",
+   "title": "Explicit operations for 100469"
+  },
+  {
+   "change_set": "01MB0FG0BMPWBKWW24YJRTRRY3",
+   "created_by": "run:4645471bd702",
+   "operations": [
+    "Add Link field \"URC (Customer)\" (custom_urc) to Material Request after company, options: Customer",
+    "Add server script \"Material Request - keep URC on demand\" on Material Request (after save)"
+   ],
+   "requirements": [
+    100470
+   ],
+   "risk": "medium",
+   "session": "4645471bd702",
+   "title": "Explicit operations for 100470"
+  },
+  {
+   "change_set": "01MB0FHDAT9AHJJWJS104P5HCD",
+   "created_by": "run:dee82884b130",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100471
+   ],
+   "risk": "medium",
+   "session": "dee82884b130",
+   "title": "Explicit operations for 100471"
+  },
+  {
+   "change_set": "01MB0FVPS0V0YMSRVZ1HG3R0TZ",
+   "created_by": "run:35795f441da2",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100472
+   ],
+   "risk": "medium",
+   "session": "35795f441da2",
+   "title": "Explicit operations for 100472"
+  },
+  {
+   "change_set": "01MB0GFMRA9ENHZ4KFJC2KDPQ1",
+   "created_by": "run:cbe0168ac23f",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100473
+   ],
+   "risk": "medium",
+   "session": "cbe0168ac23f",
+   "title": "Explicit operations for 100473"
+  },
+  {
+   "change_set": "01MB0GN6QDMYK9KB945XRQE3AZ",
+   "created_by": "run:f76b3389862b",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100474
+   ],
+   "risk": "medium",
+   "session": "f76b3389862b",
+   "title": "Explicit operations for 100474"
+  },
+  {
+   "change_set": "01MB0GVF23BGYRBDSW1BSSNSMA",
+   "created_by": "run:def117d0f8ce",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100475
+   ],
+   "risk": "medium",
+   "session": "def117d0f8ce",
+   "title": "Explicit operations for 100475"
   }
  ]
 }

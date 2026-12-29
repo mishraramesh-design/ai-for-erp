@@ -6296,6 +6296,15 @@ PERMISSIONS = [
    "export"
   ],
   "role": "IFA"
+ },
+ {
+  "doctype": "Customer",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read"
+  ],
+  "role": "URC Demand User"
  }
 ]
 
