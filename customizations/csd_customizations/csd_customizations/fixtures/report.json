@@ -780,5 +780,31 @@
   "report_name": "Budget Variance",
   "report_type": "Report Builder",
   "roles": []
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [[\"Payment Entry\", \"docstatus\", \"=\", 1, false], [\"Payment Entry\", \"payment_type\", \"=\", \"Pay\", false]], \"fields\": [[\"posting_date\", \"Payment Entry\"], [\"party\", \"Payment Entry\"], [\"party_bank_account\", \"Payment Entry\"], [\"bank_account\", \"Payment Entry\"], [\"paid_amount\", \"Payment Entry\"], [\"reference_no\", \"Payment Entry\"], [\"payment_order\", \"Payment Entry\"], [\"mode_of_payment\", \"Payment Entry\"]], \"order_by\": \"`tabPayment Entry`.`posting_date` desc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "Bank Payment File",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Bank Payment File",
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Cash Book"
+   },
+   {
+    "role": "AAO Coordinator"
+   }
+  ]
  }
 ]

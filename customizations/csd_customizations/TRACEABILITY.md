@@ -2573,3 +2573,92 @@ CSV
 - Requirement 100435: [[studio-ops]][{"op":"create_workspace","title":"SRM Home","module":"Custom","cards":["My pending actions","Supplier applications pending","Product requests pending"],"quick_lists":[{"label":"My work","doctype":"Workflow Action","filters":[
   - Create workspace "SRM Home" with 3 number card(s), 0 chart(s) and 7 shortcut(s) and 1 live list(s)
 
+## Explicit operations for 100436  (`01MAZYK04R6Q5G8GQGXXRY4RV5`, risk high)
+- Requirement 100436: Depot Invoice Home (manual H03; BA feedback 23-24 Dec 2026): add shortcuts for demands to validate and goods receipts, with read rights so they show. [[studio-ops]][{"op":"add_permission","doctype":"Depot Demand Validation","role":"Depot In
+  - Grant role "Depot Invoice Section" on Depot Demand Validation (level 0): read, report
+  - Grant role "Depot Accounts" on Depot Demand Validation (level 0): read, report
+  - Grant role "Depot Invoice Section" on Purchase Receipt (level 0): read, report
+  - Grant role "Depot Accounts" on Purchase Receipt (level 0): read, report
+  - Create workspace "Depot Invoice Home" with 1 number card(s), 0 chart(s) and 6 shortcut(s) and 1 live list(s)
+
+## Explicit operations for 100440  (`01MAZZ3F6WVH6QHPMV8TD4XXB8`, risk low)
+- Requirement 100440: Bank Payment File report for the finance roles (manual 7.4; BA feedback 23-24 Dec 2026): list payments with beneficiary, bank account, amount and reference, built on Payment Entry so the finance roles can open it. [[studio-ops]][{"op":"crea
+  - Create report "Bank Payment File" on Payment Entry with 8 columns
+
+## Explicit operations for 100441, 100442, 100443  (`01MB02K0JP3C0X2TCBG8D7YSK8`, risk low)
+- Requirement 100441: Supplier management staff must reach supplier documents, eligibility, product registrations, C-Forms, CPS schemes, source declarations, price revisions, non conformances, change requests, fee schedules and bank guarantees in one click from 
+- Requirement 100442: Suppliers must reach their documents, product registrations, CPS schemes, source of supply declarations, C-Forms, change requests and bank guarantees from the Supplier home. [[studio-ops]][{"op":"create_workspace","title":"Supplier Home","m
+- Requirement 100443: The depot invoice section home must have shortcuts for demands to validate and goods receipts as well as invoices, bills and payments. [[studio-ops]][{"op":"create_workspace","title":"Depot Invoice Home","module":"Accounts","cards":["My pen
+  - Create workspace "SRM Home" with 3 number card(s), 0 chart(s) and 18 shortcut(s) and 1 live list(s)
+  - Create workspace "Supplier Management Home" with 3 number card(s), 0 chart(s) and 18 shortcut(s) and 1 live list(s)
+  - Create workspace "Supplier Home" with 3 number card(s), 0 chart(s) and 13 shortcut(s) and 2 live list(s)
+  - Create workspace "Depot Invoice Home" with 1 number card(s), 0 chart(s) and 6 shortcut(s) and 1 live list(s)
+
+## Explicit operations for 100444  (`01MB02MVSKRQRS35JYXX2H2S5S`, risk high)
+- Requirement 100444: Give supplier management staff, the depot invoice section and finance the rights they need: read supplier documents, eligibility, bank guarantees, price revisions and non conformances; compile MSTC; record stock reconciliation and view item
+  - Grant role "MS Branch" on Supplier Document (level 0): read, write, report, export
+  - Grant role "Stores Branch Reviewer" on Supplier Document (level 0): read, report, export
+  - Grant role "Purchase Manager" on Supplier Document (level 0): read, report, export
+  - Grant role "Quality Manager" on Supplier Document (level 0): read, report, export
+  - Grant role "MS Branch" on Supplier Eligibility (level 0): read, write, create, report, export
+  - Grant role "MS Branch" on Bank Guarantee (level 0): read, report, export
+  - Grant role "Stores Branch Reviewer" on Supplier Eligibility (level 0): read, write, create, report, export
+  - Grant role "Stores Branch Reviewer" on Bank Guarantee (level 0): read, report, export
+  - Grant role "Purchase Manager" on Supplier Eligibility (level 0): read, write, create, report, export
+  - Grant role "Purchase Manager" on Bank Guarantee (level 0): read, report, export
+  - Grant role "MS Branch" on Branch Price Revision (level 0): read, write, create, report, export
+  - Grant role "Stores Branch Reviewer" on Branch Price Revision (level 0): read, write, create, report, export
+  - Grant role "MS Branch" on Non Conformance (level 0): read, report, export
+  - Grant role "Purchase Manager" on Non Conformance (level 0): read, report, export
+  - Grant role "Depot Invoice Section" on MSTC Statement (level 0): read, write, create, report, export
+  - Grant role "Accounts Manager" on Stock Reconciliation (level 0): read, write, create, report, export
+  - Grant role "Accounts Manager" on Item Price (level 0): read, report, export
+  - Grant role "IFA" on Stock Reconciliation (level 0): read, write, create, report, export
+  - Grant role "IFA" on Item Price (level 0): read, report, export
+
+## Explicit operations for 100447  (`01MB08EHMEA0VMNJFSB06F129H`, risk medium)
+- Requirement 100447: Demo bank accounts exist for the company and three suppliers, with account number and IFSC, so payments carry bank details (FRS bank payment file, cash and imprest). [[studio-ops]][{"op":"seed_records","doctype":"Bank Account","key_field":"
+  - Insert 4 starter record(s) into Bank Account
+
+## Explicit operations for 100449  (`01MB08GMDP00HHMDXH7V2F25PH`, risk medium)
+- Requirement 100449: Three supplier payments by bank transfer exist with the supplier's bank account, UTR and reference date, shown in the Bank Payment File (retry with base amounts). [[studio-ops]][{"op":"seed_records","doctype":"Payment Entry","key_field":"re
+  - Insert 3 starter record(s) into Payment Entry
+
+## Explicit operations for 100451  (`01MB08N4112BDKKXSYX8TNMEVM`, risk medium)
+- Requirement 100451: The fiscal year 2025-26 exists so that a year-end close can be shown. [[studio-ops]][{"op":"seed_records","doctype":"Fiscal Year","key_field":"year","records":[{"year":"2025-2026","year_start_date":"2025-04-01","year_end_date":"2026-03-31"}
+  - Insert 1 starter record(s) into Fiscal Year
+
+## Explicit operations for 100452  (`01MB08NJX9M1DWP5R1K5EGYF3H`, risk medium)
+- Requirement 100452: Year-end closing is demonstrated: income and expense postings in 2025-26 and a submitted Period Closing Voucher that moves the profit to Reserves and Surplus (FRS 781, 807-808). [[studio-ops]][{"op":"seed_records","doctype":"Journal Entry",
+  - Insert 2 starter record(s) into Journal Entry
+  - Insert 1 starter record(s) into Period Closing Voucher
+
+## Explicit operations for 100453  (`01MB08P5D3AMM02A8H74QQ61WH`, risk medium)
+- Requirement 100453: Fixed assets need a location and an asset category with depreciation accounts and a straight-line schedule (FRS 807-808). [[studio-ops]][{"op":"seed_records","doctype":"Location","key_field":"location_name","records":[{"location_name":"Head
+  - Insert 1 starter record(s) into Location
+  - Insert 1 starter record(s) into Asset Category
+
+## Explicit operations for 100454  (`01MB08PFE5ZNP0ZPFGNHW5JRW2`, risk medium)
+- Requirement 100454: A fixed asset item exists for the asset register demo. [[studio-ops]][{"op":"seed_records","doctype":"Item","key_field":"item_code","records":[{"item_code":"DEMO-LAPTOP-FA","item_name":"Demo laptop (fixed asset)","item_group":"All Item Grou
+  - Insert 1 starter record(s) into Item
+
+## Explicit operations for 100455  (`01MB08PJY22VW6P3AHR1A4J5N6`, risk medium)
+- Requirement 100455: The Fixed Asset Register shows an asset with a 12-month straight-line depreciation schedule, so asset depreciation can be shown (FRS 807-808). [[studio-ops]][{"op":"seed_records","doctype":"Asset","key_field":"asset_name","records":[{"compa
+  - Insert 1 starter record(s) into Asset
+
+## Explicit operations for 100456  (`01MB09T2S492X8WMPSP9VW1C0M`, risk medium)
+- Requirement 100456: Finance demo: budget on Main cost centre, enforced on Material Request, Purchase Order and actual expenses (FRS 469, 519, 554, 556, 577). [[studio-ops]][{"op":"seed_records","doctype":"Budget","key_field":"name","update_existing":false,"rec
+  - Insert 1 starter record(s) into Budget
+
+## Explicit operations for 100458  (`01MB0AFXKJ8XHW8N6PV567XYHE`, risk medium)
+- Requirement 100458: Finance demo: bank statement lines for the demo operating account, three match payment entries and one bank charge (FRS 607, 608, 613, 614, 615). [[studio-ops]][{"op":"seed_records","doctype":"Bank Transaction","key_field":"reference_number
+  - Insert 4 starter record(s) into Bank Transaction
+
+## Explicit operations for 100459  (`01MB0AJHWAYWT9F83JHBVDM16X`, risk low)
+- Requirement 100459: Finance demo: Budget and Cash Home gets one-click shortcuts to bank reconciliation, payments, journals, period closing, assets and cost centres (FRS 592-702 navigation). [[studio-ops]][{"op":"create_workspace","title":"Budget and Cash Home"
+  - Create workspace "Budget and Cash Home" with 1 number card(s), 0 chart(s) and 16 shortcut(s) and 1 live list(s)
+
+## Explicit operations for 100460  (`01MB0AQJB8S4JKGA4H6MT9DWJ2`, risk low)
+- Requirement 100460: Fix Bank Guarantee dashboard: the Active card used the word today as a date and raised Invalid date; use a real date. [[studio-ops]][{"op":"create_number_card","label":"Active Bank Guarantees","doctype":"Bank Guarantee","function":"Count","
+  - Create number card "Active Bank Guarantees": Count on Bank Guarantee
+
