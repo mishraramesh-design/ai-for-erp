@@ -2898,5 +2898,48 @@
   "name": "URC Loan Request-custom_unit_load",
   "read_only": 0,
   "reqd": 0
+ },
+ {
+  "description": "Permanent Account Number, 10 characters (FRS 5)",
+  "doctype": "Custom Field",
+  "dt": "Supplier",
+  "fieldname": "custom_pan",
+  "fieldtype": "Data",
+  "hidden": 0,
+  "in_list_view": 0,
+  "insert_after": "tax_id",
+  "label": "PAN",
+  "name": "Supplier-custom_pan",
+  "read_only": 0,
+  "reqd": 0
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Purchase Invoice",
+  "fieldname": "custom_match_status",
+  "fieldtype": "Select",
+  "hidden": 0,
+  "in_list_view": 0,
+  "insert_after": "bill_no",
+  "label": "Three-way match status",
+  "name": "Purchase Invoice-custom_match_status",
+  "options": "\nMatched\nMismatch",
+  "read_only": 1,
+  "reqd": 0
+ },
+ {
+  "description": "Required to submit an invoice that differs from its order or receipt",
+  "doctype": "Custom Field",
+  "dt": "Purchase Invoice",
+  "fieldname": "custom_match_approved_by",
+  "fieldtype": "Link",
+  "hidden": 0,
+  "in_list_view": 0,
+  "insert_after": "custom_match_status",
+  "label": "Mismatch approved by",
+  "name": "Purchase Invoice-custom_match_approved_by",
+  "options": "User",
+  "read_only": 0,
+  "reqd": 0
  }
 ]
