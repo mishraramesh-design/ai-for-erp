@@ -133,6 +133,15 @@ def _docs(chosen: list) -> tuple[dict, list, list, list]:
                 p = record_payload(op)
                 put(RECORD_OPS[t], _name_from_steps(cs, i, RECORD_OPS[t]) or p["name"],
                     {k: v for k, v in p.items() if k not in ("doctype", "name")})
+            elif t == "seed_records" and getattr(op, "key_field", "") and getattr(op, "update_existing", False) \
+                    and op.doctype in fx:
+                # A seed that updates a document this export already ships as a fixture (a Web Form, Web Page, Report ...)
+                # changes that fixture: otherwise `bench migrate` re-imports the first version and undoes the later edit.
+                key = op.key_field
+                for rec in op.records:
+                    cur = fx[op.doctype].get(str(rec.get(key)))
+                    if cur is not None:
+                        cur.update({k: v for k, v in rec.items() if k not in ("doctype", "name")})
             elif t == "create_workflow":
                 for s in op.states:
                     put("Workflow State", s.state, {"workflow_state_name": s.state})

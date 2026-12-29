@@ -119,3 +119,28 @@ def test_rejection_by_an_unrelated_rule_is_inconclusive_not_failure():
     t = [{"id": "t1", "doctype": "Supplier", "kind": "insert_expect_ok", "values": {}}]
     assert run_tests(t, E(), own_terms={"upi id", "preferred payment method"})[0]["status"] == "inconclusive"
     assert run_tests(t, E(), own_terms={"studio agent"})[0]["status"] == "fail"
+
+
+def test_seed_update_of_a_fixture_document_is_exported():
+    """A later seed_records update of a Web Form that the export already ships must change the fixture, otherwise
+    the next migrate re-imports the first version and undoes the edit (found 29 Dec: URC demand form reset)."""
+    from types import SimpleNamespace as NS
+
+    from studio.exporter import _docs
+    from studio.spec import _OP_CLASSES
+
+    def op(**kw):
+        return _OP_CLASSES()[kw["op"]](**kw)
+
+    create = op(op="create_web_form", title="Demand", route="demand", doctype="Material Request",
+                fields=[{"fieldname": "title", "fieldtype": "Data"}])
+    seed = op(op="seed_records", doctype="Web Form", key_field="name", update_existing=True,
+              records=[{"name": "demand", "client_script": "x()", "custom_css": ".a{}", "apply_document_permissions": 0}])
+    other = op(op="seed_records", doctype="Web Form", key_field="name", update_existing=True,
+               records=[{"name": "not-shipped", "client_script": "y()"}])
+    cs = [NS(id="1", title="t", requirement_ids=[1], ops=[create], steps=[], created_by="", session_id="", risk=lambda: "low"),
+          NS(id="2", title="t", requirement_ids=[1], ops=[seed, other], steps=[], created_by="", session_id="", risk=lambda: "medium")]
+    fx, _, _, _ = _docs(cs)
+    doc = fx["Web Form"]["demand"]
+    assert doc["client_script"] == "x()" and doc["custom_css"] == ".a{}" and doc["apply_document_permissions"] == 0
+    assert "not-shipped" not in fx["Web Form"]
