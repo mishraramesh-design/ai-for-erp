@@ -35,7 +35,7 @@ DOC_EVENTS = {
 }
 EventName = Literal[
     "before_insert", "before_validate", "before_save", "after_insert", "after_save", "before_submit",
-    "after_submit", "before_cancel", "after_cancel", "before_delete", "after_delete",
+    "after_submit", "before_cancel", "after_cancel", "before_delete", "after_delete", "permission_query",
 ]
 
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
@@ -397,6 +397,8 @@ RISK_LEVELS = ("low", "medium", "high")
 
 def risk_of(ops: list) -> str:
     m = max((RISK[o.op] for o in ops), default=0)
+    if any(o.op == "add_server_validation" and o.event == "permission_query" for o in ops):
+        m = max(m, 2)  # a permission query decides which rows people can see: a person approves
     if any(o.op == "set_setting" and o.doctype in ("System Settings", "Website Settings") for o in ops):
         m = max(m, 2)  # sign-in and site-wide rules can lock people out: a person approves
     if len(ops) > 15:

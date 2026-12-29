@@ -109,6 +109,19 @@ def test_server_script_checks(env):
     assert not has_errors(validate(good, snap)), [i.message for i in validate(good, snap)]
 
 
+def test_permission_query_script(env):
+    erp, snap, *_ = env
+    from studio.compiler import server_script_payload
+    src = "conditions = ''\nif 'URC Demand User' in frappe.get_roles(user):\n    conditions = '1=0'"
+    ok = mk([{"op": "add_server_validation", "doctype": "Sales Order", "event": "permission_query", "name": "urc rows", "script": src}])
+    assert ok.risk() == "high"
+    assert not has_errors(validate(ok, snap)), [i.message for i in validate(ok, snap)]
+    p = server_script_payload(ok.ops[0])
+    assert p["script_type"] == "Permission Query" and "doctype_event" not in p
+    bad = mk([{"op": "add_server_validation", "doctype": "Sales Order", "event": "permission_query", "name": "no cond", "script": "x = 1"}])
+    assert any(i.code == "permission_query_conditions" for i in validate(bad, snap))
+
+
 def test_client_script_denylist(env):
     erp, snap, *_ = env
     bad = mk([{"op": "add_client_script", "doctype": "Sales Order", "name": "bad fetch", "script": "frappe.ui.form.on('Sales Order', {refresh(f){ fetch('http://evil') }})"}])

@@ -70,6 +70,9 @@ def client_script_payload(op) -> dict:
 
 
 def server_script_payload(op) -> dict:
+    if op.event == "permission_query":   # row-level rule: the script sets `conditions` (an SQL fragment)
+        return {"doctype": "Server Script", "name": script_name(op.doctype, op.name), "script_type": "Permission Query",
+                "reference_doctype": op.doctype, "script": op.script, "disabled": 0}
     return {"doctype": "Server Script", "name": script_name(op.doctype, op.name), "script_type": "DocType Event",
             "reference_doctype": op.doctype, "doctype_event": DOC_EVENTS[op.event], "script": op.script,
             "disabled": 0}

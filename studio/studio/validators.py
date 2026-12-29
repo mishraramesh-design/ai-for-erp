@@ -409,6 +409,8 @@ def validate(cs: ChangeSet, snap) -> list:
             known = ctx.fields(op.doctype)
             for lv, code, msg in check_python(op.script, known, bool(known)):
                 add(lv, code, msg, i)
+            if op.event == "permission_query" and "conditions" not in op.script:
+                add("error", "permission_query_conditions", "A permission_query script must set `conditions` to an SQL fragment (empty string = no restriction).", i)
             if snap.doc_exists("Server Script", op.name):
                 add("warning", "script_exists", f'Server Script "{op.name}" exists and will be overwritten (undo restores it).', i)
 
