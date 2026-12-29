@@ -837,5 +837,14 @@
   "reference_doctype": "Purchase Invoice",
   "script": "mismatch = []\nfor it in doc.items:\n    if it.po_detail:\n        po_rate = frappe.db.get_value('Purchase Order Item', it.po_detail, 'rate')\n        if po_rate is not None and abs((it.rate or 0) - po_rate) > 0.005:\n            mismatch.append(it.item_code + ': invoice rate ' + str(it.rate) + ' differs from order rate ' + str(po_rate))\n    if it.pr_detail:\n        rec = frappe.db.get_value('Purchase Receipt Item', it.pr_detail, 'qty')\n        if rec is not None and (it.qty or 0) > rec:\n            mismatch.append(it.item_code + ': invoice qty ' + str(it.qty) + ' is more than received qty ' + str(rec))\ndoc.custom_match_status = 'Mismatch' if mismatch else 'Matched'\nif mismatch and not doc.custom_match_approved_by:\n    frappe.msgprint('Three-way match warning: ' + '; '.join(mismatch))\n    frappe.throw('Invoice does not match the order and receipt. Fill Mismatch approved by (an Accounts Manager) with a reason in Remarks to submit.')",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "After Save",
+  "name": "Material Request - keep URC on demand",
+  "reference_doctype": "Material Request",
+  "script": "if doc.get('custom_urc') and doc.get('customer') != doc.get('custom_urc'):\n    frappe.db.set_value('Material Request', doc.name, 'customer', doc.get('custom_urc'), update_modified=False)",
+  "script_type": "DocType Event"
  }
 ]

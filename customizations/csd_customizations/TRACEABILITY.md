@@ -2677,3 +2677,60 @@ CSV
 - Requirement 100460: Fix Bank Guarantee dashboard: the Active card used the word today as a date and raised Invalid date; use a real date. [[studio-ops]][{"op":"create_number_card","label":"Active Bank Guarantees","doctype":"Bank Guarantee","function":"Count","
   - Create number card "Active Bank Guarantees": Count on Bank Guarantee
 
+## Explicit operations for 100461  (`01MB0DKR3M86CN0WGCPYHSTK0A`, risk medium)
+- Requirement 100461: Fix URC demand form Not Permitted (row 3.1): ERPNext portal permission for Material Request looks up the customer through the user Contact; the Contact of urc.grant had no link to Customer Grant Plastics Ltd. [[studio-ops]][{"op":"seed_reco
+  - Insert 1 starter record(s) into Contact
+
+## Explicit operations for 100462  (`01MB0DSA2ZZQ2K4KB0XA75B388`, risk medium)
+- Requirement 100462: Fix URC portal forms Not Permitted: Link and Table fields on the demand, credit request and invoice payment web forms had empty options, unlike the loan form that works. Set options to the linked DocType. [[studio-ops]][{"op":"seed_records"
+  - Insert 3 starter record(s) into Web Form
+
+## Explicit operations for 100463  (`01MB0E0DB58QGB5B40QCKBKGJS`, risk medium)
+- Requirement 100463: Fix URC portal forms: Select fields had empty option lists (Request Type, Demand Cycle, Payment Mode), so required dropdowns could not be filled. Set the options from the DocTypes. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","k
+  - Insert 2 starter record(s) into Web Form
+
+## Explicit operations for 100464  (`01MB0E1QKWC7FT21X5JB0GQDYT`, risk high)
+- Requirement 100464: URC portal forms: let the URC Demand User role read Customer so the URC field can be picked and validated; the User Permission on Customer limits each URC to its own record. [[studio-ops]][{"op":"add_permission","doctype":"Customer","role":
+  - Grant role "URC Demand User" on Customer (level 0): read
+
+## Explicit operations for 100466  (`01MB0EQJT9ZYZRS2PDJ851Q75V`, risk medium)
+- Requirement 100466: Fix URC demand form Items grid: item code, warehouse and unit columns are empty autocompletes because the web form only lists records the user owns. A small form script fills the lists with the Item, Warehouse and UOM records the user may a
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100467  (`01MB0ESFHX6ER6WJZ6Q80WQ8XE`, risk medium)
+- Requirement 100467: Fix URC demand form Items grid script: run immediately instead of waiting for a page-ready event that has already fired. No permission change. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":tru
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100468  (`01MB0EZ95BRHQP3Y2B2ASPK0NF`, risk medium)
+- Requirement 100468: Fix portal grid: the mobile theme gives every input a 44px minimum height, which turned the row checkbox into a tall pill that overlapped the Add Row button. Web form CSS resets checkbox height. Cosmetic only. [[studio-ops]][{"op":"seed_rec
+  - Insert 3 starter record(s) into Web Form
+
+## Explicit operations for 100469  (`01MB0F4MM6WY9VFJ891BFMB6M5`, risk medium)
+- Requirement 100469: PoC demo: open the Provisional Demand and Final Demand windows from 28 Dec 2026 to end of January 2027 so URCs can raise demands during BA testing (the last window closed on 24 Dec). [[studio-ops]][{"op":"seed_records","doctype":"Demand Win
+  - Insert 2 starter record(s) into Demand Window
+
+## Explicit operations for 100470  (`01MB0FG0BMPWBKWW24YJRTRRY3`, risk medium)
+- Requirement 100470: URC demands lose their customer: ERPNext blanks Material Request customer unless the type is Customer Provided, so the row-level URC rule and the quota check never see the URC. Keep the URC in a custom field and copy it to customer after sa
+  - Add Link field "URC (Customer)" (custom_urc) to Material Request after company, options: Customer
+  - Add server script "Material Request - keep URC on demand" on Material Request (after save)
+
+## Explicit operations for 100471  (`01MB0FHDAT9AHJJWJS104P5HCD`, risk medium)
+- Requirement 100471: URC demand form: use the URC custom field instead of the standard Customer field (ERPNext blanks that one). [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":true,"records":[{"name":"scm-provision
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100472  (`01MB0FVPS0V0YMSRVZ1HG3R0TZ`, risk medium)
+- Requirement 100472: URC demand form list is empty although the demand exists: the website permission hook of Material Request hides it. Use the simple owner check for this form (each URC sees the demands it created). [[studio-ops]][{"op":"seed_records","doctyp
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100473  (`01MB0GFMRA9ENHZ4KFJC2KDPQ1`, risk medium)
+- Requirement 100473: Show saved demands on the URC demand list page. The standard portal list only shows submitted documents, so add a My demands table (draft and submitted) to the list page of the web form scm-provisional-demand. [[studio-ops]][{"op":"seed_rec
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100474  (`01MB0GN6QDMYK9KB945XRQE3AZ`, risk medium)
+- Requirement 100474: Show the My demands table on the URC demand form page as well, because the web form client script does not run on the list page. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":true,"records":[{
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100475  (`01MB0GVF23BGYRBDSW1BSSNSMA`, risk medium)
+- Requirement 100475: Fix the My demands table position on the URC demand form: it landed in the navbar and overlapped the form. Put it at the end of the page content. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":
+  - Insert 1 starter record(s) into Web Form
+
