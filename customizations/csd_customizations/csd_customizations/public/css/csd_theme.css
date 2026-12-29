@@ -119,6 +119,8 @@ input[type="checkbox"]:checked { background: var(--csd-saffron) !important; bord
 input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 5px; top: 1px; width: 4px; height: 9px; border: solid var(--csd-navy-dark); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 input[type="checkbox"]:focus-visible { box-shadow: var(--csd-ring) !important; }
 input[type="checkbox"]:disabled { background: var(--csd-readonly) !important; border-color: var(--csd-line) !important; }
+/* the mobile rule gives every .frappe-control input min-height 44px: checkboxes and radios must not stretch (grid row checkbox overlapped Add Row) */
+.frappe-control input[type="checkbox"], .grid-row input[type="checkbox"], .grid-heading-row input[type="checkbox"] { min-height: 0 !important; height: 17px !important; }
 .checkbox label, .frappe-control[data-fieldtype="Check"] label { display: flex; align-items: center; font-size: 13px; font-weight: 500; }
 .datepicker { border: 1px solid var(--csd-line); border-radius: 8px; box-shadow: var(--csd-shadow); }
 .datepicker--cell.-current- { color: var(--csd-saffron-deep); font-weight: 700; }
