@@ -376,8 +376,10 @@
   "allow_edit": 1,
   "allow_multiple": 1,
   "anonymous": 0,
-  "apply_document_permissions": 1,
+  "apply_document_permissions": 0,
   "button_label": "Submit",
+  "client_script": "(function () {\n  var tries = 0;\n  var wait = setInterval(function () {\n    tries++;\n    var f = frappe.web_form && frappe.web_form.fields_dict && frappe.web_form.fields_dict.items;\n    if (tries > 100) { clearInterval(wait); return; }\n    if (!f || !f.grid) return;\n    clearInterval(wait);\n    [['item_code', 'Item'], ['warehouse', 'Warehouse'], ['uom', 'UOM']].forEach(function (p) {\n      frappe.xcall('frappe.client.get_list', { doctype: p[1], fields: ['name'], limit_page_length: 1000 }).then(function (rows) {\n        var names = (rows || []).map(function (d) { return d.name; }).join('\\n');\n        f.grid.docfields.forEach(function (d) { if (d.fieldname === p[0]) d.options = names; });\n      });\n    });\n  }, 300);\n})();\n\n(function () {\n  var isList = /\\/list\\/?$/.test(location.pathname);\n  var tries = 0;\n  var t = setInterval(function () {\n    tries++;\n    var host = document.querySelector('.page_content') || document.querySelector('main .page-content');\n    if (tries > 60) { clearInterval(t); return; }\n    if (!host || document.getElementById('my-demands')) return;\n    clearInterval(t);\n    var box = document.createElement('div');\n    box.id = 'my-demands';\n    box.style.cssText = 'margin:24px 0;position:static;clear:both';\n    box.innerHTML = '<h4>My demands</h4><div class=\"text-muted\">Loading...</div>';\n    if (isList) { host.insertBefore(box, host.firstChild); } else { host.appendChild(box); }\n    frappe.xcall('frappe.client.get_list', { doctype: 'Material Request', fields: ['name', 'custom_demand_cycle', 'status', 'schedule_date', 'transaction_date', 'docstatus'], order_by: 'modified desc', limit_page_length: 50 }).then(function (rows) {\n      var e = frappe.utils.escape_html;\n      if (!rows || !rows.length) { box.innerHTML = '<h4>My demands</h4><div class=\"text-muted\">No demands saved yet.</div>'; return; }\n      var h = '<h4>My demands</h4><div style=\"overflow-x:auto\"><table class=\"table table-bordered\"><thead><tr><th>Demand</th><th>Cycle</th><th>Status</th><th>Created</th><th>Schedule date</th></tr></thead><tbody>';\n      rows.forEach(function (r) {\n        h += '<tr><td>' + e(r.name) + '</td><td>' + e(r.custom_demand_cycle || '') + '</td><td>' + e(r.docstatus === 0 ? 'Draft' : (r.status || '')) + '</td><td>' + e(r.transaction_date || '') + '</td><td>' + e(r.schedule_date || '') + '</td></tr>';\n      });\n      box.innerHTML = h + '</tbody></table></div>';\n      document.querySelectorAll('.no-result').forEach(function (n) { n.style.display = 'none'; });\n    });\n  }, 300);\n})();\n",
+  "custom_css": ".frappe-control input[type=\"checkbox\"], .grid-row input[type=\"checkbox\"], .grid-heading-row input[type=\"checkbox\"] { min-height: 0 !important; height: 17px !important; width: 17px !important; } .grid-row-check { margin-top: 0 !important; }",
   "doc_type": "Material Request",
   "doctype": "Web Form",
   "introduction_text": "Create a Provisional Demand (PD). Depot will validate and forward to HO.",
@@ -389,7 +391,7 @@
     "label": "Title"
    },
    {
-    "fieldname": "customer",
+    "fieldname": "custom_urc",
     "fieldtype": "Link",
     "label": "URC (Customer)"
    },
@@ -424,19 +426,19 @@
    },
    {
     "default": "",
-    "fieldname": "customer",
+    "fieldname": "custom_urc",
     "fieldtype": "Link",
     "label": "URC (Customer)",
-    "options": "",
+    "options": "Customer",
     "read_only": 0,
     "reqd": 1
    },
    {
-    "default": "",
+    "default": "Purchase",
     "fieldname": "material_request_type",
     "fieldtype": "Select",
     "label": "Request Type",
-    "options": "",
+    "options": "Purchase",
     "read_only": 0,
     "reqd": 1
    },
@@ -445,7 +447,7 @@
     "fieldname": "company",
     "fieldtype": "Link",
     "label": "Company",
-    "options": "",
+    "options": "Company",
     "read_only": 1,
     "reqd": 0
    },
@@ -454,7 +456,7 @@
     "fieldname": "set_warehouse",
     "fieldtype": "Link",
     "label": "Depot/Warehouse",
-    "options": "",
+    "options": "Warehouse",
     "read_only": 0,
     "reqd": 0
    },
@@ -468,11 +470,11 @@
     "reqd": 0
    },
    {
-    "default": "",
+    "default": "PD",
     "fieldname": "custom_demand_cycle",
     "fieldtype": "Select",
     "label": "Demand Cycle",
-    "options": "",
+    "options": "PD\nFD\nQD",
     "read_only": 0,
     "reqd": 1
    },
@@ -481,7 +483,7 @@
     "fieldname": "items",
     "fieldtype": "Table",
     "label": "Items",
-    "options": "",
+    "options": "Material Request Item",
     "read_only": 0,
     "reqd": 1
    }
@@ -493,6 +495,7 @@
   "anonymous": 0,
   "apply_document_permissions": 1,
   "button_label": "Submit Payment",
+  "custom_css": ".frappe-control input[type=\"checkbox\"], .grid-row input[type=\"checkbox\"], .grid-heading-row input[type=\"checkbox\"] { min-height: 0 !important; height: 17px !important; width: 17px !important; } .grid-row-check { margin-top: 0 !important; }",
   "doc_type": "URC Payment Advice",
   "doctype": "Web Form",
   "introduction_text": "Submit payment details against your Sales Invoice for Depot Manager approval.",
@@ -533,7 +536,7 @@
     "fieldname": "urc",
     "fieldtype": "Link",
     "label": "URC",
-    "options": "",
+    "options": "Customer",
     "read_only": 0,
     "reqd": 1
    },
@@ -542,7 +545,7 @@
     "fieldname": "sales_invoice",
     "fieldtype": "Link",
     "label": "Sales Invoice",
-    "options": "",
+    "options": "Sales Invoice",
     "read_only": 0,
     "reqd": 1
    },
@@ -560,7 +563,7 @@
     "fieldname": "payment_mode",
     "fieldtype": "Select",
     "label": "Payment Mode",
-    "options": "",
+    "options": "UPI\nNEFT\nCard\nCash\nCheque\nGateway",
     "read_only": 0,
     "reqd": 1
    },
@@ -599,6 +602,7 @@
   "anonymous": 0,
   "apply_document_permissions": 1,
   "button_label": "Submit",
+  "custom_css": ".frappe-control input[type=\"checkbox\"], .grid-row input[type=\"checkbox\"], .grid-heading-row input[type=\"checkbox\"] { min-height: 0 !important; height: 17px !important; width: 17px !important; } .grid-row-check { margin-top: 0 !important; }",
   "doc_type": "Temporary Credit Request",
   "doctype": "Web Form",
   "introduction_text": "",
@@ -643,7 +647,7 @@
     "fieldname": "urc",
     "fieldtype": "Link",
     "label": "URC",
-    "options": "",
+    "options": "Customer",
     "read_only": 0,
     "reqd": 1
    },
