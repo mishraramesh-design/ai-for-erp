@@ -6030,6 +6030,272 @@ PERMISSIONS = [
    "read"
   ],
   "role": "URC Demand User"
+ },
+ {
+  "doctype": "Depot Demand Validation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Depot Demand Validation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Purchase Receipt",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Purchase Receipt",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Accounts"
+ },
+ {
+  "doctype": "Supplier Document",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "report",
+   "export"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Supplier Document",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Supplier Document",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "Supplier Document",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "Quality Manager"
+ },
+ {
+  "doctype": "Supplier Eligibility",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "export"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Bank Guarantee",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Supplier Eligibility",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "export"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Bank Guarantee",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Supplier Eligibility",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "export"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "Bank Guarantee",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "Branch Price Revision",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "export"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Branch Price Revision",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "export"
+  ],
+  "role": "Stores Branch Reviewer"
+ },
+ {
+  "doctype": "Non Conformance",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "MS Branch"
+ },
+ {
+  "doctype": "Non Conformance",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "Purchase Manager"
+ },
+ {
+  "doctype": "MSTC Statement",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "export"
+  ],
+  "role": "Depot Invoice Section"
+ },
+ {
+  "doctype": "Stock Reconciliation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "export"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Item Price",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "Accounts Manager"
+ },
+ {
+  "doctype": "Stock Reconciliation",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report",
+   "export"
+  ],
+  "role": "IFA"
+ },
+ {
+  "doctype": "Item Price",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report",
+   "export"
+  ],
+  "role": "IFA"
  }
 ]
 

@@ -1,7 +1,7 @@
 [
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>SRM Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier records\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pre-screening\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Grievances\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Raise a grievance\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>SRM Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier records\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pre-screening\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Grievances\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Raise a grievance\", \"col\": 3}}, {\"id\": \"b17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier documents\", \"col\": 3}}, {\"id\": \"b18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier eligibility\", \"col\": 3}}, {\"id\": \"b19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product registrations\", \"col\": 3}}, {\"id\": \"b20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"C-Forms\", \"col\": 3}}, {\"id\": \"b21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CPS schemes\", \"col\": 3}}, {\"id\": \"b22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Source of supply declarations\", \"col\": 3}}, {\"id\": \"b23\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Branch price revisions\", \"col\": 3}}, {\"id\": \"b24\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier non conformances\", \"col\": 3}}, {\"id\": \"b25\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier change requests\", \"col\": 3}}, {\"id\": \"b26\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fee schedules\", \"col\": 3}}, {\"id\": \"b27\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank guarantees\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "SRM Home",
@@ -84,6 +84,72 @@
     "doc_view": "New",
     "label": "Raise a grievance",
     "link_to": "Case",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier documents",
+    "link_to": "Supplier Document",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier eligibility",
+    "link_to": "Supplier Eligibility",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Product registrations",
+    "link_to": "Supplier Product Registration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "C-Forms",
+    "link_to": "Supplier C-Form",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "CPS schemes",
+    "link_to": "Supplier CPS",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Source of supply declarations",
+    "link_to": "Supplier Source Declaration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Branch price revisions",
+    "link_to": "Branch Price Revision",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier non conformances",
+    "link_to": "Non Conformance",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier change requests",
+    "link_to": "Supplier Change Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Fee schedules",
+    "link_to": "Supplier Fee Schedule",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank guarantees",
+    "link_to": "Bank Guarantee",
     "type": "DocType"
    }
   ],
@@ -969,7 +1035,7 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Budget and Cash Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund allocations\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Re-appropriations\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budgets\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Budget and Cash Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budget proposals\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund allocations\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Re-appropriations\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fund requisitions\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Correction requests\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budgets\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank statement lines\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank reconciliation tool\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank accounts\", \"col\": 3}}, {\"id\": \"b17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}, {\"id\": \"b18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Journal entries\", \"col\": 3}}, {\"id\": \"b19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Period closing\", \"col\": 3}}, {\"id\": \"b20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fixed assets\", \"col\": 3}}, {\"id\": \"b21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cost centres\", \"col\": 3}}, {\"id\": \"b22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fiscal years\", \"col\": 3}}, {\"id\": \"b23\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Financial reports\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Budget and Cash Home",
@@ -1053,6 +1119,66 @@
     "doc_view": "List",
     "label": "Budgets",
     "link_to": "Budget",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank statement lines",
+    "link_to": "Bank Transaction",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank reconciliation tool",
+    "link_to": "Bank Reconciliation Tool",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank accounts",
+    "link_to": "Bank Account",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Payment entries",
+    "link_to": "Payment Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Journal entries",
+    "link_to": "Journal Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Period closing",
+    "link_to": "Period Closing Voucher",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Fixed assets",
+    "link_to": "Asset",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Cost centres",
+    "link_to": "Cost Center",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Fiscal years",
+    "link_to": "Fiscal Year",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Financial reports",
+    "link_to": "Account",
     "type": "DocType"
    }
   ],
@@ -1261,7 +1387,7 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supplier Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My open purchase orders\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My invoices under check\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Extension requests pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My recent invoices\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My purchase orders\", \"col\": 6}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b10\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My purchase orders\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Submit an invoice\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My invoices\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Request an extension\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Introduce a product\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My product requests\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supplier Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My open purchase orders\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My invoices under check\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Extension requests pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My recent invoices\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My purchase orders\", \"col\": 6}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b10\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My purchase orders\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Submit an invoice\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My invoices\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Request an extension\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Introduce a product\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My product requests\", \"col\": 3}}, {\"id\": \"b17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My documents\", \"col\": 3}}, {\"id\": \"b18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My product registrations\", \"col\": 3}}, {\"id\": \"b19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CPS schemes\", \"col\": 3}}, {\"id\": \"b20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Source of supply declarations\", \"col\": 3}}, {\"id\": \"b21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"C-Forms\", \"col\": 3}}, {\"id\": \"b22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Change requests\", \"col\": 3}}, {\"id\": \"b23\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank guarantees\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Supplier Home",
@@ -1334,6 +1460,48 @@
     "doc_view": "List",
     "label": "My product requests",
     "link_to": "Product Introduction Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "My documents",
+    "link_to": "Supplier Document",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "My product registrations",
+    "link_to": "Supplier Product Registration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "CPS schemes",
+    "link_to": "Supplier CPS",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Source of supply declarations",
+    "link_to": "Supplier Source Declaration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "C-Forms",
+    "link_to": "Supplier C-Form",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Change requests",
+    "link_to": "Supplier Change Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank guarantees",
+    "link_to": "Bank Guarantee",
     "type": "DocType"
    }
   ],
@@ -1408,7 +1576,7 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Depot Invoice Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier invoices submitted\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase invoices\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Depot Invoice Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Demands to validate\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Goods receipts\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier invoices submitted\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bills for approval\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase invoices\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment entries\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Depot Invoice Home",
@@ -1428,18 +1596,20 @@
     "quick_list_filter": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
    }
   ],
-  "roles": [
-   {
-    "role": "Depot Invoice Section"
-   },
-   {
-    "role": "Depot Accounts"
-   },
-   {
-    "role": "Depot Manager"
-   }
-  ],
+  "roles": [],
   "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Demands to validate",
+    "link_to": "Depot Demand Validation",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Goods receipts",
+    "link_to": "Purchase Receipt",
+    "type": "DocType"
+   },
    {
     "doc_view": "List",
     "label": "Supplier invoices submitted",
@@ -1884,7 +2054,7 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supplier Management Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier records\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pre-screening\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Grievances\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Raise a grievance\", \"col\": 3}}]",
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supplier Management Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"My pending actions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier applications pending\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Product requests pending\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b06\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"My work\", \"col\": 6}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier applications\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier records\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pre-screening\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PNC meetings\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BoA meetings\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Grievances\", \"col\": 3}}, {\"id\": \"b16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Raise a grievance\", \"col\": 3}}, {\"id\": \"b17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier documents\", \"col\": 3}}, {\"id\": \"b18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier eligibility\", \"col\": 3}}, {\"id\": \"b19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product registrations\", \"col\": 3}}, {\"id\": \"b20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"C-Forms\", \"col\": 3}}, {\"id\": \"b21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CPS schemes\", \"col\": 3}}, {\"id\": \"b22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Source of supply declarations\", \"col\": 3}}, {\"id\": \"b23\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Branch price revisions\", \"col\": 3}}, {\"id\": \"b24\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier non conformances\", \"col\": 3}}, {\"id\": \"b25\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier change requests\", \"col\": 3}}, {\"id\": \"b26\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fee schedules\", \"col\": 3}}, {\"id\": \"b27\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank guarantees\", \"col\": 3}}]",
   "custom_blocks": [],
   "doctype": "Workspace",
   "label": "Supplier Management Home",
@@ -1967,6 +2137,72 @@
     "doc_view": "New",
     "label": "Raise a grievance",
     "link_to": "Case",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier documents",
+    "link_to": "Supplier Document",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier eligibility",
+    "link_to": "Supplier Eligibility",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Product registrations",
+    "link_to": "Supplier Product Registration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "C-Forms",
+    "link_to": "Supplier C-Form",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "CPS schemes",
+    "link_to": "Supplier CPS",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Source of supply declarations",
+    "link_to": "Supplier Source Declaration",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Branch price revisions",
+    "link_to": "Branch Price Revision",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier non conformances",
+    "link_to": "Non Conformance",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Supplier change requests",
+    "link_to": "Supplier Change Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Fee schedules",
+    "link_to": "Supplier Fee Schedule",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank guarantees",
+    "link_to": "Bank Guarantee",
     "type": "DocType"
    }
   ],

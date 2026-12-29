@@ -811,5 +811,31 @@
   "reference_doctype": "MSTC Statement",
   "script": "if doc.get(\"depot\") and doc.get(\"period_from\") and doc.get(\"period_to\") and not doc.get(\"lines\"):\n    rows = frappe.get_all(\"Material Request Item\", filters={\"warehouse\": doc.get(\"depot\"), \"schedule_date\": [\"between\", [doc.get(\"period_from\"), doc.get(\"period_to\")]]}, fields=[\"item_code\", \"qty\"])\n    tot = {}\n    for r in rows:\n        tot[r.get(\"item_code\")] = frappe.utils.flt(tot.get(r.get(\"item_code\"))) + frappe.utils.flt(r.get(\"qty\"))\n    for k in tot:\n        doc.append(\"lines\", {\"naming_series\": \"ML-.#####\", \"item_code\": k, \"demanded_qty\": tot[k]})",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "name": "Supplier - PAN format",
+  "reference_doctype": "Supplier",
+  "script": "pan = (doc.get('custom_pan') or '').strip().upper()\nif pan:\n    ok = len(pan) == 10 and pan[:5].isalpha() and pan[5:9].isdigit() and pan[9].isalpha()\n    if not ok:\n        frappe.throw('PAN must be 5 letters, 4 digits and 1 letter, for example ABCDE1234F.')\n    doc.custom_pan = pan",
+  "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "name": "Material Request - URC sees only its own demands v2",
+  "reference_doctype": "Material Request",
+  "script": "conditions = ''\nroles = frappe.get_all('Has Role', filters={'parent': user, 'parenttype': 'User'}, pluck='role')\nif 'URC Demand User' in roles and 'System Manager' not in roles and 'Depot User' not in roles:\n    custs = frappe.get_all('User Permission', filters={'user': user, 'allow': 'Customer'}, pluck='for_value')\n    if custs:\n        quoted = ', '.join([frappe.db.escape(c) for c in custs])\n        conditions = '`tabMaterial Request`.customer in (' + quoted + ')'\n    else:\n        conditions = '1=0'",
+  "script_type": "Permission Query"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Submit",
+  "name": "Purchase Invoice - three-way match",
+  "reference_doctype": "Purchase Invoice",
+  "script": "mismatch = []\nfor it in doc.items:\n    if it.po_detail:\n        po_rate = frappe.db.get_value('Purchase Order Item', it.po_detail, 'rate')\n        if po_rate is not None and abs((it.rate or 0) - po_rate) > 0.005:\n            mismatch.append(it.item_code + ': invoice rate ' + str(it.rate) + ' differs from order rate ' + str(po_rate))\n    if it.pr_detail:\n        rec = frappe.db.get_value('Purchase Receipt Item', it.pr_detail, 'qty')\n        if rec is not None and (it.qty or 0) > rec:\n            mismatch.append(it.item_code + ': invoice qty ' + str(it.qty) + ' is more than received qty ' + str(rec))\ndoc.custom_match_status = 'Mismatch' if mismatch else 'Matched'\nif mismatch and not doc.custom_match_approved_by:\n    frappe.msgprint('Three-way match warning: ' + '; '.join(mismatch))\n    frappe.throw('Invoice does not match the order and receipt. Fill Mismatch approved by (an Accounts Manager) with a reason in Remarks to submit.')",
+  "script_type": "DocType Event"
  }
 ]
