@@ -89,6 +89,9 @@ class Applier:
                 if getattr(op, r) or getattr(op, "exact", False):
                     self.erp.call_method(f"{PM}.update", {"doctype": op.doctype, "role": op.role,
                                                           "permlevel": op.permlevel, "ptype": r, "value": 1 if getattr(op, r) else 0})
+            if getattr(op, "if_owner", None) is not None:
+                self.erp.call_method(f"{PM}.update", {"doctype": op.doctype, "role": op.role, "permlevel": op.permlevel,
+                                                      "ptype": "if_owner", "value": 1 if op.if_owner else 0})
             step["perm"] = [op.doctype, op.role, op.permlevel]
         elif t == "create_doctype":
             existing = self.erp.get_doc("DocType", op.name) if op.rebuild else None
