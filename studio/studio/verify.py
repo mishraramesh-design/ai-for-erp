@@ -157,6 +157,13 @@ def verify_changeset(cs, erp) -> list[Check]:
                 add(i, f"{dt} '{nm}' exists", d is not None)
                 if d:
                     _record_checks(op, d, add, i)
+            elif t == "seed_records" and getattr(op, "update_existing", False) and getattr(op, "set_value", False):
+                add(i, "values written directly", True, f"{len(op.records)} record(s)")
+            elif t == "seed_records" and any(int(r.get("docstatus") or 0) == 2 for r in op.records):
+                for r in op.records:
+                    if int(r.get("docstatus") or 0) == 2:
+                        d = erp.get_doc(op.doctype, r.get(op.key_field))
+                        add(i, f"{op.doctype} {r.get(op.key_field)} is cancelled", bool(d) and d.get("docstatus") == 2)
             elif t == "seed_records":
                 n = len(erp.list_docs(op.doctype, fields=["name"], limit=500))
                 add(i, f"{op.doctype} holds at least {len(op.records)} record(s)", n >= len(op.records), f"found {n}")

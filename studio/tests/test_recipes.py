@@ -291,3 +291,22 @@ def test_seed_update_existing_skips_required_check():
     from studio.spec import SeedRecords
     op = SeedRecords(doctype="Note", records=[{"name": "x", "public": 1}], key_field="name", update_existing=True)
     assert op.update_existing is True
+
+
+def test_seed_cancel_and_direct_set_value_on_existing_documents():
+    erp = FakeErp()
+    erp._put("Journal Entry", "JV-1", {"name": "JV-1", "docstatus": 1})
+    erp._put("Depreciation Schedule", "row1", {"name": "row1", "journal_entry": None})
+    cs = ChangeSet(ops=[
+        {"op": "seed_records", "doctype": "Journal Entry", "key_field": "name", "update_existing": True, "records": [{"name": "JV-1", "docstatus": 2}]},
+        {"op": "seed_records", "doctype": "Depreciation Schedule", "key_field": "name", "update_existing": True, "set_value": True,
+         "records": [{"name": "row1", "journal_entry": "JV-2"}]},
+    ])
+    Applier(erp, Snapshot(erp, ttl=0)).apply(cs)
+    assert ("frappe.client.cancel", {"doctype": "Journal Entry", "name": "JV-1"}) in erp.calls
+    assert erp.docs[("Depreciation Schedule", "row1")]["journal_entry"] == "JV-2"
+
+
+def test_docstatus_2_only_with_update_existing_by_name():
+    bad = [{"op": "seed_records", "doctype": "Supplier", "records": [{"docstatus": 2}]}]
+    assert "seed_docstatus" in codes(bad)

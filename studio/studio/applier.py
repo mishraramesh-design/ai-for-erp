@@ -139,14 +139,26 @@ class Applier:
             key = op.key_field
             for rec in op.records:
                 if key and rec.get(key) is not None:
-                    found = self.erp.list_docs(op.doctype, fields=["name"], filters=[[key, "=", rec[key]]], limit=1)
+                    direct = getattr(op, "set_value", False) and getattr(op, "update_existing", False) and key == "name"
+                    found = [{"name": rec[key]}] if direct else self.erp.list_docs(op.doctype, fields=["name"], filters=[[key, "=", rec[key]]], limit=1)
                     if found:
                         if getattr(op, "update_existing", False):
                             nm = found[0]["name"]
-                            old = self.erp.get_doc(op.doctype, nm)
-                            vals = {k: v for k, v in rec.items() if k not in ("doctype", "name")}
+                            if int(rec.get("docstatus") or 0) == 2:  # cancel a submitted document (its ledger entries are reversed); not undoable
+                                self.erp.call_method("frappe.client.cancel", {"doctype": op.doctype, "name": nm})
+                                step.setdefault("cancelled", []).append([op.doctype, nm])
+                                continue
+                            vals = {k: v for k, v in rec.items() if k not in ("doctype", "name", "docstatus")}
+                            try:
+                                old = self.erp.get_doc(op.doctype, nm) or {}
+                            except Exception:  # noqa: BLE001 - a child-table row cannot be read on its own
+                                old = {}
                             step["updated"].append([op.doctype, nm, {k: old.get(k) for k in vals}])
-                            self.erp.update(op.doctype, nm, vals)
+                            if getattr(op, "set_value", False):
+                                for k, v in vals.items():
+                                    self.erp.set_value(op.doctype, nm, k, v)
+                            else:
+                                self.erp.update(op.doctype, nm, vals)
                         continue
                 want_submit = int(rec.get("docstatus") or 0) == 1
                 doc = self.erp.insert(op.doctype, {"doctype": op.doctype, **{k: v for k, v in rec.items() if k != "docstatus"}})
@@ -154,7 +166,8 @@ class Applier:
                 if want_submit:  # a document that posts to the ledgers (invoice, stock entry, journal)
                     self.erp.call_method("frappe.client.submit", {"doc": doc})
                     step.setdefault("submitted", []).append([op.doctype, doc.get("name")])
-            step["note"] = f"inserted {len(step['created'])} and updated {len(step['updated'])} of {len(op.records)} record(s)"
+            step["note"] = (f"inserted {len(step['created'])} and updated {len(step['updated'])} of {len(op.records)} record(s)"
+                            + (f", cancelled {len(step['cancelled'])}" if step.get("cancelled") else ""))
         else:  # pragma: no cover - the discriminated union makes this unreachable
             raise ValueError(f"unknown operation {t}")
         return step

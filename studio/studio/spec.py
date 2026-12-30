@@ -317,6 +317,9 @@ class SeedRecords(_Op):
     records: list[dict]          # field values; only fields that exist on the DocType
     key_field: str = ""          # when set, a record whose key already exists is skipped
     update_existing: bool = False  # with key_field: update the existing record's listed fields instead (undo restores them)
+    set_value: bool = False        # with update_existing and key_field "name": write each listed field directly (frappe.client.set_value). Reaches
+                                   # allow-on-submit fields of a submitted document and rows of a child table addressed by their row name
+                                   # (e.g. the journal_entry link on an Asset Depreciation Schedule row). A record with docstatus 2 cancels it.
 
 
 class WorkspaceShortcut(_Op):
