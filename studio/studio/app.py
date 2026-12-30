@@ -15,6 +15,7 @@ from pydantic import BaseModel
 
 from fastapi import File, Form, UploadFile
 
+from . import demodata
 from .applier import Applier
 from .erp import HttpErp
 from .interview import InterviewStore, approve as iv_approve, brd_markdown, turn as iv_turn, FITS, PRIORITIES
@@ -396,6 +397,57 @@ def create_app(data_dir: str | None = None) -> FastAPI:
         except ValueError as e:
             raise HTTPException(409, str(e))
         return kernel.public(run)
+
+    # ---- dummy data: one click loads the fictional PoC data through the normal requirement -> run path
+    demo = {"state": "idle", "note": "", "sets": {}, "log": []}
+    demo_lock = threading.Lock()
+
+    def _demo_worker(ids: list[str]) -> None:
+        stamp = time.strftime("%d%b%H%M")
+        try:
+            for s in [x for x in demodata.sets() if x["id"] in ids]:
+                demo["sets"][s["id"]] = "loading"
+                module = f"PoC dummy data {s['id']} {stamp}"
+                reqs.import_text(demodata.text_for(s), module, source="demo data")
+                batch = reqs.batch(module=module, limit=5)
+                if not batch:
+                    demo["sets"][s["id"]] = "failed: the requirement was not created"
+                    raise RuntimeError(demo["sets"][s["id"]])
+                run = kernel.start("default", [batch[0].id], {"use_tester": False, "native_poc": True}, "")
+                end = time.time() + 600
+                while time.time() < end:
+                    time.sleep(3)
+                    r = kernel.get(run.id)
+                    if r and r.status in ("done", "failed", "cancelled", "waiting_approval"):
+                        break
+                st = r.status if r else "unknown"
+                demo["sets"][s["id"]] = "loaded" if st == "done" else f"{st} (see Runs: {run.id})"
+                demo["log"].append(f"{s['title']}: {demo['sets'][s['id']]}")
+                if st != "done":
+                    raise RuntimeError(f"{s['title']} did not finish; later sets were not loaded")
+            demo.update(state="done", note="All selected sets are loaded.")
+        except Exception as e:  # noqa: BLE001 - report in words, never crash the thread silently
+            demo.update(state="failed", note=str(e)[:300])
+
+    @app.get("/api/demodata")
+    def demo_status(_: str = Depends(authed)) -> dict:
+        return {**demo, "available": [{"id": s["id"], "title": s["title"], "note": s["note"], "records": demodata.count(s)} for s in demodata.sets()]}
+
+    class DemoIn(BaseModel):
+        sets: list[str] = []
+
+    @app.post("/api/demodata/load")
+    def demo_load(body: DemoIn, _: str = Depends(authed)) -> dict:
+        if not router.enabled("developer"):
+            raise HTTPException(409, "Connect a model first (Models screen).")
+        known = [s["id"] for s in demodata.sets()]
+        ids = [i for i in known if (not body.sets or i in body.sets)]
+        with demo_lock:
+            if demo["state"] == "running":
+                raise HTTPException(409, "Dummy data is already loading.")
+            demo.update(state="running", note="Loading in order; this takes a few minutes.", sets={i: "waiting" for i in ids}, log=[])
+        threading.Thread(target=_demo_worker, args=(ids,), daemon=True).start()
+        return {"state": "running", "sets": ids}
 
     @app.get("/api/runs")
     def list_runs(_: str = Depends(authed)) -> list:

@@ -310,3 +310,15 @@ def test_seed_cancel_and_direct_set_value_on_existing_documents():
 def test_docstatus_2_only_with_update_existing_by_name():
     bad = [{"op": "seed_records", "doctype": "Supplier", "records": [{"docstatus": 2}]}]
     assert "seed_docstatus" in codes(bad)
+
+
+def test_demo_data_sets_are_valid_ops_and_ordered():
+    from studio.demodata import sets, text_for, count
+    from studio.spec import normalize_ops, OpAdapter
+    import re, json
+    ss = sets()
+    assert [s["id"] for s in ss][:3] == ["item_groups", "items", "warehouses"] and sum(count(s) for s in ss) == 77
+    for s in ss:
+        m = re.search(r"\[\[studio-ops\]\](.*)\[\[/studio-ops\]\]", text_for(s))
+        for o in normalize_ops(json.loads(m.group(1))):
+            assert OpAdapter.validate_python(o).op == "seed_records" and o["key_field"]
