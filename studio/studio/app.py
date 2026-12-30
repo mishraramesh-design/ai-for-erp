@@ -421,10 +421,13 @@ def create_app(data_dir: str | None = None) -> FastAPI:
                     if r and r.status in ("done", "failed", "cancelled", "waiting_approval"):
                         break
                 st = r.status if r else "unknown"
-                demo["sets"][s["id"]] = "loaded" if st == "done" else f"{st} (see Runs: {run.id})"
+                rq = reqs.get(batch[0].id)
+                ok = st == "done" and rq is not None and rq.status == "verified"
+                why = (rq.notes or "")[:200] if rq is not None else ""
+                demo["sets"][s["id"]] = "loaded" if ok else f"not loaded: {why or st} (see Runs: {run.id})"
                 demo["log"].append(f"{s['title']}: {demo['sets'][s['id']]}")
-                if st != "done":
-                    raise RuntimeError(f"{s['title']} did not finish; later sets were not loaded")
+                if not ok:
+                    raise RuntimeError(f"{s['title']} was not loaded; later sets were not loaded")
             demo.update(state="done", note="All selected sets are loaded.")
         except Exception as e:  # noqa: BLE001 - report in words, never crash the thread silently
             demo.update(state="failed", note=str(e)[:300])

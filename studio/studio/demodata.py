@@ -28,15 +28,23 @@ def _op(doctype: str, key: str, records: list[dict]) -> dict:
     return {"op": "seed_records", "doctype": doctype, "key_field": key, "update_existing": False, "records": records}
 
 
+# The site already holds five demo suppliers, each with a submitted Bank Guarantee, which a CSD purchase order requires.
+BG = {"DEMO Supplier Alpha Pvt Ltd": "ACC-BG-2026-00001", "DEMO Supplier Beta Foods Ltd": "ACC-BG-2026-00002",
+      "DEMO Supplier Gamma Beverages Pvt Ltd": "ACC-BG-2026-00003", "DEMO Supplier Delta Spices Ltd": "ACC-BG-2026-00004",
+      "DEMO Supplier Epsilon Dairy Co": "ACC-BG-2026-00005"}
+
+
 def _pos() -> list[dict]:
-    out = []
+    out, names = [], list(BG)
     for k in range(1, 13):
         d = dt.date(2026, 1, 15) + dt.timedelta(days=25 * k)
         due = (d + dt.timedelta(days=14)).isoformat()
-        out.append({"supplier": SUPPLIERS[k % 12], "company": CO, "transaction_date": d.isoformat(), "schedule_date": due,
-                    "remarks": f"PoC dummy PO {k:02d}", "docstatus": 1,
+        sup, depot = names[k % 5], f"Depot {DEPOTS[k % 6]} - {AB}"
+        out.append({"title": f"PoC dummy PO {k:02d}", "supplier": sup, "company": CO, "transaction_date": d.isoformat(),
+                    "schedule_date": due, "set_warehouse": depot, "currency": "INR", "conversion_rate": 1,
+                    "custom_bank_guarantee": BG[sup], "docstatus": 1,
                     "items": [{"item_code": f"CSD-{(k * 2 + j) % 30 + 1:03d}", "qty": 20 + 5 * j, "rate": 150 + 10 * j + k,
-                               "schedule_date": due, "warehouse": f"Depot {DEPOTS[k % 6]} - {AB}"} for j in range(3)]})
+                               "schedule_date": due, "warehouse": depot} for j in range(3)]})
     return out
 
 
@@ -51,11 +59,13 @@ def sets() -> list[dict]:
         {"id": "warehouses", "title": "Depots (warehouses)", "note": "6 fictional depots",
          "ops": [_op("Warehouse", "warehouse_name", [{"warehouse_name": f"Depot {d}", "company": CO} for d in DEPOTS])]},
         {"id": "suppliers", "title": "Suppliers", "note": "12 fictional suppliers",
-         "ops": [_op("Supplier", "supplier_name", [{"supplier_name": s, "supplier_group": "All Supplier Groups", "supplier_type": "Company", "country": "India"} for s in SUPPLIERS])]},
+         "ops": [_op("Supplier", "supplier_name", [{"supplier_name": s, "supplier_group": "Distributor", "supplier_type": "Company", "country": "India",
+                                              "custom_product_availability_months": 12, "custom_establishment_date": "2010-04-01",
+                                              "custom_is_sole_marketer": "No", "custom_preferred_payment_method": "Bank Transfer"} for s in SUPPLIERS])]},
         {"id": "urcs", "title": "URC customers", "note": "10 fictional Unit Run Canteens",
-         "ops": [_op("Customer", "customer_name", [{"customer_name": u, "customer_group": "All Customer Groups", "territory": "India", "customer_type": "Company"} for u in URCS])]},
+         "ops": [_op("Customer", "customer_name", [{"customer_name": u, "customer_group": "Government", "territory": "India", "customer_type": "Company"} for u in URCS])]},
         {"id": "purchase_orders", "title": "Purchase orders", "note": "12 submitted orders over the year, for supply chain, budget and three-way-match demos",
-         "ops": [_op("Purchase Order", "remarks", _pos())]},
+         "ops": [_op("Purchase Order", "title", _pos())]},
     ]
 
 
