@@ -37,7 +37,7 @@ BG = {"DEMO Supplier Alpha Pvt Ltd": "ACC-BG-2026-00001", "DEMO Supplier Beta Fo
 def _pos() -> list[dict]:
     out, names = [], list(BG)
     for k in range(1, 13):
-        d = dt.date(2026, 1, 15) + dt.timedelta(days=25 * k)
+        d = dt.date(2026, 11, 2) + dt.timedelta(days=4 * k)  # the bank guarantees start on 1 Oct and 1 Nov 2026
         due = (d + dt.timedelta(days=14)).isoformat()
         sup, depot = names[k % 5], f"Depot {DEPOTS[k % 6]} - {AB}"
         out.append({"title": f"PoC dummy PO {k:02d}", "supplier": sup, "company": CO, "transaction_date": d.isoformat(),
@@ -60,8 +60,11 @@ def sets() -> list[dict]:
          "ops": [_op("Warehouse", "warehouse_name", [{"warehouse_name": f"Depot {d}", "company": CO} for d in DEPOTS])]},
         {"id": "suppliers", "title": "Suppliers", "note": "12 fictional suppliers",
          "ops": [_op("Supplier", "supplier_name", [{"supplier_name": s, "supplier_group": "Distributor", "supplier_type": "Company", "country": "India",
-                                              "custom_product_availability_months": 12, "custom_establishment_date": "2010-04-01",
-                                              "custom_is_sole_marketer": "No", "custom_preferred_payment_method": "Bank Transfer"} for s in SUPPLIERS])]},
+                                              "tax_id": f"DUMMY-GSTIN-{n:02d}", "custom_product_availability_months": 12,
+                                              "custom_establishment_date": "2010-04-01", "custom_is_sole_marketer": "No",
+                                              "custom_preferred_payment_method": "Cheque", "custom_risk_review_date": "2027-12-31",
+                                              "custom_eligibility_criteria": [{"naming_series": "SE-.#####", "criterion": "Registered firm (dummy)", "response": "Yes"}],
+                                              "custom_supporting_documents": [{"document_type": "Registration Certificate", "file": "/files/dummy-registration-certificate.pdf"}]} for n, s in enumerate(SUPPLIERS, 1)])]},
         {"id": "urcs", "title": "URC customers", "note": "10 fictional Unit Run Canteens",
          "ops": [_op("Customer", "customer_name", [{"customer_name": u, "customer_group": "Government", "territory": "India", "customer_type": "Company"} for u in URCS])]},
         {"id": "purchase_orders", "title": "Purchase orders", "note": "12 submitted orders over the year, for supply chain, budget and three-way-match demos",
