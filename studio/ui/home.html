@@ -52,7 +52,7 @@ ul.lines{margin:6px 0 0;padding-left:18px}
 </style></head><body>
 <header><div class="brand">◆ ERPNext Studio</div><span class="chip" id="ver"></span><div class="sp"></div><button id="out">Sign out</button></header>
 <div class="app"><nav>
-<a data-t="overview">Overview</a><a data-t="interview">Workshop</a><a data-t="reqs">Requirements</a><a data-t="runs">Runs</a><a data-t="export">Export</a><a data-t="pocvideo">PoC video</a><a href="/workbench">Workbench <span class="chip">preview</span></a>
+<a data-t="overview">Overview</a><a data-t="interview">Workshop</a><a data-t="reqs">Requirements</a><a data-t="runs">Runs</a><a data-t="export">Export</a><a data-t="demodata">Demo data</a><a data-t="pocvideo">PoC video</a><a href="/workbench">Workbench <span class="chip">preview</span></a>
 <small>Setup</small><a data-t="models">Models</a><a data-t="erp">ERPNext</a></nav>
 <main id="m"></main></div>
 <script>
@@ -201,6 +201,18 @@ V.run.after=(id)=>{
   document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await api(`/api/changesets/${b.dataset.undo}/undo`,{method:'POST',body:{}});clearTimeout(timer);tick()});
   const cx=$('#cx');if(cx)cx.onclick=async e=>{e.preventDefault();await api(`/api/runs/${id}/cancel`,{method:'POST',body:{}});clearTimeout(timer);tick()}}
  bind();const lg=$('#lg');if(lg)lg.scrollTop=lg.scrollHeight;tick()};
+
+/* ---------------------------------------------------------------- Demo data */
+V.demodata=async()=>{const s=await api('/api/demodata');const run=s.state==='running';
+ const rows=s.available.map(x=>`<tr><td>${esc(x.title)}</td><td class="muted">${esc(x.note)}</td><td>${x.records}</td><td>${esc((s.sets||{})[x.id]||'not loaded in this session')}</td></tr>`).join('');
+ return `<h2>Demo data</h2><p class="sub">One click loads fictional starter data (items, depots, suppliers, URCs, purchase orders) into the ERPNext site, in the right order, through the normal Studio path. Every record is dummy. Loading again skips what already exists.</p>
+  <div class="card"><table><thead><tr><th>Set</th><th>What it holds</th><th>Records</th><th>State</th></tr></thead><tbody>${rows}</tbody></table>
+   <div class="row" style="margin-top:10px"><button class="p" id="ddgo" ${run?'disabled':''}>${run?'Loading…':'Load all dummy data'}</button><button id="ddrf">Refresh</button><span id="ddmsg" class="muted"></span></div>
+   <div style="margin-top:8px">${tag(s.state||'idle',s.state==='done'?'ok':s.state==='failed'?'bad':s.state==='running'?'run':'')} <span class="muted">${esc(s.note||'')}</span></div></div>`};
+V.demodata.after=()=>{const again=()=>go('demodata');
+ $('#ddrf').onclick=again;
+ $('#ddgo').onclick=async()=>{const r=await api('/api/demodata/load',{method:'POST',body:{sets:[]}});if(r.detail){$('#ddmsg').textContent=r.detail;return}again()};
+ if($('#ddgo').disabled)setTimeout(again,5000)};
 
 /* ---------------------------------------------------------------- PoC video */
 V.pocvideo=async()=>{const s=await api('/api/pocvideo');const run=s.state==='running';
