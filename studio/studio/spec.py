@@ -133,6 +133,7 @@ class AddPermission(_Op):
     print: bool = False
     email: bool = False
     share: bool = False
+    if_owner: Optional[bool] = None  # True = this role sees only documents it created (direct links to others are refused too)
     exact: bool = False  # also switch OFF every right not listed (use to take a right away, e.g. create)
 
 

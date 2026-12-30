@@ -129,6 +129,8 @@ def verify_changeset(cs, erp) -> list[Check]:
                     missing = [k for k in ("read", "write", "create", "delete", "submit", "cancel", "amend", "report", "export", "print", "email", "share")
                                if getattr(op, k) and not _truthy(hit.get(k))]
                     add(i, "requested rights are on", not missing, f"missing: {', '.join(missing)}" if missing else "")
+                    if getattr(op, "if_owner", None) is not None:
+                        add(i, f"only-own-documents rule is {'on' if op.if_owner else 'off'}", _truthy(hit.get("if_owner")) == bool(op.if_owner))
                     if getattr(op, "exact", False):
                         extra = [k for k in ("read", "write", "create", "delete", "submit", "cancel", "amend", "report", "export", "print", "email", "share")
                                  if not getattr(op, k) and _truthy(hit.get(k))]
