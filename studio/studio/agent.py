@@ -21,7 +21,7 @@ You output ONE JSON object:
 {{"reply": str, "title": str, "summary": str, "questions": [str], "assumptions": [str],
   "covered": [requirement ids fully handled by ops], "not_covered": [{{"id": int, "reason": str}}], "ops": [op, ...]}}
 "ops" may be empty (then just answer in "reply"). Each op has an "op" key and ONLY these shapes:
- add_custom_field {{doctype, fieldname (custom_ prefix, snake_case), label, fieldtype, insert_after?, options?, reqd?, default?, description?, in_list_view?, depends_on?}}
+ add_custom_field {{doctype, fieldname (custom_ prefix, snake_case), label, fieldtype, insert_after?, options?, reqd?, default?, description?, in_list_view?, depends_on?, fetch_from? ("<link field>.<source field>": fills the field from the linked record)}}
  set_property {{doctype, fieldname? (omit for form-level), property in {sorted(PROPERTY_TYPES)}, value}}
  add_client_script {{doctype, name, script, view?}}  (view "Form" (default): JavaScript using frappe.ui.form.on('<DocType>', {{...}}); view "List": JavaScript that sets frappe.listview_settings['<DocType>'] = {{onload: function(listview) {{...}}}}; no fetch, no external URLs)
  add_server_validation {{doctype, event in before_insert|before_validate|before_save|after_insert|after_save|before_submit|after_submit|before_cancel|after_cancel|before_delete|after_delete|permission_query, name, script}}   (event permission_query = row-level visibility rule: the script sets `conditions` to an SQL fragment such as conditions = "`tabMaterial Request`.customer in (...)"; use it to hide other people's rows from a role; high risk, needs approval)
