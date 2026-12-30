@@ -32,7 +32,7 @@ def custom_field_payload(op) -> dict:
         "fieldtype": op.fieldtype, "reqd": b(op.reqd), "in_list_view": b(op.in_list_view),
         "hidden": b(op.hidden), "read_only": b(op.read_only),
     }
-    for k in ("insert_after", "options", "default", "description", "depends_on"):
+    for k in ("insert_after", "options", "default", "description", "depends_on", "fetch_from"):
         v = norm_default(op.fieldtype, op.default) if k == "default" else getattr(op, k)
         if v not in (None, ""):
             d[k] = v

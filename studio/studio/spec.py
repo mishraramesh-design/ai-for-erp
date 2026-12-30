@@ -75,6 +75,7 @@ class AddCustomField(_Op):
     hidden: bool = False
     read_only: bool = False
     depends_on: Optional[str] = None
+    fetch_from: Optional[str] = None  # "<link field>.<source field>", standard auto-populate from a linked record
 
 
 class SetProperty(_Op):
