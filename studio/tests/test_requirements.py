@@ -23,3 +23,10 @@ def test_free_text_import():
     r = s.import_text("1. The system shall record vendor site visits with date and officer.\n- Short\n2) Approval needed for POs above 5 lakh.", "Uploaded: fr.docx")
     assert r["added"] == 2 and all(x.id > 100000 for x in s.all())
     assert s.import_text("1. The system shall record vendor site visits with date and officer.", "Uploaded: fr.docx")["added"] == 0
+
+
+def test_ops_block_stays_with_its_description():
+    s = RequirementStore(os.path.join(tempfile.mkdtemp(), "r.json"))
+    text = 'Add a field to Budget Proposal for the cycle stage.\n[[studio-ops]][{"op":"add_custom_field"}][[/studio-ops]]'
+    r = s.import_text(text, "M")
+    assert r["added"] == 1 and "[[studio-ops]]" in s.all()[0].text

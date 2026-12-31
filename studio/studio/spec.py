@@ -254,7 +254,7 @@ class CreateReport(_Op):
 class QueryReportFilter(_Op):
     fieldname: str   # used in the query as %(fieldname)s
     label: str
-    fieldtype: Literal["Data", "Int", "Float", "Currency", "Percent", "Date", "Link", "Select", "Check"] = "Data"
+    fieldtype: Literal["Data", "Int", "Float", "Currency", "Date", "Link", "Select", "Check"] = "Data"  # ERPNext refuses Percent as a report filter type
     options: str = ""      # Link: the DocType; Select: options separated by newlines
     default: str = ""
     reqd: bool = False

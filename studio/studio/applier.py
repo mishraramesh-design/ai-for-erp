@@ -192,6 +192,22 @@ class Applier:
             step["note"] = f"role created, but could not be granted to the Studio user ({e})"
 
     def _set_property(self, op, step: dict) -> None:
+        # A custom DocType owns its field definitions: ERPNext ignores a Property Setter on them, so change the DocField itself.
+        if op.fieldname:
+            try:
+                dt = self.erp.get_doc("DocType", op.doctype)
+            except Exception:  # noqa: BLE001
+                dt = None
+            if dt and dt.get("custom") and any(f.get("fieldname") == op.fieldname for f in (dt.get("fields") or [])):
+                before = {"fields": [dict(f) for f in dt["fields"]]}
+                fields = [dict(f) for f in dt["fields"]]
+                for f in fields:
+                    if f.get("fieldname") == op.fieldname:
+                        f[op.property] = property_value(op)
+                self.erp.update("DocType", op.doctype, {"fields": fields})
+                step["updated"].append(["DocType", op.doctype, before])
+                step["note"] = "changed the field on the custom DocType itself"
+                return
         filters = [["doc_type", "=", op.doctype], ["property", "=", op.property]]
         filters.append(["field_name", "=", op.fieldname] if op.fieldname else ["doctype_or_field", "=", "DocType"])
         found = self.erp.list_docs("Property Setter", fields=["name", "value"], filters=filters, limit=1)
