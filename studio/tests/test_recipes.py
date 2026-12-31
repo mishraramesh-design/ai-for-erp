@@ -352,3 +352,14 @@ def test_query_report_sql_guard_and_payload():
     op = OpAdapter.validate_python({"op": "create_query_report", "name": "Test Q", "doctype": "Sales Invoice", "query": good + ";", "roles": ["Accounts Manager"]})
     p = query_report_payload(op)
     assert p["report_type"] == "Query Report" and not p["query"].endswith(";") and p["roles"] == [{"role": "Accounts Manager"}]
+
+
+def test_query_report_filters_payload_and_validation():
+    from studio.compiler import query_report_payload
+    from studio.spec import OpAdapter
+    op = OpAdapter.validate_python({"op": "create_query_report", "name": "What If", "doctype": "Sales Invoice",
+        "filters": [{"fieldname": "delay_days", "label": "Delay (days)", "fieldtype": "Int", "default": "0"}],
+        "query": 'SELECT name AS "Invoice:Link/Sales Invoice:140" FROM `tabSales Invoice` WHERE DATEDIFF(CURDATE(), due_date) > %(delay_days)s'})
+    p = query_report_payload(op)
+    assert p["filters"][0]["fieldname"] == "delay_days" and p["filters"][0]["mandatory"] == 0
+    assert codes([op.model_dump()]) == [] or "report_filter_unused" not in codes([op.model_dump()])

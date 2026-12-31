@@ -200,6 +200,8 @@ def report_payload(op) -> dict:
 def query_report_payload(op) -> dict:
     return {"doctype": "Report", "name": op.name, "report_name": op.name, "ref_doctype": op.doctype,
             "report_type": "Query Report", "is_standard": "No", "query": op.query.strip().rstrip(";").strip(),
+            "filters": [{"fieldname": f.fieldname, "label": f.label, "fieldtype": f.fieldtype, "options": f.options or None,
+                         "default": f.default or None, "mandatory": 1 if f.reqd else 0} for f in op.filters],
             "roles": [{"role": r} for r in op.roles]}
 
 

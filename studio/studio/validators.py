@@ -817,6 +817,13 @@ def _check_record(op, ctx, snap, add, i) -> None:
         for r in op.roles:
             if not ctx.role_exists(r):
                 add("error", "role_missing", f'Role "{r}" does not exist.' + _close(r, snap.roles()), i)
+        for f in op.filters:
+            if f.fieldtype == "Link" and not f.options:
+                add("error", "report_filter_link", f'Filter "{f.fieldname}" is a Link and needs the DocType in options.', i)
+            if not re.match(r"^[a-z][a-z0-9_]{1,40}$", f.fieldname):
+                add("error", "report_filter_name", f'Filter name "{f.fieldname}" must be lower case letters, digits and underscores.', i)
+            if f"%({f.fieldname})s" not in op.query:
+                add("warning", "report_filter_unused", f'Filter "{f.fieldname}" is not used in the query as %({f.fieldname})s.', i)
         add("warning", "custom_dev", "A SQL query report is custom development under the RFP; it is read only and is listed in the workbook as script plus configuration.", i)
     elif t == "create_number_card":
         if ctx.doctype_exists(op.doctype) and ctx.is_child(op.doctype):
