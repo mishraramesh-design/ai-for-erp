@@ -322,3 +322,12 @@ def test_demo_data_sets_are_valid_ops_and_ordered():
         m = re.search(r"\[\[studio-ops\]\](.*)\[\[/studio-ops\]\]", text_for(s))
         for o in normalize_ops(json.loads(m.group(1))):
             assert OpAdapter.validate_python(o).op == "seed_records" and o["key_field"]
+
+
+def test_track_changes_doctype_level_property():
+    from studio.compiler import property_setter_payload
+    from studio.spec import OpAdapter
+    op = {"op": "set_property", "doctype": "Supplier", "property": "track_changes", "value": True}
+    assert codes([op]) == []
+    p = property_setter_payload(OpAdapter.validate_python(op))
+    assert p["doctype_or_field"] == "DocType" and p["property"] == "track_changes" and p["value"] == "1" and p["property_type"] == "Check"
