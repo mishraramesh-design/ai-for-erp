@@ -14,6 +14,7 @@ from .applier import PM
 from .compiler import client_script_payload, record_payload, script_name, server_script_payload
 from .spec import RECORD_OPS
 from .erp import ErpError
+from .compiler import property_value
 from .validators import PROPERTY_TYPES, _norm_check_value
 
 
@@ -98,7 +99,7 @@ def verify_changeset(cs, erp) -> list[Check]:
                 else:
                     ps = erp.list_docs("Property Setter", fields=["value"], filters=[["doc_type", "=", op.doctype], ["property", "=", op.property],
                                                                                        ["doctype_or_field", "=", "DocType"]], limit=1)
-                    add(i, f"{op.doctype}.{op.property} property setter present", bool(ps) and str(ps[0]["value"]) == str(op.value))
+                    add(i, f"{op.doctype}.{op.property} property setter present", bool(ps) and str(ps[0]["value"]) == property_value(op))
             elif t in ("add_client_script", "add_server_validation"):
                 dt = "Client Script" if t == "add_client_script" else "Server Script"
                 payload = client_script_payload(op) if t == "add_client_script" else server_script_payload(op)
