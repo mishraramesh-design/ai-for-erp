@@ -363,3 +363,10 @@ def test_query_report_filters_payload_and_validation():
     p = query_report_payload(op)
     assert p["filters"][0]["fieldname"] == "delay_days" and p["filters"][0]["mandatory"] == 0
     assert codes([op.model_dump()]) == [] or "report_filter_unused" not in codes([op.model_dump()])
+
+
+def test_query_report_with_filters_passes_full_validation():
+    ops = [{"op": "create_query_report", "name": "What If Cash", "doctype": "Supplier",
+            "filters": [{"fieldname": "delay_days", "label": "Delay", "fieldtype": "Int", "default": "0"}],
+            "query": 'SELECT name AS "Entry:Link/Payment Entry:140" FROM `tabSupplier` WHERE docstatus = 0 AND %(delay_days)s >= 0'}]
+    assert codes(ops) == []

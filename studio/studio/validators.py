@@ -769,7 +769,7 @@ def _check_record(op, ctx, snap, add, i) -> None:
             return False
         return bool(field)
 
-    for f in getattr(op, "filters", []):
+    for f in ([] if t == "create_query_report" else getattr(op, "filters", [])):
         need(f.field, "Filter field")
     if t == "create_notification":
         if not op.recipients:
