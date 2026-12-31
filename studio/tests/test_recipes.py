@@ -339,3 +339,16 @@ def test_verify_doctype_level_check_property_accepts_true():
     for v in (True, 1, "1"):
         op = OpAdapter.validate_python({"op": "set_property", "doctype": "Supplier", "property": "track_changes", "value": v})
         assert property_value(op) == "1"
+
+
+def test_query_report_sql_guard_and_payload():
+    from studio.validators import check_report_sql
+    from studio.compiler import query_report_payload
+    from studio.spec import OpAdapter
+    good = 'SELECT `tabSales Invoice`.name AS "Invoice:Link/Sales Invoice:140", SUM(grand_total) AS "Total:Currency:120" FROM `tabSales Invoice` WHERE docstatus = 1 GROUP BY name'
+    assert check_report_sql(good) == []
+    for bad in ("DELETE FROM `tabSales Invoice`", "SELECT 1; DROP TABLE x", "SELECT name FROM `tabUser`", "SELECT sleep(5)", "SELECT 1 -- x", "UPDATE x SET a=1"):
+        assert check_report_sql(bad), bad
+    op = OpAdapter.validate_python({"op": "create_query_report", "name": "Test Q", "doctype": "Sales Invoice", "query": good + ";", "roles": ["Accounts Manager"]})
+    p = query_report_payload(op)
+    assert p["report_type"] == "Query Report" and not p["query"].endswith(";") and p["roles"] == [{"role": "Accounts Manager"}]

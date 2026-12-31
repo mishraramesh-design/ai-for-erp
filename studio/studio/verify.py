@@ -308,6 +308,9 @@ def _record_checks(op, d, add, i) -> None:
             cols = []
         add(i, "report columns stored", cols == list(op.columns), f"found {cols}")
         add(i, "report is a Report Builder report", d.get("report_type") == "Report Builder")
+    elif t == "create_query_report":
+        add(i, "report is a Query Report", d.get("report_type") == "Query Report", f"found {d.get('report_type')}")
+        add(i, "stored query matches", (d.get("query") or "").strip().rstrip(";").strip() == op.query.strip().rstrip(";").strip())
     elif t == "create_number_card":
         add(i, "card reads the right DocType", d.get("document_type") == op.doctype, f"found {d.get('document_type')}")
         add(i, f"card function is {op.function}", d.get("function") == op.function, f"found {d.get('function')}")

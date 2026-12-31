@@ -46,6 +46,29 @@ SETTING_RANGES = {("System Settings", "allow_consecutive_login_attempts"): (1, 5
 SETTING_FIELD_TYPES = {"Data", "Int", "Float", "Currency", "Percent", "Check", "Select", "Link", "Small Text",
                        "Text", "Date", "Duration", "Code"}
 
+REPORT_SQL_FORBIDDEN = re.compile(
+    r"\b(insert|update|delete|drop|alter|create|truncate|grant|revoke|replace|call|handler|load_file|outfile|dumpfile|sleep|benchmark|"
+    r"information_schema|mysql|performance_schema|lock|unlock|set|use|into)\b|--|/\*|#", re.I)
+REPORT_SQL_FORBIDDEN_TABLES = re.compile(r"`?tab(User|Sessions|Session Default|Access Log|OAuth[A-Za-z ]*|Email Account|Email Domain|API Key|Social Login Key)`?|__Auth|__global_search", re.I)
+
+
+def check_report_sql(query: str) -> list[str]:
+    q = (query or "").strip().rstrip(";").strip()
+    out = []
+    if not re.match(r"^(select|with)\b", q, re.I):
+        out.append("The query must start with SELECT (or WITH ... SELECT).")
+    if ";" in q:
+        out.append("Only one statement is allowed (no semicolons).")
+    m = REPORT_SQL_FORBIDDEN.search(q)
+    if m:
+        out.append(f'The query may only read data; "{m.group(0)}" is not allowed.')
+    if REPORT_SQL_FORBIDDEN_TABLES.search(q):
+        out.append("The query may not read user, session, key or credential tables.")
+    if q.count("(") != q.count(")"):
+        out.append("Unbalanced parentheses.")
+    return out
+
+
 SYSTEM_DOCTYPES_NO_NOTIFY = {"Notification", "Notification Log", "Email Queue", "Communication", "Error Log", "Version", "Comment",
                              "Activity Log", "Server Script", "Client Script", "Workflow", "DocType", "Custom Field", "Property Setter", "Scheduled Job Log"}
 FORBIDDEN_PY_NAMES = {"exec", "eval", "compile", "open", "__import__", "globals", "locals", "vars", "getattr",
@@ -68,7 +91,7 @@ STANDARD_DOC_METHODS = {
 }
 PHASE = {"create_role": 0, "create_doctype": 1, "add_custom_field": 2, "set_property": 3, "add_client_script": 4,
          "add_server_validation": 4, "create_workflow": 5, "set_setting": 5, "add_permission": 6,
-         "create_notification": 7, "create_report": 7, "create_number_card": 7, "create_dashboard_chart": 7,
+         "create_notification": 7, "create_report": 7, "create_query_report": 7, "create_number_card": 7, "create_dashboard_chart": 7,
          "create_dashboard": 8, "create_html_block": 7, "create_web_page": 7, "create_workspace": 9, "create_web_form": 7, "create_print_format": 7, "seed_records": 8, "create_scheduled_job": 7}
 
 
@@ -606,7 +629,7 @@ def _check_seed(op, ctx, snap, add, i) -> None:
 
 def _check_record(op, ctx, snap, add, i) -> None:
     t = op.op
-    label = {"create_notification": "Notification", "create_report": "Report", "create_number_card": "Number Card",
+    label = {"create_notification": "Notification", "create_report": "Report", "create_query_report": "Report", "create_number_card": "Number Card",
              "create_dashboard_chart": "Dashboard Chart", "create_dashboard": "Dashboard",
              "create_html_block": "Custom HTML Block", "create_workspace": "Workspace", "create_web_form": "Web Form",
              "create_web_page": "Web Page", "create_print_format": "Print Format", "create_scheduled_job": "Server Script"}[t]
@@ -786,6 +809,15 @@ def _check_record(op, ctx, snap, add, i) -> None:
         for r in op.roles:
             if not ctx.role_exists(r):
                 add("error", "role_missing", f'Role "{r}" does not exist.' + _close(r, snap.roles()), i)
+    elif t == "create_query_report":
+        for msg in check_report_sql(op.query):
+            add("error", "report_sql", msg, i)
+        if not ctx.doctype_exists(op.doctype):
+            add("error", "doctype_missing", f'DocType "{op.doctype}" does not exist.' + _close(op.doctype, snap.doctypes()), i)
+        for r in op.roles:
+            if not ctx.role_exists(r):
+                add("error", "role_missing", f'Role "{r}" does not exist.' + _close(r, snap.roles()), i)
+        add("warning", "custom_dev", "A SQL query report is custom development under the RFP; it is read only and is listed in the workbook as script plus configuration.", i)
     elif t == "create_number_card":
         if ctx.doctype_exists(op.doctype) and ctx.is_child(op.doctype):
             add("error", "card_child", f'"{op.doctype}" is a child table; a number card cannot be built on it. Use its parent DocType.', i)

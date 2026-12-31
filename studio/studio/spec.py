@@ -251,6 +251,15 @@ class CreateReport(_Op):
     roles: list[str] = Field(default_factory=list)  # empty = the DocType's own permissions decide
 
 
+class CreateQueryReport(_Op):
+    """A read-only SQL report (a Frappe Query Report): custom development, counted and listed as such."""
+    op: Literal["create_query_report"] = "create_query_report"
+    name: str
+    doctype: str   # reference DocType (permissions and the report's home)
+    query: str     # one SELECT (or WITH ... SELECT); columns aliased as "Label:Type/Options:Width", e.g. `tabSales Invoice`.name AS "Invoice:Link/Sales Invoice:140"
+    roles: list[str] = Field(default_factory=list)
+
+
 class CreateNumberCard(_Op):
     op: Literal["create_number_card"] = "create_number_card"
     label: str
@@ -374,7 +383,7 @@ class CreateWorkspace(_Op):
     roles: list[str] = Field(default_factory=list)        # empty = everyone with access to the linked data
 
 
-RECORD_OPS = {"create_web_page": "Web Page", "create_html_block": "Custom HTML Block", "create_workspace": "Workspace", "create_notification": "Notification", "create_report": "Report", "create_number_card": "Number Card",
+RECORD_OPS = {"create_web_page": "Web Page", "create_html_block": "Custom HTML Block", "create_workspace": "Workspace", "create_notification": "Notification", "create_report": "Report", "create_query_report": "Report", "create_number_card": "Number Card",
               "create_dashboard_chart": "Dashboard Chart", "create_dashboard": "Dashboard", "create_web_form": "Web Form",
               "create_print_format": "Print Format", "create_scheduled_job": "Server Script"}
 
@@ -382,7 +391,7 @@ RECORD_OPS = {"create_web_page": "Web Page", "create_html_block": "Custom HTML B
 Op = Annotated[
     Union[
         AddCustomField, SetProperty, AddClientScript, AddServerValidation, SetSetting,
-        CreateRole, AddPermission, CreateDocType, CreateWorkflow, CreateNotification, CreateReport,
+        CreateRole, AddPermission, CreateDocType, CreateWorkflow, CreateNotification, CreateReport, CreateQueryReport,
         CreateNumberCard, CreateDashboardChart, CreateDashboard, CreateHtmlBlock, CreateWebPage, CreateWorkspace, CreateWebForm, CreatePrintFormat, SeedRecords, CreateScheduledJob,
     ],
     Field(discriminator="op"),
@@ -393,7 +402,7 @@ RISK = {
     "add_custom_field": 0, "create_doctype": 0, "create_role": 0,
     "set_property": 1, "add_client_script": 1, "add_server_validation": 1, "set_setting": 1,
     "add_permission": 2, "create_workflow": 2,
-    "create_notification": 1, "create_report": 0, "create_number_card": 0, "create_dashboard_chart": 0, "create_dashboard": 0,
+    "create_notification": 1, "create_report": 0, "create_query_report": 1, "create_number_card": 0, "create_dashboard_chart": 0, "create_dashboard": 0,
     "create_html_block": 0, "create_web_page": 0, "create_workspace": 0, "create_web_form": 2,
     "create_print_format": 0, "seed_records": 1, "create_scheduled_job": 1,
 }
@@ -444,6 +453,8 @@ def describe(op) -> str:
         return f'Create {op.channel.lower()} notification "{op.name}" on {op.doctype} ({op.event})'
     if t == "create_report":
         return f'Create report "{op.name}" on {op.doctype} with {len(op.columns)} columns'
+    if t == "create_query_report":
+        return f'Create SQL query report "{op.name}" on {op.doctype} (custom development, read only)'
     if t == "create_number_card":
         return f'Create number card "{op.label}": {op.function}{" of " + op.field if op.field else ""} on {op.doctype}'
     if t == "create_dashboard_chart":
