@@ -460,3 +460,17 @@ def test_pocvideo_script_is_validated_and_stored(tmp_path):
     assert pv.status()["chapters"] == 1
     pv.reset_script()
     assert not pv.status()["script_custom"]
+
+
+def test_set_property_on_custom_doctype_changes_the_field_itself(env):
+    erp, snap, pats, _ = env
+    erp._put("DocType", "Cash Thing", {"name": "Cash Thing", "module": "Custom", "custom": 1, "istable": 0, "issingle": 0,
+             "fields": [{"fieldname": "category", "fieldtype": "Select", "options": "A\nB"}]})
+    snap.invalidate()
+    cs = mk([{"op": "set_property", "doctype": "Cash Thing", "fieldname": "category", "property": "options", "value": "A\nB\nC"}])
+    ok, steps, err = Applier(erp, snap).apply(cs)
+    assert ok, err
+    assert erp.get_doc("DocType", "Cash Thing")["fields"][0]["options"] == "A\nB\nC"
+    cs.steps = steps
+    assert Applier(erp, snap).undo(cs) == []
+    assert erp.get_doc("DocType", "Cash Thing")["fields"][0]["options"] == "A\nB"

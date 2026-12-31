@@ -822,6 +822,9 @@ def _check_record(op, ctx, snap, add, i) -> None:
                 add("error", "report_filter_link", f'Filter "{f.fieldname}" is a Link and needs the DocType in options.', i)
             if not re.match(r"^[a-z][a-z0-9_]{1,40}$", f.fieldname):
                 add("error", "report_filter_name", f'Filter name "{f.fieldname}" must be lower case letters, digits and underscores.', i)
+            if f"%({f.fieldname})s" in op.query and not f.reqd and not f.default:
+                add("error", "report_filter_optional", f'Filter "{f.fieldname}" is used in the query but is neither mandatory nor given a default; when it is left empty the report fails with a KeyError. '
+                    'Make it mandatory with a default such as ALL and compare with (%({0})s = \'ALL\' OR column = %({0})s).'.format(f.fieldname), i)
             if f"%({f.fieldname})s" not in op.query:
                 add("warning", "report_filter_unused", f'Filter "{f.fieldname}" is not used in the query as %({f.fieldname})s.', i)
         add("warning", "custom_dev", "A SQL query report is custom development under the RFP; it is read only and is listed in the workbook as script plus configuration.", i)

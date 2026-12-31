@@ -370,3 +370,21 @@ def test_query_report_with_filters_passes_full_validation():
             "filters": [{"fieldname": "delay_days", "label": "Delay", "fieldtype": "Int", "default": "0"}],
             "query": 'SELECT name AS "Entry:Link/Payment Entry:140" FROM `tabSupplier` WHERE docstatus = 0 AND %(delay_days)s >= 0'}]
     assert codes(ops) == []
+
+
+def test_query_report_optional_filter_without_default_is_refused():
+    ops = [{"op": "create_query_report", "name": "Optional Filter", "doctype": "Supplier",
+            "filters": [{"fieldname": "supplier_id", "label": "Supplier", "fieldtype": "Data"}],
+            "query": 'SELECT name AS "Supplier:Link/Supplier:140" FROM `tabSupplier` WHERE name = %(supplier_id)s'}]
+    assert "report_filter_optional" in codes(ops)
+    ops[0]["filters"][0]["default"] = "ALL"
+    assert "report_filter_optional" not in codes(ops)
+
+
+def test_percent_is_not_a_report_filter_type():
+    from pydantic import ValidationError
+    from studio.spec import OpAdapter
+    import pytest
+    with pytest.raises(ValidationError):
+        OpAdapter.validate_python({"op": "create_query_report", "name": "P", "doctype": "Supplier",
+                                   "filters": [{"fieldname": "pct", "label": "P", "fieldtype": "Percent"}], "query": "SELECT 1"})

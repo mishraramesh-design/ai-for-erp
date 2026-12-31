@@ -162,7 +162,13 @@ class RequirementStore:
     def import_text(self, text: str, module: str, source: str = "upload") -> dict:
         """Free-text functional requirements (a Word file, a pasted list): one requirement per meaningful line."""
         lines = [re.sub(r"^\s*(?:[-*\u2022]|\d+[.)])\s*", "", ln).strip() for ln in (text or "").splitlines()]
-        lines = [ln for ln in lines if len(ln) >= 15]
+        merged: list = []
+        for ln in lines:  # an operations block on its own line belongs to the requirement written just before it
+            if ln.startswith("[[studio-ops]]") and merged:
+                merged[-1] = merged[-1] + " " + ln
+            else:
+                merged.append(ln)
+        lines = [ln for ln in merged if len(ln) >= 15]
         with self._lock:
             have = {(r.module, r.text) for r in self._items.values()}
             nxt = max([100000] + list(self._items)) + 1
