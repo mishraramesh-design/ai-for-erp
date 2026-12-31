@@ -614,6 +614,8 @@ def _check_seed(op, ctx, snap, add, i) -> None:
                 if v not in (0, 1, 2) or (v == 2 and not (getattr(op, "update_existing", False) and getattr(op, "key_field", "") == "name")):
                     add("error", "seed_docstatus", f"Record {n}: docstatus must be 0 (draft) or 1 (submitted); 2 (cancel) only with update_existing and key_field name.", i)
                 continue  # ERPNext assigns both; a wrong series string must not fail the whole plan
+            if f is None and k in ctx.planned_fields.get(op.doctype, set()):
+                continue  # a field added earlier in this same change set
             if f is None:
                 add("error", "seed_field", f'Record {n}: "{k}" is not a field of {op.doctype}.', i)
             elif f.get("fieldtype") == "Link" and f.get("options") and isinstance(v, str) and v and f["options"] not in ctx.planned_doctypes \

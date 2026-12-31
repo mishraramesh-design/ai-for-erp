@@ -208,6 +208,17 @@ class Applier:
                 step["updated"].append(["DocType", op.doctype, before])
                 step["note"] = "changed the field on the custom DocType itself"
                 return
+        # A Custom Field (added to a standard DocType) also ignores a Property Setter for some properties (e.g. unique): change it directly.
+        if op.fieldname:
+            try:
+                cf = self.erp.get_doc("Custom Field", f"{op.doctype}-{op.fieldname}")
+            except Exception:  # noqa: BLE001
+                cf = None
+            if cf and op.property in cf:
+                self.erp.update("Custom Field", cf["name"], {op.property: property_value(op)})
+                step["updated"].append(["Custom Field", cf["name"], {op.property: cf.get(op.property)}])
+                step["note"] = "changed the Custom Field itself"
+                return
         filters = [["doc_type", "=", op.doctype], ["property", "=", op.property]]
         filters.append(["field_name", "=", op.fieldname] if op.fieldname else ["doctype_or_field", "=", "DocType"])
         found = self.erp.list_docs("Property Setter", fields=["name", "value"], filters=filters, limit=1)

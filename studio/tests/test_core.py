@@ -474,3 +474,16 @@ def test_set_property_on_custom_doctype_changes_the_field_itself(env):
     cs.steps = steps
     assert Applier(erp, snap).undo(cs) == []
     assert erp.get_doc("DocType", "Cash Thing")["fields"][0]["options"] == "A\nB"
+
+
+def test_set_property_on_a_custom_field_changes_the_custom_field_itself(env):
+    erp, snap, pats, _ = env
+    erp._put("Custom Field", "Supplier-custom_pan", {"name": "Supplier-custom_pan", "dt": "Supplier", "fieldname": "custom_pan", "unique": 0})
+    snap.invalidate()
+    cs = mk([{"op": "set_property", "doctype": "Supplier", "fieldname": "custom_pan", "property": "unique", "value": 1}])
+    ok, steps, err = Applier(erp, snap).apply(cs)
+    assert ok, err
+    assert erp.get_doc("Custom Field", "Supplier-custom_pan")["unique"] in (1, "1")
+    cs.steps = steps
+    assert Applier(erp, snap).undo(cs) == []
+    assert erp.get_doc("Custom Field", "Supplier-custom_pan")["unique"] == 0
