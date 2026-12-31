@@ -251,11 +251,21 @@ class CreateReport(_Op):
     roles: list[str] = Field(default_factory=list)  # empty = the DocType's own permissions decide
 
 
+class QueryReportFilter(_Op):
+    fieldname: str   # used in the query as %(fieldname)s
+    label: str
+    fieldtype: Literal["Data", "Int", "Float", "Currency", "Percent", "Date", "Link", "Select", "Check"] = "Data"
+    options: str = ""      # Link: the DocType; Select: options separated by newlines
+    default: str = ""
+    reqd: bool = False
+
+
 class CreateQueryReport(_Op):
     """A read-only SQL report (a Frappe Query Report): custom development, counted and listed as such."""
     op: Literal["create_query_report"] = "create_query_report"
     name: str
     doctype: str   # reference DocType (permissions and the report's home)
+    filters: list[QueryReportFilter] = Field(default_factory=list)
     query: str     # one SELECT (or WITH ... SELECT); columns aliased as "Label:Type/Options:Width", e.g. `tabSales Invoice`.name AS "Invoice:Link/Sales Invoice:140"
     roles: list[str] = Field(default_factory=list)
 
