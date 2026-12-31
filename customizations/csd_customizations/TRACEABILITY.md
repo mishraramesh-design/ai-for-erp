@@ -2454,6 +2454,10 @@ CSV
 - Requirement 100403: [{"op":"add_server_validation","doctype":"MSTC Statement","event":"before_save","name":"MSTC Statement - pull demanded quantities from the depot demands","script":"if doc.get(\"depot\") and doc.get(\"period_from\") and doc.get(\"period_to\"
   - Add server script "MSTC Statement - pull demanded quantities from the depot demands" on MSTC Statement (before save)
 
+## Website authorised-use banner  (`01MA8X714BMPHE5W2GP1R0FSAN`, risk high)
+- Requirement 100396: [{"op":"set_setting","doctype":"Website Settings","field":"banner_html","value":"<div style='background:#fff3cd;color:#664d03;padding:6px 12px;font-size:12px;text-align:center'>Authorised use only. This is the Canteen Stores Department ERP.
+  - Set Website Settings › banner_html = <div style='background:#fff3cd;color:#664d03;padding:6px 12px;font-size:12px;text-align:center'>Authorised use only. This is the Canteen Stores Department ERP. Activity is logged and monitored.</div>
+
 ## Explicit operations for 100411  (`01MA8XH602Q9F7702YAS1FZ0K2`, risk medium)
 - Requirement 100411: [[studio-ops]][{"op":"add_server_validation","doctype":"MSTC Statement","event":"before_save","name":"MSTC Statement - pull demanded quantities from the depot demands","script":"if doc.get(\"depot\") and doc.get(\"period_from\") and doc.get
   - Add server script "MSTC Statement - pull demanded quantities from the depot demands" on MSTC Statement (before save)
@@ -2733,4 +2737,818 @@ CSV
 ## Explicit operations for 100475  (`01MB0GVF23BGYRBDSW1BSSNSMA`, risk medium)
 - Requirement 100475: Fix the My demands table position on the URC demand form: it landed in the navbar and overlapped the form. Put it at the end of the page content. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":
   - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100476  (`01MB0P9KJBE1WQSRXPPVZV2SD3`, risk medium)
+- Requirement 100476: Fix URC portal forms Not Permitted: Link and Table fields on the demand, credit request and invoice payment web forms had empty options, unlike the loan form that works. Set options to the linked DocType. [[studio-ops]][{"op":"seed_records"
+  - Insert 3 starter record(s) into Web Form
+
+## Explicit operations for 100477  (`01MB0P9NKVX2S0YACZBBRF4H9Z`, risk medium)
+- Requirement 100477: Fix URC portal forms: Select fields had empty option lists (Request Type, Demand Cycle, Payment Mode), so required dropdowns could not be filled. Set the options from the DocTypes. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","k
+  - Insert 2 starter record(s) into Web Form
+
+## Explicit operations for 100478  (`01MB0P9QMPN7M93SQRE0XY0217`, risk medium)
+- Requirement 100478: Fix URC demand form Items grid: item code, warehouse and unit columns are empty autocompletes because the web form only lists records the user owns. A small form script fills the lists with the Item, Warehouse and UOM records the user may a
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100479  (`01MB0P9SQ2WNP2RNABP6BN9TGN`, risk medium)
+- Requirement 100479: Fix URC demand form Items grid script: run immediately instead of waiting for a page-ready event that has already fired. No permission change. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":tru
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100480  (`01MB0P9VRVNBXWHCYFAYJ7F9J5`, risk medium)
+- Requirement 100480: Fix portal grid: the mobile theme gives every input a 44px minimum height, which turned the row checkbox into a tall pill that overlapped the Add Row button. Web form CSS resets checkbox height. Cosmetic only. [[studio-ops]][{"op":"seed_rec
+  - Insert 3 starter record(s) into Web Form
+
+## Explicit operations for 100481  (`01MB0P9XWV03HG072FKCTRDDT1`, risk medium)
+- Requirement 100481: URC demand form: use the URC custom field instead of the standard Customer field (ERPNext blanks that one). [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":true,"records":[{"name":"scm-provision
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100482  (`01MB0P9ZZ8QHDYHMBNCQWGXK0C`, risk medium)
+- Requirement 100482: URC demand form list is empty although the demand exists: the website permission hook of Material Request hides it. Use the simple owner check for this form (each URC sees the demands it created). [[studio-ops]][{"op":"seed_records","doctyp
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100483  (`01MB0PA214ATQRW1AYT62QQ1C0`, risk medium)
+- Requirement 100483: Show saved demands on the URC demand list page. The standard portal list only shows submitted documents, so add a My demands table (draft and submitted) to the list page of the web form scm-provisional-demand. [[studio-ops]][{"op":"seed_rec
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100484  (`01MB0PA43S7G656SK3GN2G51DM`, risk medium)
+- Requirement 100484: Show the My demands table on the URC demand form page as well, because the web form client script does not run on the list page. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":true,"records":[{
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100485  (`01MB0PA676FPQS1KZQA62R6T1Z`, risk medium)
+- Requirement 100485: Fix the My demands table position on the URC demand form: it landed in the navbar and overlapped the form. Put it at the end of the page content. [[studio-ops]][{"op":"seed_records","doctype":"Web Form","key_field":"name","update_existing":
+  - Insert 1 starter record(s) into Web Form
+
+## Explicit operations for 100487  (`01MB2KVMNF9ZXJF23DYS51QHAA`, risk medium)
+- Requirement 100487: Post the owner-approved depreciation for asset ACC-ASS-2026-00001 for 31 May 2026 to 30 Nov 2026 (April stays closed and unposted). [[studio-ops]][{"op":"seed_records","doctype":"Journal Entry","key_field":"user_remark","update_existing":fa
+  - Insert 7 starter record(s) into Journal Entry
+
+## Explicit operations for 100489  (`01MB3ANPZX4VY375ZKE0137AKN`, risk medium)
+- Requirement 100489: Cancel the manual depreciation journal ACC-JV-2026-00009 (Rs 60,000, 30 Nov 2026) that overlaps the seven posted asset journals. Owner decision 30 Dec 2026. [[studio-ops]][{"op":"seed_records","doctype":"Journal Entry","key_field":"name","u
+  - Insert 1 starter record(s) into Journal Entry
+
+## Explicit operations for 100491  (`01MB3AY1VXGFS692MP3MNDDK15`, risk medium)
+- Requirement 100491: PoC dummy data: Item groups (7 groups of the canteen range). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Item Group","key_field":"item_group_name","update_existing":false,"records":[{"item_group_name":"Liquor",
+  - Insert 7 starter record(s) into Item Group
+
+## Explicit operations for 100492  (`01MB3AY4V45H6M8VNWSF0YA5JP`, risk medium)
+- Requirement 100492: PoC dummy data: Items (30 fictional canteen items). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Item","key_field":"item_code","update_existing":false,"records":[{"item_code":"CSD-001","item_name":"Basmati Rice 
+  - Insert 30 starter record(s) into Item
+
+## Explicit operations for 100493  (`01MB3AYARB1X9ATYGMKP8XGGXP`, risk medium)
+- Requirement 100493: PoC dummy data: Depots (warehouses) (6 fictional depots). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Warehouse","key_field":"warehouse_name","update_existing":false,"records":[{"warehouse_name":"Depot Delhi","
+  - Insert 6 starter record(s) into Warehouse
+
+## Explicit operations for 100497  (`01MB3D3RSFN4YTEAGSD6FEMMSB`, risk medium)
+- Requirement 100497: PoC dummy data: Item groups (7 groups of the canteen range). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Item Group","key_field":"item_group_name","update_existing":false,"records":[{"item_group_name":"Liquor",
+  - Insert 7 starter record(s) into Item Group
+
+## Explicit operations for 100498  (`01MB3D3VRJ54H1CADY2HBZS5EF`, risk medium)
+- Requirement 100498: PoC dummy data: Items (30 fictional canteen items). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Item","key_field":"item_code","update_existing":false,"records":[{"item_code":"CSD-001","item_name":"Basmati Rice 
+  - Insert 30 starter record(s) into Item
+
+## Explicit operations for 100499  (`01MB3D3YRVMTYERDP9KAT7NXK5`, risk medium)
+- Requirement 100499: PoC dummy data: Depots (warehouses) (6 fictional depots). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Warehouse","key_field":"warehouse_name","update_existing":false,"records":[{"warehouse_name":"Depot Delhi","
+  - Insert 6 starter record(s) into Warehouse
+
+## Explicit operations for 100502  (`01MB3E31ZKSM7QSY2GCB21A31T`, risk medium)
+- Requirement 100502: PoC dummy data check: one supplier (fictional), tax id alphanumeric. [[studio-ops]][{"op":"seed_records","doctype":"Supplier","key_field":"supplier_name","update_existing":false,"records":[{"supplier_name":"Alpha Foods Pvt Ltd","supplier_gr
+  - Insert 1 starter record(s) into Supplier
+
+## Explicit operations for 100503  (`01MB3E39EGARJR9SWK1K08AY6P`, risk medium)
+- Requirement 100503: PoC dummy data check: one URC customer (fictional). [[studio-ops]][{"op":"seed_records","doctype":"Customer","key_field":"customer_name","update_existing":false,"records":[{"customer_name":"Northern Command URC","customer_group":"Government
+  - Insert 1 starter record(s) into Customer
+
+## Explicit operations for 100504  (`01MB3E3GSKC30HY8R79CBKK5KP`, risk medium)
+- Requirement 100504: PoC dummy data check: one purchase order (fictional). [[studio-ops]][{"op":"seed_records","doctype":"Purchase Order","key_field":"title","update_existing":false,"records":[{"title":"PoC dummy PO 01","supplier":"DEMO Supplier Beta Foods Ltd"
+  - Insert 1 starter record(s) into Purchase Order
+
+## Explicit operations for 100505  (`01MB3EWD18346GP9492F9N4B0N`, risk medium)
+- Requirement 100505: PoC dummy data: Item groups (7 groups of the canteen range). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Item Group","key_field":"item_group_name","update_existing":false,"records":[{"item_group_name":"Liquor",
+  - Insert 7 starter record(s) into Item Group
+
+## Explicit operations for 100506  (`01MB3EWG015YR6AFY0FZTY123E`, risk medium)
+- Requirement 100506: PoC dummy data: Items (30 fictional canteen items). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Item","key_field":"item_code","update_existing":false,"records":[{"item_code":"CSD-001","item_name":"Basmati Rice 
+  - Insert 30 starter record(s) into Item
+
+## Explicit operations for 100507  (`01MB3EWK06BGV2F5SHEA2D7GRR`, risk medium)
+- Requirement 100507: PoC dummy data: Depots (warehouses) (6 fictional depots). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Warehouse","key_field":"warehouse_name","update_existing":false,"records":[{"warehouse_name":"Depot Delhi","
+  - Insert 6 starter record(s) into Warehouse
+
+## Explicit operations for 100508  (`01MB3EWNZ94VJB8F6ZMQFKC40R`, risk medium)
+- Requirement 100508: PoC dummy data: Suppliers (12 fictional suppliers). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Supplier","key_field":"supplier_name","update_existing":false,"records":[{"supplier_name":"Alpha Foods Pvt Ltd","s
+  - Insert 12 starter record(s) into Supplier
+
+## Explicit operations for 100509  (`01MB3EWVVW42NRJD87Y4RRJRAX`, risk medium)
+- Requirement 100509: PoC dummy data: URC customers (10 fictional Unit Run Canteens). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Customer","key_field":"customer_name","update_existing":false,"records":[{"customer_name":"Grant Plast
+  - Insert 10 starter record(s) into Customer
+
+## Explicit operations for 100510  (`01MB3EWYTRNQRE105EKQMZ5TS7`, risk medium)
+- Requirement 100510: PoC dummy data: Purchase orders (12 submitted orders over the year, for supply chain, budget and three-way-match demos). All records are fictional. [[studio-ops]][{"op":"seed_records","doctype":"Purchase Order","key_field":"title","update_e
+  - Insert 12 starter record(s) into Purchase Order
+
+## Explicit operations for 100511  (`01MB3F2VJA2JFXTYKMQ5X34GYB`, risk medium)
+- Requirement 100511: One-time data repair, owner approved 30 Dec 2026 18:03: link the seven posted depreciation journals to the rows of asset schedule ACC-ADS-2026-00001 and set the asset value after depreciation, as ERPNext does after posting. Idempotent. [[st
+  - Create hourly scheduled job "Asset 00001 depreciation link repair"
+
+## Explicit operations for 100513  (`01MB3S5SSDHQP85HMZDTRM36T6`, risk medium)
+- Requirement 100513: [[studio-ops]][{"op":"seed_records","doctype":"Account","key_field":"account_name","records":[{"account_name":"Payroll Payable","parent_account":"Current Liabilities - A","company":"AI-Test","account_type":"Payable"},{"account_name":"Statut
+  - Insert 2 starter record(s) into Account
+  - Insert 1 starter record(s) into Company
+  - Insert 4 starter record(s) into Salary Component
+
+## Explicit operations for 100517  (`01MB3S8F63BPY8JN50WZV9G0V6`, risk medium)
+- Requirement 100517: [[studio-ops]][{"op":"set_setting","doctype":"HR Settings","field":"emp_created_by","value":"Full Name"}][[/studio-ops]]
+  - Set HR Settings › emp_created_by = Full Name
+
+## Explicit operations for 100523  (`01MB3SEB81GBNAJ9CZAN01NCX1`, risk medium)
+- Requirement 100523: [[studio-ops]][{"op":"seed_records","doctype":"Salary Component","key_field":"salary_component","update_existing":true,"records":[{"salary_component":"Basic Pay","depends_on_payment_days":0},{"salary_component":"House Rent Allowance","depen
+  - Insert 4 starter record(s) into Salary Component
+
+## Explicit operations for 100521  (`01MB3SG435F289Y4X8QGSXXH1E`, risk medium)
+- Requirement 100521: [[studio-ops]][{"op":"seed_records","doctype":"Employee","key_field":"employee_number","records":[{"employee_number":"CSD-EMP-001","first_name":"Rakesh","last_name":"Sharma","gender":"Male","date_of_birth":"1980-05-12","date_of_joining":"20
+  - Insert 5 starter record(s) into Employee
+  - Insert 1 starter record(s) into Salary Structure
+
+## Explicit operations for 100525  (`01MB3SJ3XRACKXW42853RKXC0Q`, risk medium)
+- Requirement 100525: [[studio-ops]][{"op":"seed_records","doctype":"Salary Structure Assignment","key_field":"employee","records":[{"employee":"Rakesh Sharma","salary_structure":"CSD Standard Pay","from_date":"2026-04-01","company":"AI-Test","currency":"INR","b
+  - Insert 5 starter record(s) into Salary Structure Assignment
+
+## Explicit operations for 100527  (`01MB3SM4SJH35ZW54EBN34W666`, risk low)
+- Requirement 100527: [[studio-ops]][{"op":"create_workspace","title":"HR and Payroll Home","module":"HR","roles":["HR Manager","Accounts Manager","System Manager"],"shortcuts":[{"label":"Employees","doctype":"Employee","view":"List"},{"label":"Salary Structures
+  - Create workspace "HR and Payroll Home" with 0 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)
+
+## Explicit operations for 100531  (`01MB3STJJSF81T6PZH75S3RKHR`, risk medium)
+- Requirement 100531: [[studio-ops]][{"op":"seed_records","doctype":"Holiday List","key_field":"holiday_list_name","records":[{"holiday_list_name":"CSD Holidays 2026","from_date":"2026-01-01","to_date":"2026-12-31","weekly_off":"Sunday","holidays":[{"holiday_dat
+  - Insert 1 starter record(s) into Holiday List
+
+## Explicit operations for 100533  (`01MB3STXFPE48JPAX9PATZK9PC`, risk medium)
+- Requirement 100533: [[studio-ops]][{"op":"seed_records","doctype":"Company","key_field":"name","update_existing":true,"records":[{"name":"AI-Test","default_holiday_list":"CSD Holidays 2026"}]}][[/studio-ops]]
+  - Insert 1 starter record(s) into Company
+
+## Explicit operations for 100537  (`01MB3TCS7B03Y186WGDNSNG8YN`, risk low)
+- Requirement 100537: [[studio-ops]][{"op":"create_number_card","label":"Bank Guarantees in force","doctype":"Bank Guarantee","function":"Count","filters":[{"field":"docstatus","operator":"=","value":1}],"color":"#FF6B00"}][[/studio-ops]]
+  - Create number card "Bank Guarantees in force": Count on Bank Guarantee
+
+## Explicit operations for 100541  (`01MB3V6JX9X9BSM2HWW5RZMEAC`, risk low)
+- Requirement 100541: [[studio-ops]][{"op":"create_report","name":"SCM URC Demand Status","doctype":"Material Request","columns":["name","customer","transaction_date","schedule_date","workflow_state","status","set_warehouse"]},{"op":"create_report","name":"SCM P
+  - Create report "SCM URC Demand Status" on Material Request with 7 columns
+  - Create report "SCM PO Lead Time by Depot" on Purchase Order with 8 columns
+  - Create number card "SCM Open URC Demands": Count on Material Request
+  - Create number card "SCM Purchase Orders Issued": Count on Purchase Order
+  - Create number card "SCM Stock Receipts Approved": Count on Purchase Receipt
+  - Create number card "SCM Release Orders Issued": Count on Delivery Note
+  - Create bar chart "SCM POs by Supplier" on Purchase Order
+
+## Explicit operations for 100543  (`01MB3V96C8VTT1TDT2NWSB730Z`, risk low)
+- Requirement 100543: [[studio-ops]][{"op":"create_workspace","title":"Supply Chain MIS","module":"Buying","cards":["SCM Open URC Demands","SCM Purchase Orders Issued","SCM Stock Receipts Approved","SCM Release Orders Issued"],"charts":["SCM POs by Supplier"],"s
+  - Create workspace "Supply Chain MIS" with 4 number card(s), 1 chart(s) and 4 shortcut(s) and 1 live list(s)
+
+## Explicit operations for 100545  (`01MB3VD0TEW9BAJHAPZ6C3JYYV`, risk medium)
+- Requirement 100545: [[studio-ops]][{"op":"seed_records","doctype":"Item","key_field":"item_code","update_existing":true,"records":[{"item_code":"CSD-005","custom_is_qd":1},{"item_code":"CSD-003","custom_is_qd":1}]}][[/studio-ops]]
+  - Insert 2 starter record(s) into Item
+
+## Explicit operations for 100549  (`01MB3VM5E8JE039DWBDFKD5RPR`, risk low)
+- Requirement 100549: [[studio-ops]][{"op":"add_custom_field","doctype":"Item","fieldname":"custom_max_order_qty","label":"Maximum Order Quantity","fieldtype":"Float","insert_after":"min_order_qty","description":"Largest quantity CSD accepts on one order for thi
+  - Create DocType "Order Permit" in module Buying with 5 fields and 3 role permission(s)
+  - Add Float field "Maximum Order Quantity" (custom_max_order_qty) to Item after min_order_qty
+
+## Explicit operations for 100551  (`01MB3VNKVNRXZQZQC9EQW2TC6Y`, risk medium)
+- Requirement 100551: [[studio-ops]][{"op":"seed_records","doctype":"Order Permit","key_field":"permit_no","records":[{"purchase_order":"PUR-ORD-2026-00064","permit_no":"PERMIT-DUMMY-0001","valid_from":"2026-12-30","valid_to":"2027-03-31","remarks":"Order conver
+  - Insert 1 starter record(s) into Order Permit
+  - Insert 3 starter record(s) into Item
+
+## Explicit operations for 100553  (`01MB3WEHDQ6K9EVV3ZDVYVTZ8F`, risk high)
+- Requirement 100553: [[studio-ops]][{"op":"add_permission","doctype":"Payment Request","role":"Depot Manager","read":true,"write":true,"create":true,"report":true}][[/studio-ops]]
+  - Grant role "Depot Manager" on Payment Request (level 0): read, write, create, report
+
+## Explicit operations for 100559  (`01MB3X6RX0Z6DXY8PEZMZ5MF35`, risk high)
+- Requirement 100559: [[studio-ops]][{"op":"add_permission","doctype":"Sales Invoice","role":"Depot Manager","read":true,"report":true}][[/studio-ops]]
+  - Grant role "Depot Manager" on Sales Invoice (level 0): read, report
+
+## Explicit operations for 100573  (`01MB3XS4WWVMAWFW0QC53EQ231`, risk medium)
+- Requirement 100573: [[studio-ops]][{"op":"create_notification","name":"URC Payment Advice - Submitted - In-app acknowledgment","doctype":"URC Payment Advice","event":"Submit","channel":"System Notification","subject":"URC Payment Advice submitted: {{ doc.name 
+  - Create system notification notification "URC Payment Advice - Submitted - In-app acknowledgment" on URC Payment Advice (Submit)
+
+## Explicit operations for 100575  (`01MB3XSDXAKG22NCYDHPDHXVEC`, risk medium)
+- Requirement 100575: [[studio-ops]][{"op":"seed_records","doctype":"Notification","key_field":"name","update_existing":true,"records":[{"name":"URC Payment Advice - Submitted - Notify Depot Manager","enabled":0}]}][[/studio-ops]]
+  - Insert 1 starter record(s) into Notification
+
+## Explicit operations for 100579  (`01MB3YS00Y0F2DQNHD2ZT9PYDV`, risk low)
+- Requirement 100579: [[studio-ops]][{"op":"add_custom_field","doctype":"Supplier","fieldname":"custom_enterprise_category","label":"Enterprise Category","fieldtype":"Select","options":"\nMSME\nStart-up\nLarge Firm\nWomen-owned\nEx-Serviceman","insert_after":"cu
+  - Add Select field "Enterprise Category" (custom_enterprise_category) to Supplier after custom_classification, options:  / MSME / Start-up / Large Firm / Women-owned / Ex-Serviceman
+  - Add Small Text field "TDS Details" (tds_details) to Supplier Product Registration Item after generic_code
+  - Add Data field "Index Code" (index_code) to Supplier Product Registration Item after tds_details
+  - Add Currency field "Retail Rate" (retail_rate) to Supplier Product Registration Item after qty
+  - Add Currency field "Wholesale Rate" (wholesale_rate) to Supplier Product Registration Item after retail_rate
+  - Add Currency field "Proposed Offer Rate to CSD" (proposed_offer_rate) to Supplier Product Registration Item after wholesale_rate
+  - Add Link field "Supplier" (supplier) to Branch Price Revision after branch, options: Supplier
+  - Add Link field "Item" (item) to Branch Price Revision after supplier, options: Item
+  - Add Currency field "Retail Rate" (retail_rate) to Branch Price Revision after item
+  - Add Currency field "Wholesale Rate" (wholesale_rate) to Branch Price Revision after retail_rate
+  - Add Currency field "Proposed Offer Rate" (proposed_offer_rate) to Branch Price Revision after wholesale_rate
+
+## Explicit operations for 100581  (`01MB3YTPRNGDYEN20GSXB0DJ59`, risk medium)
+- Requirement 100581: [[studio-ops]][{"op":"seed_records","doctype":"Supplier","key_field":"name","update_existing":true,"records":[{"name":"DEMO Supplier Alpha Pvt Ltd","custom_enterprise_category":"MSME"},{"name":"DEMO Supplier Beta Foods Ltd","custom_enterpri
+  - Insert 5 starter record(s) into Supplier
+  - Insert 4 starter record(s) into Branch Price Revision
+
+## Explicit operations for 100583  (`01MB3YZNBGCFXJDVQN3X7HF1YC`, risk low)
+- Requirement 100583: [[studio-ops]][{"op":"add_custom_field","doctype":"Regulatory Registry","fieldname":"registry_type","label":"Registry Type","fieldtype":"Select","insert_after":"registration_number","options":"\nGSTIN\nMSME-Udyam\nCIN\nFSSAI\nBIS\nAyush\nBE
+  - Add Select field "Registry Type" (registry_type) to Regulatory Registry after registration_number, options:  / GSTIN / MSME-Udyam / CIN / FSSAI / BIS / Ayush / BEE / State Excise / Smart Consumer App / MRU Market Data / RoC-MCA
+  - Add Percent field "GST Rate" (gst_rate) to Regulatory Registry after status
+  - Add Currency field "Annual Turnover" (annual_turnover) to Regulatory Registry after gst_rate
+  - Add Select field "Financial Health" (financial_health) to Regulatory Registry after annual_turnover, options:  / Strong / Adequate / Weak
+  - Add Small Text field "Product Profile" (product_profile) to Regulatory Registry after financial_health
+  - Add Link field "Registry Entry (sandbox look-up)" (custom_registry_entry) to Supplier Registration after company_name, options: Regulatory Registry
+  - Add Data field "Registry Status" (custom_registry_status) to Supplier Registration after custom_registry_entry
+  - Add Currency field "Registry Turnover" (custom_registry_turnover) to Supplier Registration after custom_registry_status
+  - Add Data field "Financial Health" (custom_registry_health) to Supplier Registration after custom_registry_turnover
+  - Add Link field "Smart Consumer App / GST Registry Entry" (custom_registry_entry) to Product Introduction Request after naming_series, options: Regulatory Registry
+  - Add Small Text field "Product Profile (fetched)" (custom_product_profile) to Product Introduction Request after custom_registry_entry
+  - Add Percent field "GST Rate (fetched)" (custom_gst_rate) to Product Introduction Request after custom_product_profile
+
+## Explicit operations for 100585  (`01MB3Z17TM8R22RJQNDR51FER0`, risk medium)
+- Requirement 100585: [[studio-ops]][{"op":"seed_records","doctype":"Regulatory Registry","key_field":"registration_number","update_existing":true,"records":[{"registration_number":"07ABCDE1234F1Z2","registry_type":"GSTIN","legal_name":"DEMO Open Form Traders","
+  - Insert 12 starter record(s) into Regulatory Registry
+
+## Explicit operations for 100591  (`01MB407Z0XRGN850SV5RTQENKH`, risk medium)
+- Requirement 100591: [[studio-ops]][{"op":"add_custom_field","doctype":"Supplier Registration","fieldname":"custom_reg_status","label":"Registry Status","fieldtype":"Data","insert_after":"custom_registry_entry","fetch_from":"custom_registry_entry.status","read_
+  - Add Data field "Registry Status" (custom_reg_status) to Supplier Registration after custom_registry_entry
+  - Add Currency field "Registry Turnover" (custom_reg_turnover) to Supplier Registration after custom_reg_status
+  - Add Data field "Financial Health" (custom_reg_health) to Supplier Registration after custom_reg_turnover
+  - Add Small Text field "Product Profile (fetched)" (custom_pir_profile) to Product Introduction Request after custom_registry_entry
+  - Add Percent field "GST Rate (fetched)" (custom_pir_gst) to Product Introduction Request after custom_pir_profile
+  - Set hidden = True on field "custom_registry_status" of Supplier Registration
+  - Set hidden = True on field "custom_registry_turnover" of Supplier Registration
+  - Set hidden = True on field "custom_registry_health" of Supplier Registration
+  - Set hidden = True on field "custom_product_profile" of Product Introduction Request
+  - Set hidden = True on field "custom_gst_rate" of Product Introduction Request
+
+## Explicit operations for 100595  (`01MB40F8PP5JSJC8CC622CBD3C`, risk high)
+- Requirement 100595: [[studio-ops]][{"op":"add_permission","doctype":"Material Request","role":"URC Demand User","permlevel":0,"read":true,"write":true,"create":true,"if_owner":true}][[/studio-ops]]
+  - Grant role "URC Demand User" on Material Request (level 0): read, write, create
+
+## Explicit operations for 100597  (`01MB40RQ7YMD9ZB8XKYNTEXWDE`, risk medium)
+- Requirement 100597: [[studio-ops]][{"op":"set_property","doctype":"Supplier Document","fieldname":"document_type","property":"options","value":"Registration Certificate\nTax Certificate\nCompliance Certificate\nContract\nBank Details\nCompany Registration (ROC
+  - Set options = Registration Certificate
+Tax Certificate
+Compliance Certificate
+Contract
+Bank Details
+Company Registration (ROC)
+MSME Certificate
+DPIIT Start-up Certificate
+Ex-Serviceman Certificate
+Women-owned Declaration
+Other on field "document_type" of Supplier Document
+  - Create system notification notification "Supplier Registration Submitted - Notify AGM Secretariat" on Supplier Registration (Value Change)
+  - Create system notification notification "Supplier CPS - Approved - Notify Supplier" on Supplier CPS (Value Change)
+
+## Explicit operations for 100601  (`01MB40WA5GG1HQKTR6REQN2Y08`, risk high)
+- Requirement 100601: [[studio-ops]][{"op":"add_permission","doctype":"Branch Price Revision","role":"Supplier","permlevel":0,"read":true,"write":true,"create":true,"if_owner":true},{"op":"create_web_form","title":"Request a Price Revision","route":"supplier-pri
+  - Grant role "Supplier" on Branch Price Revision (level 0): read, write, create
+  - Create portal web form "Request a Price Revision" (/supplier-price-revision) on Branch Price Revision with 8 field(s)
+
+## Explicit operations for 100603  (`01MB41X69RBAZPDWJHA45AHP3W`, risk medium)
+- Requirement 100603: [[studio-ops]][{"op":"create_notification","name":"Supplier Registration Raised - Notify AGM Secretariat","doctype":"Supplier Registration","event":"New","channel":"System Notification","subject":"New supplier registration {{ doc.name }} fr
+  - Create system notification notification "Supplier Registration Raised - Notify AGM Secretariat" on Supplier Registration (New)
+
+## Explicit operations for 100605  (`01MB42DGQ1E4TC0QDX2HKGC3YR`, risk medium)
+- Requirement 100605: [[studio-ops]][{"op":"seed_records","doctype":"Contact","key_field":"first_name","update_existing":true,"records":[{"first_name":"Alpha Supplier Desk","email_id":"supplier.alpha@csd-poc.example","is_primary_contact":1,"email_ids":[{"email_i
+  - Create system notification notification "SCM PO Submitted - In-app to Supplier" on Purchase Order (Submit)
+  - Create system notification notification "SCM PO Submitted - In-app to Depot" on Purchase Order (Submit)
+  - Insert 1 starter record(s) into Contact
+
+## Explicit operations for 100609  (`01MB4302G6Y7VT13DSWK9RB1QY`, risk low)
+- Requirement 100609: [[studio-ops]][{"op":"create_doctype","name":"QD Allocation","description":"Quantitative Discount allocation from HO to Depot and from Depot to URC","naming":"series","series_prefix":"QDA-.YYYY.-","track_changes":true,"fields":[{"fieldname"
+  - Create DocType "QD Allocation" in module Custom with 7 fields and 4 role permission(s)
+  - Create DocType "QD Utilisation Certificate" in module Custom with 7 fields and 3 role permission(s)
+
+## Explicit operations for 100613  (`01MB433SA16GS08CAVEEEVE00C`, risk high)
+- Requirement 100613: [[studio-ops]][{"op":"create_workflow","name":"QD Utilisation Certificate Flow","doctype":"QD Utilisation Certificate","states":[{"state":"Draft","doc_status":0,"allow_edit":"URC Demand User"},{"state":"Submitted to Depot","doc_status":0,"a
+  - Create workflow "QD Utilisation Certificate Flow" on QD Utilisation Certificate: 4 states, 3 transitions
+  - Create workflow "QD Allocation Flow" on QD Allocation: 2 states, 1 transitions
+  - Create system notification notification "QD Certificate - Submitted - Notify Depot Manager" on QD Utilisation Certificate (Value Change)
+  - Create system notification notification "QD Certificate - Forwarded - Notify F&A" on QD Utilisation Certificate (Value Change)
+
+## Explicit operations for 100615  (`01MB43SBQQ4DDYT42TXHS57634`, risk medium)
+- Requirement 100615: [[studio-ops]][{"op":"create_role","role_name":"Gate Officer","desk_access":true},{"op":"set_property","doctype":"Regulatory Registry","fieldname":"registry_type","property":"options","value":"\nGSTIN\nMSME-Udyam\nCIN\nFSSAI\nBIS\nAyush\nBE
+  - Create role "Gate Officer"
+  - Create DocType "Gate Pass" in module Custom with 7 fields and 3 role permission(s)
+  - Add Link field "E-Invoice / e-Way Bill Look-up (sandbox)" (custom_einvoice_entry) to Gate Entry after eway_bill_number, options: Regulatory Registry
+  - Add Data field "E-Invoice Status" (custom_einvoice_check) to Gate Entry after custom_einvoice_entry
+  - Set options = 
+GSTIN
+MSME-Udyam
+CIN
+FSSAI
+BIS
+Ayush
+BEE
+State Excise
+Smart Consumer App
+MRU Market Data
+RoC-MCA
+E-Invoice and e-Way Bill on field "registry_type" of Regulatory Registry
+
+## Explicit operations for 100617  (`01MB43VJC8QWRKE3MK6TY3Q5QN`, risk high)
+- Requirement 100617: [[studio-ops]][{"op":"create_workflow","name":"Gate Pass Flow","doctype":"Gate Pass","states":[{"state":"Draft","doc_status":0,"allow_edit":"Gate Officer"},{"state":"Released","doc_status":0,"allow_edit":"Depot Manager"},{"state":"Refused",
+  - Create workflow "Gate Pass Flow" on Gate Pass: 3 states, 2 transitions
+  - Insert 2 starter record(s) into Regulatory Registry
+
+## URC loan repayment tracking  (`01MB5EAGC8M3Y67EJDTAVSTV6G`, risk medium)
+- Requirement 100618: Finance: URC loan master fields, repayment status report and overdue-instalment alert (FRS 663-666, 737-739)
+  - Add Link field "URC" (custom_urc) to URC Loan Request, mandatory, options: Customer
+  - Add Currency field "Loan Principal" (custom_loan_principal) to URC Loan Request, mandatory
+  - Add Date field "Loan Start Date" (custom_loan_start_date) to URC Loan Request, mandatory
+  - Add Link field "Loan" (custom_loan) to URC Loan Repayment, mandatory, options: URC Loan Request
+  - Add Date field "Instalment Due Date" (custom_due_date) to URC Loan Repayment, mandatory
+  - Add Currency field "Instalment Amount" (custom_instalment_amount) to URC Loan Repayment, mandatory
+  - Add Select field "Payment Status" (custom_payment_status) to URC Loan Repayment, mandatory, options: Unpaid / Paid
+  - Create report "URC Loan Repayment Status" on URC Loan Repayment with 4 columns
+  - Create system notification notification "URC Overdue Instalment Alert" on URC Loan Repayment (Days After)
+
+## Explicit operations for 100619  (`01MB5EAN2KQ3FSNHNG2F76EFBC`, risk medium)
+- Requirement 100619: [[studio-ops]][{"op":"add_custom_field","doctype":"URC Loan Request","fieldname":"custom_loan_direction","label":"Loan Direction","fieldtype":"Select","options":"Given\nTaken","insert_after":"urc"},{"op":"add_custom_field","doctype":"URC Lo
+  - Add Select field "Loan Direction" (custom_loan_direction) to URC Loan Request after urc, options: Given / Taken
+  - Add Select field "Loan Type" (custom_loan_type) to URC Loan Request after custom_loan_direction, options: Borrower's Note Loan / Policy Loan / General Loan / Grant / Deposit
+  - Add Select field "Loan Source" (custom_loan_source) to URC Loan Request after custom_loan_type, options: Government / Private
+  - Add Date field "Lender Agreement Date" (custom_lender_agreement_date) to URC Loan Request after custom_loan_source
+  - Add Int field "Moratorium (months)" (custom_moratorium_months) to URC Loan Request after tenure_months
+  - Add Percent field "Interest Rate (% p.a.)" (custom_interest_rate) to URC Loan Request after custom_moratorium_months
+  - Add Currency field "Instalment Amount" (custom_instalment_amount) to URC Loan Request after custom_interest_rate
+  - Add Percent field "Penalty Rate on Delay (% per month)" (custom_penalty_rate) to URC Loan Request after custom_instalment_amount
+  - Add Date field "Next Instalment Due Date" (custom_next_due_date) to URC Loan Request after custom_penalty_rate
+  - Add Small Text field "Security Details" (custom_security_details) to URC Loan Request after custom_next_due_date
+  - Add Currency field "Penalty Amount" (custom_penalty_amount) to URC Loan Repayment after amount
+  - Add Date field "Paid On" (custom_paid_on) to URC Loan Repayment after paid
+  - Create report "URC Loan Repayment Status" on URC Loan Request with 11 columns
+  - Create system notification notification "URC Loan Instalment Overdue" on URC Loan Request (Days After)
+
+## Prevent duplicate supplier tax IDs  (`01MB5EMMAT8HFJB4GW2GAD0BF7`, risk medium)
+- Requirement 100620: Finance: stop duplicate supplier master records by tax ID (FRS 840)
+- Requirement 100621: [[studio-ops]][{"op":"set_property","doctype":"Supplier","fieldname":"tax_id","property":"unique","value":1}][[/studio-ops]]
+  - Set unique = 1 on field "tax_id" of Supplier
+  - Set unique = 1 on field "tax_id" of Supplier
+
+## Finance form change tracking  (`01MB5HX24T3ZNJPZ57MN6G12FK`, risk medium)
+- Requirement 100628: Finance: Track Changes on for payroll, invoice, payment and imprest forms, value must be the number 1 (FRS 651, 689, 878, 919)
+- Requirement 100629: [[studio-ops]][{"op":"set_property","doctype":"Salary Slip","property":"track_changes","value":1},{"op":"set_property","doctype":"Payroll Entry","property":"track_changes","value":1},{"op":"set_property","doctype":"Purchase Invoice","proper
+  - Set track_changes = 1 on Salary Slip (form level)
+  - Set track_changes = 1 on Payroll Entry (form level)
+  - Set track_changes = 1 on Purchase Invoice (form level)
+  - Set track_changes = 1 on Fund Requisition (form level)
+  - Set track_changes = 1 on Imprest Consolidation (form level)
+  - Set track_changes = 1 on Payment Entry (form level)
+  - Set track_changes = 1 on Payroll Entry (form level)
+  - Set track_changes = 1 on Purchase Invoice (form level)
+  - Set track_changes = 1 on Payment Entry (form level)
+  - Set track_changes = 1 on Imprest Consolidation (form level)
+
+## Explicit operations for 100627  (`01MB5J0R7MP22FHKV030BT7W2Y`, risk low)
+- Requirement 100627: [[studio-ops]][{"op":"create_dashboard_chart","name":"Fin Payments Paid by Month","doctype":"Payment Entry","chart_type":"Sum","value_field":"paid_amount","date_field":"posting_date","graph":"Bar","interval":"Monthly","timespan":"Last Year"
+  - Create bar chart "Fin Payments Paid by Month" on Payment Entry
+  - Create bar chart "Fin Receipts by Month" on Payment Entry
+  - Create line chart "Fin Purchase Invoices by Month" on Purchase Invoice
+  - Create line chart "Fin Sales Invoices by Month" on Sales Invoice
+  - Create donut chart "Fin Journals by Type" on Journal Entry
+  - Create pie chart "Fin Bank Transactions by Status" on Bank Transaction
+  - Create bar chart "Fin Stock Movement by Warehouse" on Stock Ledger Entry
+  - Create number card "Fin Unreconciled Bank Transactions": Count on Bank Transaction
+  - Create number card "Fin Overdue Purchase Invoices": Count on Purchase Invoice
+  - Create number card "Fin Overdue Sales Invoices": Count on Sales Invoice
+  - Create number card "Fin Budgets Active": Count on Budget
+  - Create number card "Fin Fund Requisitions Pending": Count on Fund Requisition
+  - Create dashboard "Finance MIS" with 7 chart(s) and 5 number card(s)
+  - Create workspace "Finance MIS" with 5 number card(s), 7 chart(s) and 3 shortcut(s)
+
+## Finance MIS budget charts  (`01MB5JDTG1GKYENDSMSKHTQ5S3`, risk low)
+- Requirement 100631: [[studio-ops]][{"op":"create_dashboard_chart","name":"Fin Sales Invoices by Cost Center","doctype":"Sales Invoice","chart_type":"Group By","group_by_field":"cost_center","graph":"Bar","filters":[{"field":"docstatus","operator":"=","value":1
+  - Add Link field "Depot" (custom_depot) to Budget Proposal, options: Location
+  - Add Link field "Depot" (custom_depot) to Budget Reappropriation, options: Location
+  - Add Link field "Depot" (custom_depot) to Fund Allocation, options: Location
+  - Create bar chart "Fin Sales Invoices by Cost Center" on Sales Invoice
+  - Create bar chart "Fin Purchase Invoices by Cost Center" on Purchase Invoice
+  - Create donut chart "Fin Budget Proposals by Status" on Budget Proposal
+  - Create donut chart "Fin Reappropriations by Status" on Budget Reappropriation
+  - Create bar chart "Fin Fund Allocations by Cost Center" on Fund Allocation
+  - Create bar chart "Fin Fund Requisitions by Depot" on Fund Requisition
+  - Create bar chart "Finance MIS Budget Proposals by Depot" on Budget Proposal
+  - Create bar chart "Finance MIS Budget Reappropriations by Depot" on Budget Reappropriation
+  - Create bar chart "Finance MIS Fund Allocations by Depot" on Fund Allocation
+  - Create dashboard "Finance MIS" with 13 chart(s) and 5 number card(s)
+
+## Explicit operations for 100635  (`01MB5MCYF0YVMWHFY4DJWFNVPB`, risk medium)
+- Requirement 100635: [[studio-ops]][{"op":"create_query_report","name":"Cash Flow Forecast Test","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[],"query":"WITH RECURSIVE m AS (\nSELECT CAST(DATE_FORMAT(CURDATE
+  - Create SQL query report "Cash Flow Forecast Test" on Payment Entry (custom development, read only)
+
+## Manual Cash Forecast  (`01MB5MFECRW6BSKHCMAJ85F3BH`, risk medium)
+- Requirement 100636: Manual cash forecast lines (a configured form) that feed the cash forecast report: capital projects, revenue expenditure, interest, tax, dividends, loan drawdown, customer receipts (FRS 657, 661)
+- Requirement 100637: [[studio-ops]][{"op":"create_doctype","name":"Cash Forecast Entry","module":"Custom","naming":"series","series_prefix":"CFE-.YYYY.-","track_changes":true,"description":"Manual forecast cash flow line for the cash forecast report (dividends,
+  - Create DocType "Cash Forecast Entry" in module Custom with 7 fields and 3 role permission(s)
+  - Create DocType "Cash Forecast Line" in module Accounts with 3 fields and 2 role permission(s)
+  - Create SQL query report "Manual Cash Forecast" on Cash Forecast Line (custom development, read only)
+  - Insert 6 starter record(s) into Cash Forecast Entry
+
+## Explicit operations for 100641  (`01MB5NJ74JTBBZXCRJKYR11GV7`, risk medium)
+- Requirement 100641: [[studio-ops]][{"op":"create_query_report","name":"Cash Flow Forecast 12 Months","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link",
+  - Create SQL query report "Cash Flow Forecast 12 Months" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100643  (`01MB5NRXWBSJNS936Z25JPD3TZ`, risk medium)
+- Requirement 100643: [[studio-ops]][{"op":"create_query_report","name":"Cash Flow Forecast 12 Months","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link",
+  - Create SQL query report "Cash Flow Forecast 12 Months" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100645  (`01MB5NV6N9A9WSEP5NMYF95CD6`, risk medium)
+- Requirement 100645: [[studio-ops]][{"op":"create_query_report","name":"Cash Flow Forecast 12 Months","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link",
+  - Create SQL query report "Cash Flow Forecast 12 Months" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100647  (`01MB5NWGMN42SX796JM28HQH28`, risk medium)
+- Requirement 100647: [[studio-ops]][{"op":"set_property","doctype":"Cash Forecast Entry","field":"category","property":"options","value":"Customer Receipts\nInterest Received\nLoan Drawdown\nNet Surplus\nMaturing Deposit\nCapital Projects\nRevenue Expenditure\n
+  - Set options = Customer Receipts
+Interest Received
+Loan Drawdown
+Net Surplus
+Maturing Deposit
+Capital Projects
+Revenue Expenditure
+Interest Payment
+Tax
+Dividend
+Loans Repayment
+Investment
+Fixed Deposit Placement
+Other on Cash Forecast Entry (form level)
+
+## Explicit operations for 100649  (`01MB5NXVBK8TS1N9Y40ANSX4YK`, risk medium)
+- Requirement 100649: [[studio-ops]][{"op":"create_query_report","name":"Cash Flow Forecast 12 Months","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link",
+  - Create SQL query report "Cash Flow Forecast 12 Months" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100653  (`01MB5P8NZVEBTNSCS28N5KW2CH`, risk medium)
+- Requirement 100653: [[studio-ops]][{"op":"create_query_report","name":"Budget Formula Planner","doctype":"Budget Proposal","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"financial_year","label":"Financial Year","fieldtyp
+  - Create SQL query report "Budget Formula Planner" on Budget Proposal (custom development, read only)
+  - Create SQL query report "Budget Pro-rata Allocation" on Budget Proposal (custom development, read only)
+  - Create SQL query report "Depreciation Budget" on Asset (custom development, read only)
+  - Create SQL query report "Modified Appropriation Return" on Budget Proposal (custom development, read only)
+  - Create SQL query report "Final Return 31 March" on Budget Proposal (custom development, read only)
+
+## Explicit operations for 100655  (`01MB5PA870NK43364BSQ22HFBA`, risk medium)
+- Requirement 100655: [[studio-ops]][{"op":"create_query_report","name":"Budget Pro-rata Allocation","doctype":"Budget Proposal","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"financial_year","label":"Financial Year","fiel
+  - Create SQL query report "Budget Pro-rata Allocation" on Budget Proposal (custom development, read only)
+  - Create SQL query report "Final Return 31 March" on Budget Proposal (custom development, read only)
+
+## Explicit operations for 100657  (`01MB5PGYBT2E4JTDPB63W46BPY`, risk medium)
+- Requirement 100657: [[studio-ops]][{"op":"create_query_report","name":"Cash Flow Forecast 12 Months","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link",
+  - Create SQL query report "Cash Flow Forecast 12 Months" on Payment Entry (custom development, read only)
+  - Create SQL query report "Budget Formula Planner" on Budget Proposal (custom development, read only)
+
+## Explicit operations for 100659  (`01MB5PS76QX0KMY6C05H181RWF`, risk medium)
+- Requirement 100659: [[studio-ops]][{"op":"create_query_report","name":"Canteen Trade Surplus","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link","option
+  - Create SQL query report "Canteen Trade Surplus" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100661  (`01MB5Q2HG5JAEVYQ9JX0Y9C6PE`, risk medium)
+- Requirement 100661: [[studio-ops]][{"op":"create_doctype","name":"Consolidation Adjustment","module":"Accounts","description":"Adjustment or provision line applied only to the consolidated trial balance. It never posts to any unit ledger.","naming":"series","s
+  - Create DocType "Consolidation Adjustment" in module Accounts with 9 fields and 3 role permission(s)
+  - Create SQL query report "Consolidated Trial Balance" on Consolidation Adjustment (custom development, read only)
+  - Insert 2 starter record(s) into Consolidation Adjustment
+
+## Explicit operations for 100663  (`01MB5Q50DMYCZ78R1VPC5M72CE`, risk medium)
+- Requirement 100663: [[studio-ops]][{"op":"create_query_report","name":"CSF 101 Tax Reconciliation","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link","o
+  - Create SQL query report "CSF 101 Tax Reconciliation" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100665  (`01MB5QEQJ4HMD6CJX05D2GE11F`, risk medium)
+- Requirement 100665: [[studio-ops]][{"op":"create_doctype","name":"Pension Case","module":"Accounts","description":"Pension verification and computation case","naming":"series","series_prefix":"PEN-.YYYY.-","track_changes":true,"fields":[{"fieldname":"employee_
+  - Create DocType "Pension Case" in module Accounts with 7 fields and 3 role permission(s)
+  - Create SQL query report "Pension Computation" on Pension Case (custom development, read only)
+  - Insert 2 starter record(s) into Pension Case
+
+## Explicit operations for 100669  (`01MB5R1QQDF59VJNK6K5B9QQSQ`, risk medium)
+- Requirement 100669: [[studio-ops]][{"op":"create_query_report","name":"Budget Forecast Methods","doctype":"Budget Proposal","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link","op
+  - Create SQL query report "Budget Forecast Methods" on Budget Proposal (custom development, read only)
+
+## Explicit operations for 100671  (`01MB5R47BD2SH3A2DMK7GMBTGG`, risk medium)
+- Requirement 100671: [[studio-ops]][{"op":"add_custom_field","doctype":"Budget Proposal","fieldname":"custom_budget_type","label":"Budget Type","fieldtype":"Select","options":"Annual\nProject-based\nSupplementary","insert_after":"financial_year"},{"op":"add_cus
+  - Create child table "Budget Template Line" in module Accounts with 3 fields
+  - Create DocType "Budget Template" in module Accounts with 3 fields and 3 role permission(s)
+  - Create DocType "User Product Mapping" in module Accounts with 4 fields and 3 role permission(s)
+  - Add Select field "Budget Type" (custom_budget_type) to Budget Proposal after financial_year, options: Annual / Project-based / Supplementary
+  - Add Select field "Scenario" (custom_scenario) to Budget Proposal after custom_budget_type, options: Base / Optimistic / Conservative / Alternative Funding
+  - Add Select field "Budget Control Class" (custom_budget_control) to Account after account_type, options: Controllable / Uncontrollable
+  - Add Data field "Control Class" (custom_control_class) to Budget Proposal after account
+  - Insert 2 starter record(s) into Budget Template
+  - Insert 1 starter record(s) into User Product Mapping
+
+## Explicit operations for 100675  (`01MB5R74TDXD0CZ1BACY12627G`, risk medium)
+- Requirement 100675: [[studio-ops]][{"op":"seed_records","doctype":"Budget Proposal","key_field":"name","update_existing":true,"records":[{"name":"BP-2026-00006","custom_budget_type":"Annual","custom_scenario":"Conservative"}]}][[/studio-ops]]
+  - Insert 1 starter record(s) into Budget Proposal
+
+## Explicit operations for 100677  (`01MB5REXNSVXWYK67PASPP1XV0`, risk high)
+- Requirement 100677: [[studio-ops]][{"op":"create_doctype","name":"Change Request Nature","module":"Accounts","description":"CSD mapping of change request natures to the level that approves them","naming":"prompt","track_changes":true,"fields":[{"fieldname":"es
+  - Create DocType "Change Request Nature" in module Accounts with 2 fields and 3 role permission(s)
+  - Create DocType "Financial Change Request" in module Accounts with 5 fields and 3 role permission(s)
+  - Create workflow "Financial Change Request Approval" on Financial Change Request: 4 states, 3 transitions
+  - Insert 5 starter record(s) into Change Request Nature
+
+## Re-appropriation requests  (`01MB5RYNFG7RG5GPFZ8PN4XQ0W`, risk high)
+- Requirement 100678: Let the Fund Controller raise re-appropriation requests with reasons
+- Requirement 100679: [[studio-ops]][{"op":"add_permission","doctype":"Budget Reappropriation","role":"Fund Controller","read":true,"write":true,"create":true,"report":true}][[/studio-ops]]
+  - Add Link field "Requester" (custom_requester) to Budget Reappropriation, mandatory, options: Employee
+  - Add Small Text field "Reason for Re-appropriation" (custom_request_reason) to Budget Reappropriation, mandatory
+  - Grant role "Fund Controller" on Budget Reappropriation (level 0): read, write, create, report
+  - Grant role "Fund Controller" on Budget Reappropriation (level 0): read, write, create
+
+## Budget Reappropriation access  (`01MB5RZSYM41CFFBD1570QP4MY`, risk high)
+- Requirement 100680: Grant the Fund Controller role read, write and create permission on Budget Reappropriation. Do not add or change any field: the form already has a Reason field.
+- Requirement 100681: [[studio-ops]][{"op":"add_permission","doctype":"Budget Reappropriation","role":"Fund Controller","read":true,"write":true,"create":true,"report":true}][[/studio-ops]]
+  - Grant role "Fund Controller" on Budget Reappropriation (level 0): read, write, create, report
+  - Grant role "Fund Controller" on Budget Reappropriation (level 0): read, write, create
+
+## Make reappropriation fields optional  (`01MB5S94CVHNCQA0EZ42TVB646`, risk medium)
+- Requirement 100682: Make the Requester and Reason for Re-appropriation fields on Budget Reappropriation optional again (set mandatory to 0)
+- Requirement 100683: [[studio-ops]][{"op":"set_property","doctype":"Budget Reappropriation","fieldname":"custom_requester","property":"reqd","value":0},{"op":"set_property","doctype":"Budget Reappropriation","fieldname":"custom_request_reason","property":"reqd"
+  - Set reqd = 0 on field "custom_requester" of Budget Reappropriation
+  - Set reqd = 0 on field "custom_request_reason" of Budget Reappropriation
+  - Set reqd = 0 on field "custom_requester" of Budget Reappropriation
+  - Set reqd = 0 on field "custom_request_reason" of Budget Reappropriation
+
+## Explicit operations for 100687  (`01MB5SNG6VGCH3B5QAF8XKZCCX`, risk medium)
+- Requirement 100687: [[studio-ops]][{"op":"create_doctype","rebuild":true,"name":"Extracted Invoice","module":"Accounts","description":"DUMMY STAND-IN for invoice PDF extraction. Values are entered or seeded; nothing reads a PDF.","naming":"series","series_pref
+  - Create DocType "Extracted Invoice" in module Accounts with 8 fields and 3 role permission(s)
+  - Insert 1 starter record(s) into Extracted Invoice
+
+## Explicit operations for 100689  (`01MB5SY6392KS96N6YHCQS0T2Q`, risk medium)
+- Requirement 100689: [[studio-ops]][{"op":"create_query_report","name":"Cash Flow Forecast 12 Months","doctype":"Payment Entry","roles":["Accounts Manager","Accounts User","System Manager"],"filters":[{"fieldname":"company","label":"Company","fieldtype":"Link",
+  - Create SQL query report "Cash Flow Forecast 12 Months" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100693  (`01MB5TSPT1NC9AAS5R0Z4D7F66`, risk high)
+- Requirement 100693: [[studio-ops]][{"op":"create_workflow","rebuild":true,"name":"Reappropriation Approval","doctype":"Budget Reappropriation","states":[{"state":"Draft","doc_status":0,"allow_edit":"Budget Section"},{"state":"DGM Review","doc_status":0,"allow_
+  - Create workflow "Reappropriation Approval" on Budget Reappropriation: 6 states, 10 transitions
+
+## Explicit operations for 100697  (`01MB5W3W7NWCCJ07VD1B5W1VDC`, risk medium)
+- Requirement 100697: [[studio-ops]][{"op":"create_query_report","name":"Budget Consolidation Check","doctype":"Budget Proposal","roles":["Budget Section","Accounts Manager","DGM","GM","IFA","System Manager"],"filters":[{"fieldname":"financial_year","label":"Fin
+  - Create SQL query report "Budget Consolidation Check" on Budget Proposal (custom development, read only)
+
+## Budget Proposal request format and notification  (`01MB5W7X97VK3XVT7ZEE1QSR47`, risk medium)
+- Requirement 100699: [[studio-ops]][{"op":"create_print_format","name":"Budget Request Form","doctype":"Budget Proposal","html":"<h2 style=\"text-align:center\">Budget Request Form</h2><p style=\"text-align:center\">Financial Year {{ doc.financial_year }} &midd
+  - Create print format "Budget Request Form" for Budget Proposal
+  - Create system notification notification "Budget Request Shared with Branch" on Budget Proposal (New)
+  - Create print format "Budget Proposal Request Form" for Budget Proposal
+  - Create email notification "New Budget Proposal Notice" on Budget Proposal (New)
+
+## Explicit operations for 100701  (`01MB5WA1FEYG0MFXRPTDHFK83C`, risk medium)
+- Requirement 100701: [[studio-ops]][{"op":"create_query_report","name":"Budget Pro-rata Allocation","doctype":"Budget Proposal","roles":["Accounts Manager","Accounts User","Budget Section","System Manager"],"filters":[{"fieldname":"financial_year","label":"Fina
+  - Create SQL query report "Budget Pro-rata Allocation" on Budget Proposal (custom development, read only)
+
+## Explicit operations for 100703  (`01MB5WC7CQ0583FHEYTKH8CH6Z`, risk medium)
+- Requirement 100703: [[studio-ops]][{"op":"seed_records","doctype":"Budget Proposal","key_field":"justification","records":[{"financial_year":"2026-2027","cost_center":"Depot Pune - A","account":"Administrative Expenses - A","custom_budget_type":"Annual","custo
+  - Insert 2 starter record(s) into Budget Proposal
+
+## Budget Cycle Stage  (`01MB5WH44DW88002XMFFGJY5AB`, risk low)
+- Requirement 100704: Apply exactly the explicit operation below (one custom field); add nothing else. Budget Proposal gets a Budget Cycle Stage so BE, PRE, RE, Modified Appropriation and the 1st and 2nd batch of supplementary grants can be prepared.
+- Requirement 100705: [[studio-ops]][{"op":"add_custom_field","doctype":"Budget Proposal","fieldname":"custom_cycle_stage","label":"Budget Cycle Stage","fieldtype":"Select","options":"Budget Estimate (BE, subsequent year)\nPreliminary Revised Estimate (PRE, curr
+  - Add Select field "Budget Cycle Stage" (custom_cycle_stage) to Budget Proposal after custom_budget_type, options: Budget Estimate (BE, subsequent year) / Preliminary Revised Estimate (PRE, current year) / Revised Estimate (RE, current year) / Modified Appropriation (MA, current year) / Supplementary Grant - 1st Batch / Supplementary Grant - 2nd Batch
+  - Add Select field "Budget Cycle Stage" (custom_budget_cycle_stage) to Budget Proposal, options: BE / PRE / RE / Modified Appropriation / 1st Supplementary Grant / 2nd Supplementary Grant
+
+## Explicit operations for 100707  (`01MB5WJDRN891YCS2WA27AFBD1`, risk medium)
+- Requirement 100707: [[studio-ops]][{"op":"set_property","doctype":"Budget Proposal","fieldname":"custom_budget_cycle_stage","property":"hidden","value":"1"}][[/studio-ops]]
+  - Set hidden = 1 on field "custom_budget_cycle_stage" of Budget Proposal
+
+## Explicit operations for 100709  (`01MB5WKR30RFPH873S25QW9KE2`, risk medium)
+- Requirement 100709: [[studio-ops]][{"op":"seed_records","doctype":"Budget Proposal","key_field":"name","update_existing":true,"set_value":true,"records":[{"name":"BP-2026-00006","custom_cycle_stage":"Budget Estimate (BE, subsequent year)"},{"name":"BP-2026-000
+  - Insert 2 starter record(s) into Budget Proposal
+
+## Explicit operations for 100711  (`01MB5WNADQ79D52QSM7SNCN2T3`, risk low)
+- Requirement 100711: [[studio-ops]][{"op":"add_custom_field","doctype":"URC Loan Request","fieldname":"custom_rate_reset_clause","label":"Interest Rate Reset Clause","fieldtype":"Small Text","insert_after":"custom_interest_rate"}][[/studio-ops]]
+  - Add Small Text field "Interest Rate Reset Clause" (custom_rate_reset_clause) to URC Loan Request after custom_interest_rate
+
+## Explicit operations for 100713  (`01MB5WPN7ENCGQ5PS9C7BCW64T`, risk medium)
+- Requirement 100713: [[studio-ops]][{"op":"seed_records","doctype":"URC Loan Request","key_field":"name","update_existing":true,"set_value":true,"records":[{"name":"LOAN-2026-000002","custom_rate_reset_clause":"Rate reviewed every 12 months against the repo rat
+  - Insert 1 starter record(s) into URC Loan Request
+
+## Explicit operations for 100715  (`01MB5X6Z9C2CY78A55QNTW532T`, risk low)
+- Requirement 100715: [[studio-ops]][{"op":"add_custom_field","doctype":"Project","fieldname":"custom_source_of_fund","label":"Source of Fund","fieldtype":"Select","options":"Government Grant\nCSD Own Funds\nBorrowing\nOther","insert_after":"cost_center","in_lis
+  - Add Select field "Source of Fund" (custom_source_of_fund) to Project after cost_center, options: Government Grant / CSD Own Funds / Borrowing / Other
+
+## Explicit operations for 100717  (`01MB5X8XH5KB2W22HZDSWENH9Y`, risk medium)
+- Requirement 100717: [[studio-ops]][{"op":"seed_records","doctype":"Project","key_field":"project_name","records":[{"project_name":"Depot Mumbai Cold Store Extension","status":"Open","company":"AI-Test","cost_center":"Depot Mumbai - A","estimated_costing":40000
+  - Insert 2 starter record(s) into Project
+
+## Explicit operations for 100719  (`01MB5XA6WF62D6HT5WR1AJXWTH`, risk medium)
+- Requirement 100719: [[studio-ops]][{"op":"create_query_report","name":"Project Capital Budget and Carry Forward","doctype":"Project","roles":["Accounts Manager","Accounts User","Budget Section","IFA","Fund Controller","System Manager"],"filters":[{"fieldname":
+  - Create SQL query report "Project Capital Budget and Carry Forward" on Project (custom development, read only)
+
+## Explicit operations for 100721  (`01MB5XGMR3JZYCZ66DZZVYRHBZ`, risk medium)
+- Requirement 100721: [[studio-ops]][{"op":"create_query_report","name":"Project Capital Budget and Carry Forward","doctype":"Project","roles":["Accounts Manager","Accounts User","Budget Section","IFA","Fund Controller","System Manager"],"filters":[{"fieldname":
+  - Create SQL query report "Project Capital Budget and Carry Forward" on Project (custom development, read only)
+
+## Explicit operations for 100723  (`01MB5XK9J2FYZJVEAN7Z9MFPM9`, risk medium)
+- Requirement 100723: [[studio-ops]][{"op":"create_query_report","name":"Project Capital Budget and Carry Forward","doctype":"Project","roles":["Accounts Manager","Accounts User","Budget Section","IFA","Fund Controller","System Manager"],"filters":[{"fieldname":
+  - Create SQL query report "Project Capital Budget and Carry Forward" on Project (custom development, read only)
+
+## Explicit operations for 100724  (`01MB5Z5BV34M4F44FN7GQVBV0P`, risk medium)
+- Requirement 100724: Add the categories Maturing Deposit, Investment and Fixed Deposit Placement to the category list of Cash Forecast Entry. [[studio-ops]][{"op":"set_property","doctype":"Cash Forecast Entry","fieldname":"category","property":"options","value"
+  - Set options = Customer Receipts
+Interest Received
+Loan Drawdown
+Net Surplus
+Maturing Deposit
+Capital Projects
+Revenue Expenditure
+Interest Payment
+Tax
+Dividend
+Loans Repayment
+Investment
+Fixed Deposit Placement
+Other on field "category" of Cash Forecast Entry
+
+## Explicit operations for 100725  (`01MB5Z6SYNBKNHR4AVFNG2R2GD`, risk medium)
+- Requirement 100725: Add three dummy cash forecast entries for maturing deposit, investment and fixed deposit placement. [[studio-ops]][{"op":"seed_records","doctype":"Cash Forecast Entry","key_field":"remarks","records":[{"company":"AI-Test","forecast_date":"2
+  - Insert 3 starter record(s) into Cash Forecast Entry
+
+## Explicit operations for 100726  (`01MB5ZA69VPQ869ZG8ABZ1PFMW`, risk medium)
+- Requirement 100726: Loan repayment schedule report with interest and principal split, instalments due, days late and overdue deviation for loans given and taken. [[studio-ops]][{"op":"create_query_report","name":"URC Loan Schedule and Overdue","doctype":"URC L
+  - Create SQL query report "URC Loan Schedule and Overdue" on URC Loan Request (custom development, read only)
+
+## Explicit operations for 100727  (`01MB5ZD6JC3CSJQ5QR4QPVNS49`, risk low)
+- Requirement 100727: Add a Block Reason Code to the supplier and to the purchase invoice so a vendor or an invoice put on hold for payment carries a reason code. [[studio-ops]][{"op":"add_custom_field","doctype":"Supplier","fieldname":"custom_block_reason_code"
+  - Add Select field "Block Reason Code" (custom_block_reason_code) to Supplier after hold_type, options: Duplicate Invoice / Quality Dispute / Documentation Pending / Legal Hold / Other
+  - Add Select field "Block Reason Code" (custom_block_reason_code) to Purchase Invoice after hold_comment, options: Duplicate Invoice / Quality Dispute / Documentation Pending / Legal Hold / Other
+
+## Explicit operations for 100729  (`01MB5ZG51VY77HXMKFM1C5G8FX`, risk medium)
+- Requirement 100729: Allow the block reason code to be set on a submitted purchase invoice, and put the vendor Delta Spices on hold for payments with reason Legal Hold as dummy data. [[studio-ops]][{"op":"set_property","doctype":"Purchase Invoice","fieldname":"
+  - Set allow_on_submit = 1 on field "custom_block_reason_code" of Purchase Invoice
+  - Insert 1 starter record(s) into Supplier
+
+## Explicit operations for 100730  (`01MB5ZY71NWNHYTSZ3ZC3RJQ56`, risk medium)
+- Requirement 100730: Switch on the standard check that a supplier invoice number cannot be used twice for the same supplier, to stop double invoicing. [[studio-ops]][{"op":"set_setting","doctype":"Accounts Settings","field":"check_supplier_invoice_uniqueness","
+  - Set Accounts Settings › check_supplier_invoice_uniqueness = 1
+
+## Explicit operations for 100731  (`01MB608B41GQ4AP3D9NQWH21JX`, risk medium)
+- Requirement 100731: Make the PAN on the supplier unique so a second vendor cannot be created with the same PAN, and give Alpha Foods a dummy PAN. [[studio-ops]][{"op":"set_property","doctype":"Supplier","fieldname":"custom_pan","property":"unique","value":"1"}
+  - Set unique = 1 on field "custom_pan" of Supplier
+  - Insert 1 starter record(s) into Supplier
+
+## Explicit operations for 100735  (`01MB60KSDR9QHK9XBESDK0C5DF`, risk medium)
+- Requirement 100735: Give item SKU006 a starting excise rate of 142 as dummy data. [[studio-ops]][{"op":"seed_records","doctype":"Item","key_field":"name","update_existing":true,"set_value":true,"records":[{"name":"SKU006","custom_excise_rate":142}]}][[/studio-
+  - Insert 1 starter record(s) into Item
+
+## Explicit operations for 100736  (`01MB60WZMD6BRN9EPE3JH3TRET`, risk medium)
+- Requirement 100736: Rebuild the project capital budget report on Cost Center so Accounts Manager, Budget Section, IFA and Fund Controller can open it without extra permissions. [[studio-ops]][{"op":"create_query_report","name":"Project Capital Budget and Carry
+  - Create SQL query report "Project Capital Budget and Carry Forward" on Cost Center (custom development, read only)
+
+## Explicit operations for 100737  (`01MB612M3QD6DGC5KT8KQAST7C`, risk medium)
+- Requirement 100737: Purchase spend report that can be viewed supplier wise, raw material (item) wise, depot wise, month wise and year wise, from submitted purchase invoices. [[studio-ops]][{"op":"create_query_report","name":"Purchase Spend Dashboard","doctype"
+  - Create SQL query report "Purchase Spend Dashboard" on Cost Center (custom development, read only)
+
+## Explicit operations for 100738  (`01MB614VRM77CR4924KB613CM9`, risk medium)
+- Requirement 100738: Keep a history log of every change to selling and buying prices (Item Price) with who changed it and when. [[studio-ops]][{"op":"set_property","doctype":"Item Price","field":"","property":"track_changes","value":"1"}][[/studio-ops]]
+  - Set track_changes = 1 on Item Price (form level)
+
+## Explicit operations for 100739  (`01MB63TA9Z28001JB7NRNE3RZN`, risk medium)
+- Requirement 100739: Vendor PAN must be unique: the same PAN cannot be saved on two suppliers. [[studio-ops]][{"op":"set_property","doctype":"Supplier","fieldname":"custom_pan","property":"unique","value":"1"}][[/studio-ops]]
+  - Set unique = 1 on field "custom_pan" of Supplier
+
+## Explicit operations for 100740  (`01MB64EYJK8N8AAWV6ZSMT2VRW`, risk medium)
+- Requirement 100740: Alert the accounts team two days before a supplier invoice payout date so payments are made on schedule. [[studio-ops]][{"op":"create_notification","name":"Supplier Payment Due Alert","doctype":"Purchase Invoice","event":"Days Before","date
+  - Create system notification notification "Supplier Payment Due Alert" on Purchase Invoice (Days Before)
+
+## Explicit operations for 100741  (`01MB64HPAXTXCV8F1MZCSA5PAD`, risk medium)
+- Requirement 100741: A cheque register that lists all cheques received and issued with cheque number, date, party, amount and whether cleared or pending clearance. [[studio-ops]][{"op":"create_query_report","name":"Cheque Register","doctype":"Payment Entry","fi
+  - Create SQL query report "Cheque Register" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100742  (`01MB64R1G6E5SGGG7XHMK74A2D`, risk medium)
+- Requirement 100742: Imprest accounts hold an approved fund limit; reconcile each imprest account periodically and automatically flag any discrepancy between the imprest balance and actual expenditure. [[studio-ops]][{"op":"add_custom_field","doctype":"Account"
+  - Add Currency field "Approved Imprest Limit" (custom_imprest_limit) to Account
+  - Create SQL query report "Imprest Reconciliation" on Account (custom development, read only)
+  - Insert 1 starter record(s) into Account
+
+## Explicit operations for 100743  (`01MB65CSDF50REZHCBXG3594GD`, risk medium)
+- Requirement 100743: Consolidated budget summary: aggregate the budget proposals of all depots and branches at account level with automatic roll-up to unit totals and an organisation grand total, by scenario. [[studio-ops]][{"op":"create_query_report","name":"C
+  - Create SQL query report "Consolidated Budget Summary" on Budget Proposal (custom development, read only)
+
+## Explicit operations for 100744  (`01MB65H25DAT6YA8CDMK3XBT1F`, risk high)
+- Requirement 100744: Units can only input and amend their own budget: the depot manager may create and edit budget proposals only for their own depot cost centre, while the budget section can see all. [[studio-ops]][{"op":"add_permission","doctype":"Budget Prop
+  - Grant role "Depot Manager" on Budget Proposal (level 0): read, write, create
+  - Insert 1 starter record(s) into User Permission
+
+## Explicit operations for 100745  (`01MB667ZJ5SAY0WYSZ7T1679CA`, risk high)
+- Requirement 100745: The GM must be able to open a budget proposal that has reached IFA Concurred and give the final budget approval after the MoD decision is recorded. [[studio-ops]][{"op":"add_permission","doctype":"Budget Proposal","role":"GM","read":true,"w
+  - Grant role "GM" on Budget Proposal (level 0): read, write, report
+
+## Explicit operations for 100747  (`01MB66FKKS73D44NNSJSPPA0F3`, risk medium)
+- Requirement 100747: Snapshot report per budget head and unit: funds allocated, expenditure done, expenditure committed (requisitions and unbilled orders) and balance available, with automatic highlighting of abnormal figures where actual exceeds budget. [[stud
+  - Create SQL query report "Budget Head Snapshot" on Cost Center (custom development, read only)
+
+## Explicit operations for 100748  (`01MB66H28CGV7207P2T67F2N6C`, risk medium)
+- Requirement 100748: The GM, as final budget approver, can also open the budget head snapshot. [[studio-ops]][{"op":"create_query_report","name":"Budget Head Snapshot","doctype":"Cost Center","filters":[{"fieldname":"company","label":"Company","fieldtype":"Data
+  - Create SQL query report "Budget Head Snapshot" on Cost Center (custom development, read only)
+
+## Explicit operations for 100749  (`01MB66NE0C34SEMTKYCXHKRFEX`, risk medium)
+- Requirement 100749: Compare actual expenditure with budget by day, week, month, quarter, half year or year, showing the variance as an amount and as a percentage and the year-to-date actual. [[studio-ops]][{"op":"create_query_report","name":"Budget vs Actual A
+  - Create SQL query report "Budget vs Actual Analysis" on Cost Center (custom development, read only)
+
+## Explicit operations for 100750  (`01MB68P9R9S0Y92RM5WEWENGDF`, risk medium)
+- Requirement 100750: Add Cheque Status (Issued, Deposited, Cleared, Stopped, Dishonoured) and a reason field to Payment Entry, and a Cheque Default History report that lists dishonoured cheques per party. [[studio-ops]][{"op":"add_custom_field","doctype":"Payme
+  - Add Select field "Cheque Status" (custom_cheque_status) to Payment Entry after reference_date, options:  / Issued / Deposited / Cleared / Stopped / Dishonoured
+  - Add Small Text field "Stop or Dishonour Reason" (custom_dishonour_reason) to Payment Entry after custom_cheque_status
+  - Create SQL query report "Cheque Default History" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100752  (`01MB68S04D693JX8GE35QR989Y`, risk medium)
+- Requirement 100752: Let Cheque Status and its reason be updated after the payment is submitted, so stop payment and dishonour can be recorded later. [[studio-ops]][{"op":"set_property","doctype":"Payment Entry","fieldname":"custom_cheque_status","property":"al
+  - Set allow_on_submit = 1 on field "custom_cheque_status" of Payment Entry
+  - Set allow_on_submit = 1 on field "custom_dishonour_reason" of Payment Entry
+
+## Explicit operations for 100753  (`01MB68T38RTC4EDY97E2Z4ZJWJ`, risk medium)
+- Requirement 100753: Record the status of three existing cheque payments (cleared, dishonoured, stopped) for the demo. [[studio-ops]][{"op":"seed_records","doctype":"Payment Entry","key_field":"name","update_existing":true,"set_value":true,"records":[{"name":"A
+  - Insert 3 starter record(s) into Payment Entry
+
+## Explicit operations for 100755  (`01MB68XM8KQDYKJR745P8MEDJQ`, risk medium)
+- Requirement 100755: Imprest statement report, weekly or monthly, showing receipts, expenditure and net movement per imprest account from the live ledger. [[studio-ops]][{"op":"create_query_report","name":"Imprest Statement","doctype":"Account","filters":[{"fie
+  - Create SQL query report "Imprest Statement" on Account (custom development, read only)
+
+## Explicit operations for 100756  (`01MB694M77XZPYV4EXW0S0B38W`, risk medium)
+- Requirement 100756: Depot liquidity position: for each depot the cash and bank balance, receivables, open sales quotations, open purchase orders, unpaid purchase invoices, salary cost to date and annual budget, with a net liquidity figure. [[studio-ops]][{"op"
+  - Create SQL query report "Depot Liquidity Position" on Cost Center (custom development, read only)
+
+## Explicit operations for 100757  (`01MB69655G6GBB63A41BWAQAHV`, risk medium)
+- Requirement 100757: Depot liquidity position, corrected: cash and bank, receivables, open purchase orders, unpaid purchase invoices, salary cost to date and annual budget per depot, with a net liquidity figure. [[studio-ops]][{"op":"create_query_report","name"
+  - Create SQL query report "Depot Liquidity Position" on Cost Center (custom development, read only)
+
+## Explicit operations for 100759  (`01MB6A17JCRY3GAZ7Q2NS4KKZM`, risk medium)
+- Requirement 100759: Keep a change history on Bank Guarantee so every edit to guarantee details shows who changed what and when (FRS 833). [[studio-ops]][{"op":"set_property","doctype":"Bank Guarantee","property":"track_changes","value":"1"}][[/studio-ops]]
+  - Set track_changes = 1 on Bank Guarantee (form level)
+
+## Explicit operations for 100760  (`01MB6A90S77A9SF37014THVEJB`, risk medium)
+- Requirement 100760: Alert depot manager and supplier when a payment is released, and alert approvers when a voucher is pending at their level (FRS 898, 759, 750). [[studio-ops]][{"op":"create_notification","name":"Supplier Payment Released Notice","doctype":"P
+  - Create system notification notification "Supplier Payment Released Notice" on Payment Entry (Submit)
+  - Create system notification notification "Voucher Pending Approval Alert" on Purchase Invoice (Value Change)
+
+## Explicit operations for 100762  (`01MB6B0YJK7S8N9BZ3DS6WAP9S`, risk low)
+- Requirement 100762: Tie each sales quotation to a depot so depot liquidity can count it (FRS 687). [[studio-ops]][{"op":"add_custom_field","doctype":"Quotation","fieldname":"custom_depot","label":"Depot","fieldtype":"Link","options":"Cost Center","insert_after
+  - Add Link field "Depot" (custom_depot) to Quotation after party_name, options: Cost Center
+
+## Explicit operations for 100765  (`01MB6B6RA1F688SGQ8VAYWD3CX`, risk medium)
+- Requirement 100765: Depot Liquidity Position: add open sales quotations by depot (FRS 687). [[studio-ops]][{"op":"create_query_report","name":"Depot Liquidity Position","doctype":"Cost Center","filters":[{"fieldname":"fy","label":"Fiscal Year","fieldtype":"Dat
+  - Create SQL query report "Depot Liquidity Position" on Cost Center (custom development, read only)
+
+## Explicit operations for 100766  (`01MB6B7VYJP1GJK4K4PJ66PX1F`, risk medium)
+- Requirement 100766: Show Budget Proposal status with the BA labels New, In Process, For Approval, Completed, Released next to our workflow state (FRS 472, 473). [[studio-ops]][{"op":"create_query_report","name":"Budget Proposal BA Status","doctype":"Budget Pro
+  - Create SQL query report "Budget Proposal BA Status" on Budget Proposal (custom development, read only)
+
+## Explicit operations for 100767  (`01MB6BC6ABPPPT4N4G8N8QW6A9`, risk medium)
+- Requirement 100767: Exception report of areas over budget, and budget variance for current month, year to date, inception to date and fiscal year (FRS 561, 575). [[studio-ops]][{"op":"create_query_report","name":"Budget Exception Report","doctype":"Budget","fi
+  - Create SQL query report "Budget Exception Report" on Budget (custom development, read only)
+  - Create SQL query report "Budget Variance by Period" on Budget (custom development, read only)
+
+## Explicit operations for 100769  (`01MB6C41F0JQHZYNS0WJT2RJED`, risk medium)
+- Requirement 100769: Registration masters: give each new supplier a unique supplier number and show Location with Sub-location (FRS 409). [[studio-ops]][{"op":"set_setting","doctype":"Buying Settings","field":"supp_master_name","value":"Naming Series"},{"op":"s
+  - Set Buying Settings › supp_master_name = Naming Series
+  - Insert 1 starter record(s) into Location
+  - Insert 1 starter record(s) into Location
+
+## Explicit operations for 100770  (`01MB6C9HXGJN4PJDHCMJ1AHSMS`, risk medium)
+- Requirement 100770: Mark orders not executed within the delivery period as lapsed and restrict suppliers who fail to deliver three orders in a year (FRS 229, 230). [[studio-ops]][{"op":"add_custom_field","doctype":"Purchase Order","fieldname":"custom_po_lapsed
+  - Add Check field "Order Lapsed" (custom_po_lapsed) to Purchase Order after schedule_date
+  - Create daily scheduled job "Lapse undelivered orders and restrict repeat defaulters"
+
+## Explicit operations for 100771  (`01MB6CJ707PN6Z0SSADG5GKXKF`, risk medium)
+- Requirement 100771: Add the approved temporary credit to the URC credit limit automatically and take it back after the payment cycle (FRS 272, 273). [[studio-ops]][{"op":"add_custom_field","doctype":"Temporary Credit Request","fieldname":"custom_credit_applied
+  - Add Check field "Credit Applied" (custom_credit_applied) to Temporary Credit Request after amount
+  - Add Check field "Credit Revoked" (custom_credit_revoked) to Temporary Credit Request after custom_credit_applied
+  - Create daily scheduled job "Apply and revoke URC temporary credit"
+
+## Explicit operations for 100772  (`01MB6CTMJTBXTM7CRS213F15GC`, risk medium)
+- Requirement 100772: Liquor off-take calculation from provisional demand with lead time, administrative time, sale period and reserve (FRS 205, 209, 218). [[studio-ops]][{"op":"create_query_report","name":"Liquor Offtake Calculation","doctype":"Item","filters":
+  - Create SQL query report "Liquor Offtake Calculation" on Item (custom development, read only)
+
+## Explicit operations for 100773  (`01MB6D7E22VDN7T3VFEHHRK7MH`, risk medium)
+- Requirement 100773: Alert for accounts with an odd balance, and for units that have spent less than a set percent of their quarterly target near quarter end (FRS 778, 626). [[studio-ops]][{"op":"create_query_report","name":"Odd Balances Alert","doctype":"Accou
+  - Create SQL query report "Odd Balances Alert" on Account (custom development, read only)
+  - Create SQL query report "Quarterly Expenditure Target" on Budget (custom development, read only)
+  - Create daily scheduled job "Quarterly expenditure target alert"
+
+## Explicit operations for 100775  (`01MB6DTJ81WBSP0R3Y96N37CAE`, risk medium)
+- Requirement 100775: Depot receipts awaiting invoice and PO receipts and rejections reports (FRS 905, 872). [[studio-ops]][{"op":"create_query_report","name":"Depot Receipts Awaiting Invoice","doctype":"Purchase Receipt","filters":[{"fieldname":"company","label
+  - Create SQL query report "Depot Receipts Awaiting Invoice" on Purchase Receipt (custom development, read only)
+  - Create SQL query report "PO Receipts and Rejections" on Purchase Order (custom development, read only)
+
+## Explicit operations for 100776  (`01MB6DX435K6G71YB48HEPQJ1R`, risk medium)
+- Requirement 100776: Automatically open the next fiscal year before the current one ends (FRS 783). [[studio-ops]][{"op":"create_scheduled_job","name":"Open next fiscal year automatically","frequency":"Daily","script":"WINDOW_DAYS = 120\ntoday = frappe.utils.ge
+  - Create daily scheduled job "Open next fiscal year automatically"
+
+## Explicit operations for 100777  (`01MB6E169HW3X8A5PMEEAQHXNX`, risk medium)
+- Requirement 100777: Monthly budget phasing for depots with heavier spend in the second half (FRS 548). [[studio-ops]][{"op":"seed_records","doctype":"Monthly Distribution","key_field":"distribution_id","records":[{"distribution_id":"CSD Year-End Heavy Spend","
+  - Insert 1 starter record(s) into Monthly Distribution
+
+## Explicit operations for 100778  (`01MB6E717RECGCPFP2DZS8T4W3`, risk medium)
+- Requirement 100778: Consolidated expenditure report against cash assigned, for the Controller of Defence Accounts (FRS 640). [[studio-ops]][{"op":"create_query_report","name":"CDA Cash Assignment Report","doctype":"Budget","filters":[{"fieldname":"fy","label":
+  - Create SQL query report "CDA Cash Assignment Report" on Budget (custom development, read only)
+
+## Explicit operations for 100779  (`01MB6E903ECQ60H0R2D82KEVN3`, risk medium)
+- Requirement 100779: Cheques deposited against cheques credited by the bank, by bank account number (FRS 670). [[studio-ops]][{"op":"create_query_report","name":"Cheques Deposited vs Credited","doctype":"Payment Entry","filters":[{"fieldname":"company","label":
+  - Create SQL query report "Cheques Deposited vs Credited" on Payment Entry (custom development, read only)
+
+## Explicit operations for 100780  (`01MB6EDG98WDEDBF093M5K53Q4`, risk medium)
+- Requirement 100780: Details of all inter-unit transfers from the HO account to unit accounts with UTR number (FRS 667, 668). [[studio-ops]][{"op":"create_query_report","name":"Inter Unit Transfers","doctype":"Payment Entry","filters":[{"fieldname":"company","l
+  - Create SQL query report "Inter Unit Transfers" on Payment Entry (custom development, read only)
 

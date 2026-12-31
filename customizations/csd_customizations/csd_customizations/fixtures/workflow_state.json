@@ -368,5 +368,25 @@
   "doctype": "Workflow State",
   "name": "AGM Review",
   "workflow_state_name": "AGM Review"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Submitted to Depot",
+  "workflow_state_name": "Submitted to Depot"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Forwarded to F&A",
+  "workflow_state_name": "Forwarded to F&A"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Acknowledged by F&A",
+  "workflow_state_name": "Acknowledged by F&A"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Pending Superior Approval",
+  "workflow_state_name": "Pending Superior Approval"
  }
 ]

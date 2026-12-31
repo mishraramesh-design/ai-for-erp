@@ -312,5 +312,81 @@
   "dashboard_name": "Finance Control",
   "doctype": "Dashboard",
   "name": "Finance Control"
+ },
+ {
+  "cards": [
+   {
+    "card": "Fin Unreconciled Bank Transactions"
+   },
+   {
+    "card": "Fin Overdue Purchase Invoices"
+   },
+   {
+    "card": "Fin Overdue Sales Invoices"
+   },
+   {
+    "card": "Fin Budgets Active"
+   },
+   {
+    "card": "Fin Fund Requisitions Pending"
+   }
+  ],
+  "charts": [
+   {
+    "chart": "Fin Payments Paid by Month",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Receipts by Month",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Purchase Invoices by Month",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Sales Invoices by Month",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Journals by Type",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Bank Transactions by Status",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Stock Movement by Warehouse",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Sales Invoices by Cost Center",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Purchase Invoices by Cost Center",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Budget Proposals by Status",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Reappropriations by Status",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Fund Allocations by Cost Center",
+    "width": "Half"
+   },
+   {
+    "chart": "Fin Fund Requisitions by Depot",
+    "width": "Half"
+   }
+  ],
+  "dashboard_name": "Finance MIS",
+  "doctype": "Dashboard",
+  "name": "Finance MIS"
  }
 ]

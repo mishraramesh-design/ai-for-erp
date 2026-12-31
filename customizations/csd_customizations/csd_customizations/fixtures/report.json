@@ -806,5 +806,1674 @@
     "role": "AAO Coordinator"
    }
   ]
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [], \"fields\": [[\"name\", \"Material Request\"], [\"customer\", \"Material Request\"], [\"transaction_date\", \"Material Request\"], [\"schedule_date\", \"Material Request\"], [\"workflow_state\", \"Material Request\"], [\"status\", \"Material Request\"], [\"set_warehouse\", \"Material Request\"]], \"order_by\": \"`tabMaterial Request`.`modified` desc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "SCM URC Demand Status",
+  "ref_doctype": "Material Request",
+  "report_name": "SCM URC Demand Status",
+  "report_type": "Report Builder",
+  "roles": []
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [], \"fields\": [[\"name\", \"Purchase Order\"], [\"supplier\", \"Purchase Order\"], [\"set_warehouse\", \"Purchase Order\"], [\"transaction_date\", \"Purchase Order\"], [\"schedule_date\", \"Purchase Order\"], [\"custom_order_category\", \"Purchase Order\"], [\"status\", \"Purchase Order\"], [\"grand_total\", \"Purchase Order\"]], \"order_by\": \"`tabPurchase Order`.`modified` desc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "SCM PO Lead Time by Depot",
+  "ref_doctype": "Purchase Order",
+  "report_name": "SCM PO Lead Time by Depot",
+  "report_type": "Report Builder",
+  "roles": []
+ },
+ {
+  "doctype": "Report",
+  "is_standard": "No",
+  "json": "{\"filters\": [[\"URC Loan Request\", \"workflow_state\", \"=\", \"Disbursed\", false]], \"fields\": [[\"name\", \"URC Loan Request\"], [\"urc\", \"URC Loan Request\"], [\"custom_loan_direction\", \"URC Loan Request\"], [\"custom_loan_type\", \"URC Loan Request\"], [\"custom_loan_source\", \"URC Loan Request\"], [\"amount\", \"URC Loan Request\"], [\"custom_interest_rate\", \"URC Loan Request\"], [\"custom_instalment_amount\", \"URC Loan Request\"], [\"custom_next_due_date\", \"URC Loan Request\"], [\"custom_penalty_rate\", \"URC Loan Request\"], [\"workflow_state\", \"URC Loan Request\"]], \"order_by\": \"`tabURC Loan Request`.`custom_next_due_date` asc\", \"add_totals_row\": 0, \"page_length\": 20, \"column_widths\": {}, \"group_by\": null}",
+  "name": "URC Loan Repayment Status",
+  "ref_doctype": "URC Loan Request",
+  "report_name": "URC Loan Repayment Status",
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [],
+  "is_standard": "No",
+  "name": "Cash Flow Forecast Test",
+  "query": "WITH RECURSIVE m AS (\nSELECT CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE) AS ms\nUNION ALL\nSELECT DATE_ADD(ms, INTERVAL 1 MONTH) FROM m WHERE ms < DATE_ADD(CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE), INTERVAL 10 MONTH)\n),\nob AS (SELECT COALESCE(SUM(g.debit - g.credit),0) AS bal FROM `tabGL Entry` g JOIN `tabAccount` a ON a.name = g.account WHERE a.account_type IN ('Bank','Cash') AND g.is_cancelled = 0 AND g.company = 'AI-Test'),\nrin AS (SELECT DATE_FORMAT(GREATEST(DATE_ADD(due_date, INTERVAL 0 DAY), CURDATE()),'%%Y-%%m-01') AS mth, SUM(outstanding_amount) AS amt FROM `tabSales Invoice` WHERE docstatus = 1 AND outstanding_amount > 0 AND company = 'AI-Test' GROUP BY mth),\npout AS (SELECT DATE_FORMAT(GREATEST(DATE_ADD(due_date, INTERVAL 0 DAY), CURDATE()),'%%Y-%%m-01') AS mth, SUM(outstanding_amount) AS amt FROM `tabPurchase Invoice` WHERE docstatus = 1 AND outstanding_amount > 0 AND company = 'AI-Test' GROUP BY mth),\nlo AS (SELECT DATE_FORMAT(GREATEST(r.custom_due_date, CURDATE()),'%%Y-%%m-01') AS mth, SUM(CASE WHEN l.custom_loan_direction = 'Given' THEN r.custom_instalment_amount ELSE 0 END) AS lin, SUM(CASE WHEN l.custom_loan_direction = 'Taken' THEN r.custom_instalment_amount ELSE 0 END) AS lout FROM `tabURC Loan Repayment` r JOIN `tabURC Loan Request` l ON l.name = r.parent WHERE r.custom_payment_status = 'Unpaid' GROUP BY mth)\nSELECT x.ms AS \"Month:Date:100\", ROUND(ob.bal + x.cum - x.net, 2) AS \"Opening Balance:Currency:130\", ROUND(x.rec, 2) AS \"Receivables Due:Currency:130\", ROUND(x.lin, 2) AS \"Loan Recoveries:Currency:120\", ROUND(x.pay, 2) AS \"Payables Due:Currency:130\", ROUND(x.lout, 2) AS \"Loan Repayments:Currency:120\", ROUND(x.asm, 2) AS \"Assumed Payroll and Other:Currency:140\", ROUND(x.net, 2) AS \"Net Cash Flow:Currency:130\", ROUND(ob.bal + x.cum, 2) AS \"Closing Balance:Currency:130\"\nFROM (SELECT m.ms, COALESCE(rin.amt,0) AS rec, COALESCE(lo.lin,0) AS lin, COALESCE(pout.amt,0) AS pay, COALESCE(lo.lout,0) AS lout, 0 + 0 AS asm, COALESCE(rin.amt,0) + COALESCE(lo.lin,0) - COALESCE(pout.amt,0) - COALESCE(lo.lout,0) - 0 - 0 AS net, SUM(COALESCE(rin.amt,0) + COALESCE(lo.lin,0) - COALESCE(pout.amt,0) - COALESCE(lo.lout,0) - 0 - 0) OVER (ORDER BY m.ms) AS cum FROM m LEFT JOIN rin ON rin.mth = DATE_FORMAT(m.ms,'%%Y-%%m-01') LEFT JOIN pout ON pout.mth = DATE_FORMAT(m.ms,'%%Y-%%m-01') LEFT JOIN lo ON lo.mth = DATE_FORMAT(m.ms,'%%Y-%%m-01')) x CROSS JOIN ob ORDER BY x.ms",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Cash Flow Forecast Test",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [],
+  "is_standard": "No",
+  "name": "Manual Cash Forecast",
+  "query": "SELECT `category` AS `Category:Data:200`, `forecast_date` AS `Forecast Date:Date:130`, SUM(`amount`) AS `Forecast Amount:Currency:150` FROM `tabCash Forecast Line` GROUP BY `category`, `forecast_date` ORDER BY `category`, `forecast_date`",
+  "ref_doctype": "Cash Forecast Line",
+  "report_name": "Manual Cash Forecast",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Link",
+    "label": "Company",
+    "mandatory": 1,
+    "options": "Company"
+   },
+   {
+    "default": "AI-Test - A",
+    "fieldname": "cost_center",
+    "fieldtype": "Link",
+    "label": "Cost Center (HO / area / depot level)",
+    "mandatory": 1,
+    "options": "Cost Center"
+   },
+   {
+    "default": "Scheduled only",
+    "fieldname": "projection",
+    "fieldtype": "Select",
+    "label": "Trend Projection",
+    "mandatory": 1,
+    "options": "Scheduled only\nAverage of last 3 months\nSame month last year"
+   },
+   {
+    "default": "0",
+    "fieldname": "collection_delay_days",
+    "fieldtype": "Data",
+    "label": "Customer Collection Delay (days)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "0",
+    "fieldname": "payment_delay_days",
+    "fieldtype": "Data",
+    "label": "Supplier Payment Delay (days)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "0",
+    "fieldname": "monthly_payroll",
+    "fieldtype": "Data",
+    "label": "Assumed Monthly Payroll",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "0",
+    "fieldname": "other_monthly_outflow",
+    "fieldtype": "Data",
+    "label": "Other Monthly Outflow",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Cash Flow Forecast 12 Months",
+  "query": "WITH RECURSIVE m AS (\nSELECT CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE) AS ms UNION ALL SELECT DATE_ADD(ms, INTERVAL 1 MONTH) FROM m WHERE ms < DATE_ADD(CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE), INTERVAL 11 MONTH)),\nob AS (SELECT COALESCE(SUM(g.debit - g.credit),0) - COALESCE((SELECT SUM(CASE WHEN p.payment_type = 'Receive' THEN p.paid_amount ELSE -p.paid_amount END) FROM `tabPayment Entry` p WHERE p.docstatus = 1 AND p.company = %(company)s AND p.reference_date > CURDATE() AND p.clearance_date IS NULL),0) AS bal FROM `tabGL Entry` g JOIN `tabAccount` a ON a.name = g.account WHERE a.account_type IN ('Bank','Cash') AND g.is_cancelled = 0 AND g.company = %(company)s),\nrin AS (SELECT DATE_FORMAT(GREATEST(DATE_ADD(due_date, INTERVAL CAST(%(collection_delay_days)s AS SIGNED) DAY), CURDATE()),'%%Y-%%m-01') AS mth, SUM(outstanding_amount) AS amt FROM `tabSales Invoice` WHERE docstatus = 1 AND outstanding_amount > 0 AND company = %(company)s AND (IFNULL(%(cost_center)s,'') = '' OR name IN (SELECT i.parent FROM `tabSales Invoice Item` i WHERE i.cost_center IN (SELECT c.name FROM `tabCost Center` c JOIN `tabCost Center` p ON p.name = %(cost_center)s WHERE c.lft >= p.lft AND c.rgt <= p.rgt))) GROUP BY mth),\npout AS (SELECT DATE_FORMAT(GREATEST(DATE_ADD(due_date, INTERVAL CAST(%(payment_delay_days)s AS SIGNED) DAY), CURDATE()),'%%Y-%%m-01') AS mth, SUM(outstanding_amount) AS amt FROM `tabPurchase Invoice` WHERE docstatus = 1 AND outstanding_amount > 0 AND company = %(company)s AND (IFNULL(%(cost_center)s,'') = '' OR name IN (SELECT i.parent FROM `tabPurchase Invoice Item` i WHERE i.cost_center IN (SELECT c.name FROM `tabCost Center` c JOIN `tabCost Center` p ON p.name = %(cost_center)s WHERE c.lft >= p.lft AND c.rgt <= p.rgt))) GROUP BY mth),\npd AS (SELECT DATE_FORMAT(reference_date,'%%Y-%%m-01') AS mth, SUM(CASE WHEN payment_type = 'Receive' THEN paid_amount ELSE 0 END) AS pdi, SUM(CASE WHEN payment_type = 'Pay' THEN paid_amount ELSE 0 END) AS pdo FROM `tabPayment Entry` WHERE docstatus = 1 AND company = %(company)s AND reference_date > CURDATE() AND clearance_date IS NULL GROUP BY mth),\nlo AS (SELECT DATE_FORMAT(GREATEST(r.custom_due_date, CURDATE()),'%%Y-%%m-01') AS mth, SUM(CASE WHEN l.custom_loan_direction = 'Given' THEN r.custom_instalment_amount ELSE 0 END) AS lin, SUM(CASE WHEN l.custom_loan_direction = 'Taken' THEN r.custom_instalment_amount ELSE 0 END) AS lout FROM `tabURC Loan Repayment` r JOIN `tabURC Loan Request` l ON l.name = r.parent WHERE r.custom_payment_status = 'Unpaid' GROUP BY mth),\nmf AS (SELECT DATE_FORMAT(GREATEST(forecast_date, CURDATE()),'%%Y-%%m-01') AS mth, SUM(CASE WHEN flow = 'Inflow' AND category = 'Interest Received' THEN amount ELSE 0 END) AS mir, SUM(CASE WHEN flow = 'Inflow' AND category = 'Loan Drawdown' THEN amount ELSE 0 END) AS mld, SUM(CASE WHEN flow = 'Inflow' AND category = 'Net Surplus' THEN amount ELSE 0 END) AS mns, SUM(CASE WHEN flow = 'Inflow' AND category NOT IN ('Interest Received','Loan Drawdown','Net Surplus') THEN amount ELSE 0 END) AS mci, SUM(CASE WHEN flow = 'Outflow' AND category = 'Capital Projects' THEN amount ELSE 0 END) AS mcap, SUM(CASE WHEN flow = 'Outflow' AND category = 'Revenue Expenditure' THEN amount ELSE 0 END) AS mrev, SUM(CASE WHEN flow = 'Outflow' AND category = 'Interest Payment' THEN amount ELSE 0 END) AS mint, SUM(CASE WHEN flow = 'Outflow' AND category = 'Tax' THEN amount ELSE 0 END) AS mtax, SUM(CASE WHEN flow = 'Outflow' AND category = 'Dividend' THEN amount ELSE 0 END) AS mdiv, SUM(CASE WHEN flow = 'Outflow' AND category NOT IN ('Capital Projects','Revenue Expenditure','Interest Payment','Tax','Dividend') THEN amount ELSE 0 END) AS moth FROM `tabCash Forecast Entry` WHERE company = %(company)s GROUP BY mth)\nSELECT x.ms AS \"Month:Date:100\", ROUND(ob.bal + x.cum - x.net, 2) AS \"Opening Balance:Currency:130\",\nROUND(x.rec,2) AS \"Customers (invoices due):Currency:130\", ROUND(x.pdi,2) AS \"Post-dated Receipts:Currency:120\", ROUND(x.lin,2) AS \"Loan Recoveries:Currency:110\", ROUND(x.mir,2) AS \"Interest Received:Currency:110\", ROUND(x.mld,2) AS \"Loan Drawdown:Currency:110\", ROUND(x.mns,2) AS \"Net Surplus:Currency:100\", ROUND(x.mci,2) AS \"Maturing Deposits and Other Inflows:Currency:120\", ROUND(x.tin,2) AS \"Trend Inflow:Currency:110\",\nROUND(x.pay,2) AS \"Suppliers (invoices due):Currency:130\", ROUND(x.pdo,2) AS \"Post-dated Payments:Currency:120\", ROUND(x.lout,2) AS \"Loan Repayments:Currency:110\", ROUND(x.mcap,2) AS \"Capital Projects:Currency:110\", ROUND(x.mrev,2) AS \"Revenue Expenditure:Currency:110\", ROUND(x.mint,2) AS \"Interest Payment:Currency:110\", ROUND(x.mtax,2) AS \"Tax:Currency:90\", ROUND(x.mdiv,2) AS \"Dividend:Currency:90\", ROUND(x.moth,2) AS \"Investments, FD Placements and Other Outflows:Currency:120\", ROUND(x.asm,2) AS \"Assumed Payroll and Other:Currency:130\", ROUND(x.tout,2) AS \"Trend Outflow:Currency:110\",\nROUND(x.net,2) AS \"Net Cash Flow:Currency:120\", ROUND(ob.bal + x.cum,2) AS \"Closing Balance:Currency:130\"\nFROM (SELECT c.*, SUM(c.net) OVER (ORDER BY c.ms) AS cum FROM (SELECT b.*, (b.rec + b.pdi + b.lin + b.mir + b.mld + b.mns + b.mci + b.tin) - (b.pay + b.pdo + b.lout + b.mcap + b.mrev + b.mint + b.mtax + b.mdiv + b.moth + b.asm + b.tout) AS net FROM (SELECT m.ms, COALESCE(rin.amt,0) AS rec, COALESCE(pd.pdi,0) AS pdi, COALESCE(lo.lin,0) AS lin, COALESCE(mf.mir,0) AS mir, COALESCE(mf.mld,0) AS mld, COALESCE(mf.mns,0) AS mns, COALESCE(mf.mci,0) AS mci, COALESCE(pout.amt,0) AS pay, COALESCE(pd.pdo,0) AS pdo, COALESCE(lo.lout,0) AS lout, COALESCE(mf.mcap,0) AS mcap, COALESCE(mf.mrev,0) AS mrev, COALESCE(mf.mint,0) AS mint, COALESCE(mf.mtax,0) AS mtax, COALESCE(mf.mdiv,0) AS mdiv, COALESCE(mf.moth,0) AS moth, CAST(%(monthly_payroll)s AS DECIMAL(18,2)) + CAST(%(other_monthly_outflow)s AS DECIMAL(18,2)) AS asm, CASE %(projection)s WHEN 'Average of last 3 months' THEN (SELECT COALESCE(SUM(paid_amount),0)/3 FROM `tabPayment Entry` WHERE docstatus = 1 AND payment_type = 'Receive' AND company = %(company)s AND posting_date >= DATE_SUB(CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE), INTERVAL 3 MONTH) AND posting_date < CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE)) WHEN 'Same month last year' THEN (SELECT COALESCE(SUM(paid_amount),0) FROM `tabPayment Entry` WHERE docstatus = 1 AND payment_type = 'Receive' AND company = %(company)s AND posting_date >= DATE_SUB(m.ms, INTERVAL 1 YEAR) AND posting_date < DATE_ADD(DATE_SUB(m.ms, INTERVAL 1 YEAR), INTERVAL 1 MONTH)) ELSE 0 END AS tin, CASE %(projection)s WHEN 'Average of last 3 months' THEN (SELECT COALESCE(SUM(paid_amount),0)/3 FROM `tabPayment Entry` WHERE docstatus = 1 AND payment_type = 'Pay' AND company = %(company)s AND posting_date >= DATE_SUB(CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE), INTERVAL 3 MONTH) AND posting_date < CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE)) WHEN 'Same month last year' THEN (SELECT COALESCE(SUM(paid_amount),0) FROM `tabPayment Entry` WHERE docstatus = 1 AND payment_type = 'Pay' AND company = %(company)s AND posting_date >= DATE_SUB(m.ms, INTERVAL 1 YEAR) AND posting_date < DATE_ADD(DATE_SUB(m.ms, INTERVAL 1 YEAR), INTERVAL 1 MONTH)) ELSE 0 END AS tout FROM m LEFT JOIN rin ON rin.mth = DATE_FORMAT(m.ms,'%%Y-%%m-01') LEFT JOIN pout ON pout.mth = DATE_FORMAT(m.ms,'%%Y-%%m-01') LEFT JOIN pd ON pd.mth = DATE_FORMAT(m.ms,'%%Y-%%m-01') LEFT JOIN lo ON lo.mth = DATE_FORMAT(m.ms,'%%Y-%%m-01') LEFT JOIN mf ON mf.mth = DATE_FORMAT(m.ms,'%%Y-%%m-01')) b) c) x CROSS JOIN ob ORDER BY x.ms",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Cash Flow Forecast 12 Months",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   },
+   {
+    "default": "5",
+    "fieldname": "growth_percent",
+    "fieldtype": "Float",
+    "label": "Growth %",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "3",
+    "fieldname": "inflation_percent",
+    "fieldtype": "Float",
+    "label": "Inflation %",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "0",
+    "fieldname": "fixed_addition",
+    "fieldtype": "Data",
+    "label": "Fixed Addition",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget Formula Planner",
+  "query": "SELECT t.name AS \"Budget Proposal:Link/Budget Proposal:140\", t.cost_center AS \"Cost Center:Link/Cost Center:150\", t.account AS \"Account:Link/Account:170\", ROUND(t.base,2) AS \"Base (previous year):Currency:130\", ROUND(t.base * (1 + %(growth_percent)s/100) * (1 + %(inflation_percent)s/100) + CAST(%(fixed_addition)s AS DECIMAL(18,2)),2) AS \"Formula Amount:Currency:130\", t.proposed_amount AS \"Proposed Amount:Currency:130\", ROUND(t.proposed_amount - (t.base * (1 + %(growth_percent)s/100) * (1 + %(inflation_percent)s/100) + CAST(%(fixed_addition)s AS DECIMAL(18,2))),2) AS \"Difference:Currency:120\" FROM (SELECT bp.name, bp.cost_center, bp.account, bp.proposed_amount, COALESCE(NULLIF((SELECT SUM(g.debit - g.credit) FROM `tabGL Entry` g WHERE g.is_cancelled = 0 AND g.account = bp.account AND g.cost_center = bp.cost_center AND g.posting_date BETWEEN DATE_SUB(fy.year_start_date, INTERVAL 1 YEAR) AND DATE_SUB(fy.year_start_date, INTERVAL 1 DAY)),0), bp.custom_previous_year_amount, 0) AS base FROM `tabBudget Proposal` bp JOIN `tabFiscal Year` fy ON fy.name = bp.financial_year WHERE bp.financial_year = %(financial_year)s) t ORDER BY t.cost_center, t.account",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Budget Formula Planner",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   },
+   {
+    "default": "AI-Test - A",
+    "fieldname": "cost_center",
+    "fieldtype": "Link",
+    "label": "Higher-level Cost Center",
+    "mandatory": 1,
+    "options": "Cost Center"
+   },
+   {
+    "default": "1000000",
+    "fieldname": "amount",
+    "fieldtype": "Currency",
+    "label": "Amount to Allocate",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "Budget proposals (requirement)",
+    "fieldname": "basis",
+    "fieldtype": "Select",
+    "label": "Apportion By",
+    "mandatory": 1,
+    "options": "Previous year actual\nBudget proposals (requirement)\nEqual split"
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget Pro-rata Allocation",
+  "query": "WITH leaf AS (SELECT c.name FROM `tabCost Center` c JOIN `tabCost Center` p ON p.name = %(cost_center)s WHERE c.lft > p.lft AND c.rgt < p.rgt AND c.is_group = 0),\nact AS (SELECT g.cost_center AS cc, SUM(g.debit - g.credit) AS v FROM `tabGL Entry` g JOIN `tabAccount` a ON a.name = g.account AND a.root_type = 'Expense' JOIN `tabFiscal Year` fy ON fy.name = %(financial_year)s WHERE g.is_cancelled = 0 AND g.posting_date BETWEEN DATE_SUB(fy.year_start_date, INTERVAL 1 YEAR) AND DATE_SUB(fy.year_start_date, INTERVAL 1 DAY) GROUP BY g.cost_center),\nreq AS (SELECT b.cost_center AS cc, SUM(b.proposed_amount) AS v FROM `tabBudget Proposal` b WHERE b.financial_year = %(financial_year)s AND b.docstatus < 2 GROUP BY b.cost_center),\nw AS (SELECT l.name, CASE WHEN %(basis)s = 'Previous year actual' THEN GREATEST(COALESCE(act.v,0),0) WHEN %(basis)s = 'Budget proposals (requirement)' THEN GREATEST(COALESCE(req.v,0),0) ELSE 1 END AS wt FROM leaf l LEFT JOIN act ON act.cc = l.name LEFT JOIN req ON req.cc = l.name),\ntot AS (SELECT SUM(wt) AS s, COUNT(*) AS n FROM w)\nSELECT w.name AS \"Cost Center:Link/Cost Center:170\", ROUND(CASE WHEN tot.s > 0 THEN w.wt / tot.s ELSE 1 / tot.n END * 100,2) AS \"Share %%:Float:90\", ROUND(CASE WHEN tot.s > 0 THEN w.wt / tot.s ELSE 1 / tot.n END * %(amount)s,2) AS \"Allocated Amount:Currency:150\" FROM w CROSS JOIN tot ORDER BY w.name",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Budget Pro-rata Allocation",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   },
+   {
+    "default": "10",
+    "fieldname": "capex_rate",
+    "fieldtype": "Float",
+    "label": "Depreciation Rate on New Capex %",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "6",
+    "fieldname": "months_in_service",
+    "fieldtype": "Int",
+    "label": "Average Months in Service in Year",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Depreciation Budget",
+  "query": "WITH fy AS (SELECT year_start_date AS s, year_end_date AS e FROM `tabFiscal Year` WHERE name = %(financial_year)s),\nd AS (SELECT 1 AS k, 'Existing asset' AS src, ads.asset AS ref, SUM(ds.depreciation_amount) AS amt FROM `tabAsset Depreciation Schedule` ads JOIN `tabDepreciation Schedule` ds ON ds.parent = ads.name CROSS JOIN fy WHERE ads.docstatus < 2 AND ads.status <> 'Cancelled' AND ds.schedule_date BETWEEN fy.s AND fy.e GROUP BY ads.asset\nUNION ALL SELECT 2, 'Budgeted capex', cfe.name, cfe.amount * %(capex_rate)s / 100 * %(months_in_service)s / 12 FROM `tabCash Forecast Entry` cfe CROSS JOIN fy WHERE cfe.category = 'Capital Projects' AND cfe.forecast_date BETWEEN fy.s AND fy.e)\nSELECT z.src AS \"Source:Data:140\", z.ref AS \"Reference:Data:170\", ROUND(z.amt,2) AS \"Depreciation Budget:Currency:150\" FROM (SELECT k, src, ref, amt FROM d UNION ALL SELECT 3, 'Total', '', SUM(amt) FROM d) z ORDER BY z.k, z.ref",
+  "ref_doctype": "Asset",
+  "report_name": "Depreciation Budget",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   },
+   {
+    "default": "2026-04-01",
+    "fieldname": "from_date",
+    "fieldtype": "Date",
+    "label": "From Date",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "2027-03-31",
+    "fieldname": "to_date",
+    "fieldtype": "Date",
+    "label": "To Date",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "30",
+    "fieldname": "timeline_days",
+    "fieldtype": "Int",
+    "label": "Prescribed Timeline (days)",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Modified Appropriation Return",
+  "query": "SELECT 'Budget Proposal' AS \"Type:Data:120\", bp.name AS \"Reference:Data:150\", bp.cost_center AS \"From Cost Center:Link/Cost Center:150\", bp.cost_center AS \"To Cost Center:Link/Cost Center:150\", bp.custom_mod_amount AS \"Amount:Currency:120\", bp.custom_mod_date AS \"Date:Date:100\", bp.workflow_state AS \"Status:Data:120\", DATEDIFF(CURDATE(), bp.custom_mod_date) AS \"Days Since:Int:90\", CASE WHEN bp.workflow_state <> 'Approved' AND DATEDIFF(CURDATE(), bp.custom_mod_date) > %(timeline_days)s THEN 'Overdue' ELSE 'Within timeline' END AS \"Timeline Status:Data:130\" FROM `tabBudget Proposal` bp WHERE bp.financial_year = %(financial_year)s AND bp.custom_mod_amount <> 0 AND bp.custom_mod_date BETWEEN %(from_date)s AND %(to_date)s\nUNION ALL SELECT 'Reappropriation', r.name, r.from_cost_center, r.to_cost_center, r.amount, DATE(r.creation), r.workflow_state, DATEDIFF(CURDATE(), DATE(r.creation)), CASE WHEN r.workflow_state <> 'Approved' AND DATEDIFF(CURDATE(), DATE(r.creation)) > %(timeline_days)s THEN 'Overdue' ELSE 'Within timeline' END FROM `tabBudget Reappropriation` r WHERE r.financial_year = %(financial_year)s AND DATE(r.creation) BETWEEN %(from_date)s AND %(to_date)s ORDER BY 6",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Modified Appropriation Return",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   }
+  ],
+  "is_standard": "No",
+  "name": "Final Return 31 March",
+  "query": "WITH fy AS (SELECT year_start_date AS s, year_end_date AS e FROM `tabFiscal Year` WHERE name = %(financial_year)s),\nbpa AS (SELECT bp.cost_center AS cc, SUM(bp.proposed_amount) AS bud, SUM(bp.custom_mod_amount) AS md FROM `tabBudget Proposal` bp WHERE bp.financial_year = %(financial_year)s AND bp.workflow_state = 'Approved' AND bp.version = (SELECT MAX(b2.version) FROM `tabBudget Proposal` b2 WHERE b2.financial_year = bp.financial_year AND b2.cost_center = bp.cost_center AND b2.account = bp.account AND b2.workflow_state = 'Approved') GROUP BY bp.cost_center),\nrin AS (SELECT to_cost_center AS cc, SUM(amount) AS a FROM `tabBudget Reappropriation` WHERE financial_year = %(financial_year)s AND workflow_state = 'Approved' GROUP BY to_cost_center),\nrout AS (SELECT from_cost_center AS cc, SUM(amount) AS a FROM `tabBudget Reappropriation` WHERE financial_year = %(financial_year)s AND workflow_state = 'Approved' GROUP BY from_cost_center),\nact AS (SELECT g.cost_center AS cc, SUM(g.debit - g.credit) AS a FROM `tabGL Entry` g JOIN `tabAccount` ac ON ac.name = g.account AND ac.root_type = 'Expense' CROSS JOIN fy WHERE g.is_cancelled = 0 AND g.posting_date BETWEEN fy.s AND fy.e GROUP BY g.cost_center),\nccs AS (SELECT cc FROM bpa UNION SELECT cc FROM rin UNION SELECT cc FROM rout UNION SELECT cc FROM act)\nSELECT ccs.cc AS \"Cost Center:Link/Cost Center:170\", COALESCE(bpa.bud,0) AS \"Approved Budget:Currency:130\", COALESCE(bpa.md,0) AS \"of which Modified Appropriation:Currency:150\", COALESCE(rin.a,0) AS \"Reappropriation In:Currency:130\", COALESCE(rout.a,0) AS \"Reappropriation Out:Currency:130\", COALESCE(bpa.bud,0) + COALESCE(rin.a,0) - COALESCE(rout.a,0) AS \"Final Appropriation:Currency:140\", COALESCE(act.a,0) AS \"Actual Expenditure:Currency:140\", COALESCE(bpa.bud,0) + COALESCE(rin.a,0) - COALESCE(rout.a,0) - COALESCE(act.a,0) AS \"Balance:Currency:130\", ROUND(CASE WHEN COALESCE(bpa.bud,0) + COALESCE(rin.a,0) - COALESCE(rout.a,0) > 0 THEN COALESCE(act.a,0) * 100 / (COALESCE(bpa.bud,0) + COALESCE(rin.a,0) - COALESCE(rout.a,0)) ELSE 0 END,2) AS \"Utilised %%:Percent:100\" FROM ccs LEFT JOIN bpa ON bpa.cc = ccs.cc LEFT JOIN rin ON rin.cc = ccs.cc LEFT JOIN rout ON rout.cc = ccs.cc LEFT JOIN act ON act.cc = ccs.cc ORDER BY ccs.cc",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Final Return 31 March",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Link",
+    "label": "Company",
+    "mandatory": 1,
+    "options": "Company"
+   },
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   },
+   {
+    "default": "0",
+    "fieldname": "provisions",
+    "fieldtype": "Data",
+    "label": "Adjustments and Provisions (amount)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "40",
+    "fieldname": "pct_cfi",
+    "fieldtype": "Data",
+    "label": "Consolidated Fund of India (share, per policy)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "20",
+    "fieldname": "pct_mod",
+    "fieldtype": "Data",
+    "label": "Ministry of Defence (share, per policy)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "15",
+    "fieldname": "pct_army",
+    "fieldtype": "Data",
+    "label": "Army HQ (share, per policy)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "10",
+    "fieldname": "pct_navy",
+    "fieldtype": "Data",
+    "label": "Navy HQ (share, per policy)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "10",
+    "fieldname": "pct_air",
+    "fieldtype": "Data",
+    "label": "Air Force HQ (share, per policy)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "5",
+    "fieldname": "pct_other",
+    "fieldtype": "Data",
+    "label": "Other Stakeholders (share, per policy)",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Canteen Trade Surplus",
+  "query": "WITH fy AS (SELECT year_start_date AS s, year_end_date AS e FROM `tabFiscal Year` WHERE name = %(financial_year)s),\npl AS (SELECT COALESCE(SUM(CASE WHEN a.root_type = 'Income' THEN g.credit - g.debit ELSE 0 END),0) AS inc, COALESCE(SUM(CASE WHEN a.root_type = 'Expense' THEN g.debit - g.credit ELSE 0 END),0) AS ex FROM `tabGL Entry` g JOIN `tabAccount` a ON a.name = g.account CROSS JOIN fy WHERE g.is_cancelled = 0 AND g.company = %(company)s AND g.voucher_type <> 'Period Closing Voucher' AND g.posting_date BETWEEN fy.s AND fy.e),\ns AS (SELECT inc, ex, CAST(%(provisions)s AS DECIMAL(18,2)) AS prov, inc - ex - CAST(%(provisions)s AS DECIMAL(18,2)) AS surplus FROM pl)\nSELECT z.sec AS \"Section:Data:130\", z.item AS \"Item:Data:260\", z.pct AS \"Share:Float:80\", z.amt AS \"Amount:Currency:150\" FROM (\nSELECT 1 AS k, 'Computation' AS sec, 'Total Income' AS item, NULL AS pct, ROUND(inc,2) AS amt FROM s\nUNION ALL SELECT 2, 'Computation', 'Total Expenses', NULL, ROUND(ex,2) FROM s\nUNION ALL SELECT 3, 'Computation', 'Adjustments and Provisions (entered)', NULL, ROUND(prov,2) FROM s\nUNION ALL SELECT 4, 'Computation', 'Canteen Trade Surplus', NULL, ROUND(surplus,2) FROM s\nUNION ALL SELECT 10 AS k, 'Distribution' AS sec, 'Consolidated Fund of India' AS item, CAST(%(pct_cfi)s AS DECIMAL(9,2)) AS pct, ROUND(GREATEST(s.surplus,0) * CAST(%(pct_cfi)s AS DECIMAL(9,2)) / 100, 2) AS amt FROM s\nUNION ALL SELECT 11 AS k, 'Distribution' AS sec, 'Ministry of Defence' AS item, CAST(%(pct_mod)s AS DECIMAL(9,2)) AS pct, ROUND(GREATEST(s.surplus,0) * CAST(%(pct_mod)s AS DECIMAL(9,2)) / 100, 2) AS amt FROM s\nUNION ALL SELECT 12 AS k, 'Distribution' AS sec, 'Army HQ' AS item, CAST(%(pct_army)s AS DECIMAL(9,2)) AS pct, ROUND(GREATEST(s.surplus,0) * CAST(%(pct_army)s AS DECIMAL(9,2)) / 100, 2) AS amt FROM s\nUNION ALL SELECT 13 AS k, 'Distribution' AS sec, 'Navy HQ' AS item, CAST(%(pct_navy)s AS DECIMAL(9,2)) AS pct, ROUND(GREATEST(s.surplus,0) * CAST(%(pct_navy)s AS DECIMAL(9,2)) / 100, 2) AS amt FROM s\nUNION ALL SELECT 14 AS k, 'Distribution' AS sec, 'Air Force HQ' AS item, CAST(%(pct_air)s AS DECIMAL(9,2)) AS pct, ROUND(GREATEST(s.surplus,0) * CAST(%(pct_air)s AS DECIMAL(9,2)) / 100, 2) AS amt FROM s\nUNION ALL SELECT 15 AS k, 'Distribution' AS sec, 'Other Stakeholders' AS item, CAST(%(pct_other)s AS DECIMAL(9,2)) AS pct, ROUND(GREATEST(s.surplus,0) * CAST(%(pct_other)s AS DECIMAL(9,2)) / 100, 2) AS amt FROM s\nUNION ALL SELECT 20, 'Check', 'Total distributed (share and amount)', CAST(%(pct_cfi)s AS DECIMAL(9,2)) + CAST(%(pct_mod)s AS DECIMAL(9,2)) + CAST(%(pct_army)s AS DECIMAL(9,2)) + CAST(%(pct_navy)s AS DECIMAL(9,2)) + CAST(%(pct_air)s AS DECIMAL(9,2)) + CAST(%(pct_other)s AS DECIMAL(9,2)), ROUND(GREATEST(s.surplus,0) * (CAST(%(pct_cfi)s AS DECIMAL(9,2)) + CAST(%(pct_mod)s AS DECIMAL(9,2)) + CAST(%(pct_army)s AS DECIMAL(9,2)) + CAST(%(pct_navy)s AS DECIMAL(9,2)) + CAST(%(pct_air)s AS DECIMAL(9,2)) + CAST(%(pct_other)s AS DECIMAL(9,2))) / 100, 2) FROM s) z ORDER BY z.k",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Canteen Trade Surplus",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Link",
+    "label": "Company",
+    "mandatory": 1,
+    "options": "Company"
+   },
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   }
+  ],
+  "is_standard": "No",
+  "name": "Consolidated Trial Balance",
+  "query": "WITH fy AS (SELECT year_start_date AS s, year_end_date AS e FROM `tabFiscal Year` WHERE name = %(financial_year)s),\ngl AS (SELECT g.account AS account, SUM(g.debit) AS d, SUM(g.credit) AS c FROM `tabGL Entry` g CROSS JOIN fy WHERE g.is_cancelled = 0 AND g.company = %(company)s AND g.voucher_type <> 'Period Closing Voucher' AND g.posting_date BETWEEN fy.s AND fy.e GROUP BY g.account),\nadj AS (SELECT account, SUM(debit) AS d, SUM(credit) AS c FROM `tabConsolidation Adjustment` WHERE company = %(company)s AND fiscal_year = %(financial_year)s AND approved = 1 GROUP BY account),\naccs AS (SELECT account FROM gl UNION SELECT account FROM adj),\nr AS (SELECT accs.account AS account, COALESCE(gl.d,0) AS ud, COALESCE(gl.c,0) AS uc, COALESCE(adj.d,0) AS ad, COALESCE(adj.c,0) AS ac FROM accs LEFT JOIN gl ON gl.account = accs.account LEFT JOIN adj ON adj.account = accs.account)\nSELECT z.account AS \"Account:Data:240\", ROUND(z.ud,2) AS \"Unit Debit:Currency:130\", ROUND(z.uc,2) AS \"Unit Credit:Currency:130\", ROUND(z.ad,2) AS \"Adjustment Debit:Currency:130\", ROUND(z.ac,2) AS \"Adjustment Credit:Currency:130\", ROUND(z.ud + z.ad,2) AS \"Consolidated Debit:Currency:140\", ROUND(z.uc + z.ac,2) AS \"Consolidated Credit:Currency:140\" FROM (SELECT 1 AS k, account, ud, uc, ad, ac FROM r UNION ALL SELECT 2, 'Total', SUM(ud), SUM(uc), SUM(ad), SUM(ac) FROM r) z ORDER BY z.k, z.account",
+  "ref_doctype": "Consolidation Adjustment",
+  "report_name": "Consolidated Trial Balance",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Link",
+    "label": "Company",
+    "mandatory": 1,
+    "options": "Company"
+   },
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   }
+  ],
+  "is_standard": "No",
+  "name": "CSF 101 Tax Reconciliation",
+  "query": "SELECT DATE_FORMAT(g.posting_date,'%%Y-%%m') AS \"Month:Data:90\", g.account AS \"Tax Account:Data:200\", ROUND(SUM(CASE WHEN g.voucher_type IN ('Sales Invoice','Purchase Invoice') THEN (CASE WHEN a.root_type = 'Liability' THEN g.credit - g.debit ELSE g.debit - g.credit END) ELSE 0 END),2) AS \"Tax Captured on Invoices:Currency:160\", ROUND(SUM(CASE WHEN g.voucher_type IN ('Payment Entry','Journal Entry') AND a.root_type = 'Liability' THEN g.debit - g.credit ELSE 0 END),2) AS \"Paid to Government:Currency:150\", ROUND(SUM(CASE WHEN g.voucher_type IN ('Sales Invoice','Purchase Invoice') THEN (CASE WHEN a.root_type = 'Liability' THEN g.credit - g.debit ELSE g.debit - g.credit END) ELSE 0 END) - SUM(CASE WHEN g.voucher_type IN ('Payment Entry','Journal Entry') AND a.root_type = 'Liability' THEN g.debit - g.credit ELSE 0 END),2) AS \"Balance to Pay or Mismatch:Currency:170\" FROM `tabGL Entry` g JOIN `tabAccount` a ON a.name = g.account AND a.account_type = 'Tax' JOIN `tabFiscal Year` fy ON fy.name = %(financial_year)s WHERE g.is_cancelled = 0 AND g.company = %(company)s AND g.posting_date BETWEEN fy.year_start_date AND fy.year_end_date GROUP BY DATE_FORMAT(g.posting_date,'%%Y-%%m'), g.account ORDER BY 1, 2",
+  "ref_doctype": "Payment Entry",
+  "report_name": "CSF 101 Tax Reconciliation",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "50",
+    "fieldname": "pension_percent",
+    "fieldtype": "Data",
+    "label": "Pension as percent of emoluments",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "33",
+    "fieldname": "full_service_years",
+    "fieldtype": "Data",
+    "label": "Full qualifying service (years)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "10",
+    "fieldname": "min_service_years",
+    "fieldtype": "Data",
+    "label": "Minimum qualifying service (years)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "9000",
+    "fieldname": "minimum_pension",
+    "fieldtype": "Data",
+    "label": "Minimum pension",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "55",
+    "fieldname": "da_percent",
+    "fieldtype": "Data",
+    "label": "Dearness relief percent",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "40",
+    "fieldname": "commutation_percent",
+    "fieldtype": "Data",
+    "label": "Commutation percent",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "8.194",
+    "fieldname": "commutation_factor",
+    "fieldtype": "Data",
+    "label": "Commutation factor",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Pension Computation",
+  "query": "SELECT t.name AS \"Case:Link/Pension Case:130\", t.employee_name AS \"Pensioner:Data:150\", t.verified AS \"Verified:Check:70\", ROUND(t.qs,1) AS \"Qualifying Service (years):Float:130\", t.average_emoluments AS \"Average Emoluments:Currency:130\", ROUND(t.basic,2) AS \"Basic Pension:Currency:120\", ROUND(t.basic * CAST(%(commutation_percent)s AS DECIMAL(12,4)) / 100,2) AS \"Commuted Portion:Currency:120\", ROUND(t.basic * CAST(%(commutation_percent)s AS DECIMAL(12,4)) / 100 * 12 * CAST(%(commutation_factor)s AS DECIMAL(12,4)),2) AS \"Commuted Lump Sum:Currency:130\", ROUND(t.basic * (1 - CAST(%(commutation_percent)s AS DECIMAL(12,4)) / 100),2) AS \"Reduced Pension:Currency:120\", ROUND(t.basic * (1 - CAST(%(commutation_percent)s AS DECIMAL(12,4)) / 100) * CAST(%(da_percent)s AS DECIMAL(12,4)) / 100,2) AS \"Dearness Relief:Currency:120\", ROUND(t.basic * (1 - CAST(%(commutation_percent)s AS DECIMAL(12,4)) / 100) * (1 + CAST(%(da_percent)s AS DECIMAL(12,4)) / 100),2) AS \"Final Monthly Pension Payable:Currency:160\" FROM (SELECT c.name, c.employee_name, c.verified, c.average_emoluments, LEAST(FLOOR(DATEDIFF(c.retirement_date, c.joining_date) / 365.25 * 2) / 2, CAST(%(full_service_years)s AS DECIMAL(12,4))) AS qs, CASE WHEN LEAST(FLOOR(DATEDIFF(c.retirement_date, c.joining_date) / 365.25 * 2) / 2, CAST(%(full_service_years)s AS DECIMAL(12,4))) >= CAST(%(min_service_years)s AS DECIMAL(12,4)) THEN LEAST(GREATEST(c.average_emoluments * CAST(%(pension_percent)s AS DECIMAL(12,4)) / 100 * LEAST(FLOOR(DATEDIFF(c.retirement_date, c.joining_date) / 365.25 * 2) / 2, CAST(%(full_service_years)s AS DECIMAL(12,4))) / CAST(%(full_service_years)s AS DECIMAL(12,4)), CAST(%(minimum_pension)s AS DECIMAL(12,4))), c.average_emoluments * CAST(%(pension_percent)s AS DECIMAL(12,4)) / 100) ELSE 0 END AS basic FROM `tabPension Case` c) t ORDER BY t.name",
+  "ref_doctype": "Pension Case",
+  "report_name": "Pension Computation",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Link",
+    "label": "Company",
+    "mandatory": 1,
+    "options": "Company"
+   },
+   {
+    "default": "0.3",
+    "fieldname": "alpha",
+    "fieldtype": "Data",
+    "label": "Smoothing factor alpha",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "0.2",
+    "fieldname": "beta",
+    "fieldtype": "Data",
+    "label": "Trend factor beta",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget Forecast Methods",
+  "query": "WITH RECURSIVE mm AS (SELECT 1 AS i, DATE_SUB(CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE), INTERVAL 12 MONTH) AS ms UNION ALL SELECT i + 1, DATE_ADD(ms, INTERVAL 1 MONTH) FROM mm WHERE i < 12),\nccs AS (SELECT DISTINCT g.cost_center AS cc FROM `tabGL Entry` g JOIN `tabAccount` a ON a.name = g.account AND a.root_type = 'Expense' WHERE g.is_cancelled = 0 AND g.company = %(company)s AND g.cost_center IS NOT NULL AND g.posting_date >= DATE_SUB(CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE), INTERVAL 12 MONTH) AND g.posting_date < CAST(DATE_FORMAT(CURDATE(),'%%Y-%%m-01') AS DATE)),\ns AS (SELECT ccs.cc AS cc, mm.i AS i, COALESCE((SELECT SUM(g.debit - g.credit) FROM `tabGL Entry` g JOIN `tabAccount` a ON a.name = g.account AND a.root_type = 'Expense' WHERE g.is_cancelled = 0 AND g.company = %(company)s AND g.cost_center = ccs.cc AND g.posting_date >= mm.ms AND g.posting_date < DATE_ADD(mm.ms, INTERVAL 1 MONTH)),0) AS v FROM ccs CROSS JOIN mm),\nses AS (SELECT cc, i, v, v AS l FROM s WHERE i = 1 UNION ALL SELECT s.cc, s.i, s.v, CAST(%(alpha)s AS DECIMAL(6,3)) * s.v + (1 - CAST(%(alpha)s AS DECIMAL(6,3))) * ses.l FROM ses JOIN s ON s.cc = ses.cc AND s.i = ses.i + 1),\nholt AS (SELECT s.cc AS cc, s.i AS i, s.v AS v, s.v AS l, (SELECT s2.v FROM s s2 WHERE s2.cc = s.cc AND s2.i = 2) - s.v AS t FROM s WHERE s.i = 1 UNION ALL SELECT s.cc, s.i, s.v, CAST(%(alpha)s AS DECIMAL(6,3)) * s.v + (1 - CAST(%(alpha)s AS DECIMAL(6,3))) * (holt.l + holt.t), CAST(%(beta)s AS DECIMAL(6,3)) * ((CAST(%(alpha)s AS DECIMAL(6,3)) * s.v + (1 - CAST(%(alpha)s AS DECIMAL(6,3))) * (holt.l + holt.t)) - holt.l) + (1 - CAST(%(beta)s AS DECIMAL(6,3))) * holt.t FROM holt JOIN s ON s.cc = holt.cc AND s.i = holt.i + 1),\nst AS (SELECT cc, AVG(v) AS av, AVG(CASE WHEN i >= 10 THEN v END) AS ma3, (3 * SUM(CASE WHEN i = 12 THEN v END) + 2 * SUM(CASE WHEN i = 11 THEN v END) + SUM(CASE WHEN i = 10 THEN v END)) / 6 AS wma, (12 * SUM(i * v) - SUM(i) * SUM(v)) / (12 * SUM(i * i) - SUM(i) * SUM(i)) AS slope, AVG(v) AS mean_v FROM s GROUP BY cc)\nSELECT st.cc AS \"Cost Center:Link/Cost Center:170\", ROUND(st.av,2) AS \"Average:Currency:120\", ROUND(st.ma3,2) AS \"Moving Average (3 months):Currency:150\", ROUND(st.wma,2) AS \"Weighted Moving Average (3,2,1):Currency:170\", ROUND((SELECT l FROM ses WHERE ses.cc = st.cc AND ses.i = 12),2) AS \"Simple Exponential Smoothing:Currency:170\", ROUND((SELECT l + t FROM holt WHERE holt.cc = st.cc AND holt.i = 12),2) AS \"Linear Exponential Smoothing (Holt):Currency:190\", ROUND(st.mean_v + st.slope * (13 - 6.5),2) AS \"Linear Regression:Currency:130\" FROM st ORDER BY st.cc",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Budget Forecast Methods",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   },
+   {
+    "default": "AI-Test - A",
+    "fieldname": "parent_cost_center",
+    "fieldtype": "Link",
+    "label": "Consolidating Unit (cost center group)",
+    "mandatory": 1,
+    "options": "Cost Center"
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget Consolidation Check",
+  "query": "SELECT c.name AS \"Branch / Depot (Cost Center):Link/Cost Center:200\",\nCOUNT(b.name) AS \"Proposals:Int:90\",\nCOALESCE(SUM(b.proposed_amount),0) AS \"Proposed Amount:Currency:130\",\nSUM(CASE WHEN b.name IS NOT NULL AND (IFNULL(b.proposed_amount,0) <= 0 OR IFNULL(b.justification,'') = '') THEN 1 ELSE 0 END) AS \"Incomplete Lines:Int:110\",\nSUM(CASE WHEN b.workflow_state = 'Approved' THEN 1 ELSE 0 END) AS \"Approved Lines:Int:110\",\nCASE WHEN COUNT(b.name) = 0 THEN 'MISSING - no budget proposal'\nWHEN SUM(CASE WHEN IFNULL(b.proposed_amount,0) <= 0 OR IFNULL(b.justification,'') = '' THEN 1 ELSE 0 END) > 0 THEN 'INCOMPLETE - amount or justification missing'\nWHEN SUM(CASE WHEN b.workflow_state = 'Approved' THEN 1 ELSE 0 END) < COUNT(b.name) THEN 'Pending approval'\nELSE 'Complete' END AS \"Check:Data:260\"\nFROM `tabCost Center` c\nLEFT JOIN `tabBudget Proposal` b ON b.cost_center = c.name AND b.financial_year = %(financial_year)s AND b.docstatus < 2\nWHERE c.is_group = 0 AND c.name IN (SELECT ch.name FROM `tabCost Center` ch JOIN `tabCost Center` p ON p.name = %(parent_cost_center)s WHERE ch.lft >= p.lft AND ch.rgt <= p.rgt)\nGROUP BY c.name ORDER BY c.name",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Budget Consolidation Check",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "DGM"
+   },
+   {
+    "role": "GM"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Link",
+    "label": "Financial Year (closing)",
+    "mandatory": 1,
+    "options": "Fiscal Year"
+   },
+   {
+    "default": "ALL",
+    "fieldname": "project",
+    "fieldtype": "Data",
+    "label": "Project (ALL, or a project id)",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Project Capital Budget and Carry Forward",
+  "query": "SELECT p.name AS \"Project:Link/Project:110\", p.project_name AS \"Project Name:Data:230\", p.custom_source_of_fund AS \"Source of Fund:Data:130\", p.cost_center AS \"Cost Center:Link/Cost Center:150\",\nROUND(IFNULL(p.estimated_costing,0),2) AS \"Capital Budget:Currency:130\",\nROUND(COALESCE(sp.amt,0),2) AS \"Expenditure in Year:Currency:130\",\nROUND(COALESCE(cm.amt,0),2) AS \"Open Commitment (PO not billed):Currency:150\",\nROUND(IFNULL(p.estimated_costing,0) - COALESCE(sp.amt,0),2) AS \"Budget Outstanding to Carry Forward:Currency:170\",\nROUND(COALESCE(cm.amt,0),2) AS \"Commitment to Carry Forward:Currency:150\",\nROUND(IFNULL(p.estimated_costing,0) - COALESCE(sp.amt,0) - COALESCE(cm.amt,0),2) AS \"Free Budget after Commitment:Currency:150\"\nFROM `tabProject` p\nLEFT JOIN (SELECT i.project AS pr, SUM(i.base_net_amount) AS amt FROM `tabPurchase Invoice Item` i JOIN `tabPurchase Invoice` h ON h.name = i.parent AND h.docstatus = 1 JOIN `tabFiscal Year` f ON f.name = %(financial_year)s WHERE h.posting_date BETWEEN f.year_start_date AND f.year_end_date GROUP BY i.project) sp ON sp.pr = p.name\nLEFT JOIN (SELECT i.project AS pr, SUM(i.base_net_amount - IFNULL(i.billed_amt,0)) AS amt FROM `tabPurchase Order Item` i JOIN `tabPurchase Order` h ON h.name = i.parent AND h.docstatus = 1 AND h.status NOT IN ('Closed','Cancelled','Completed') GROUP BY i.project) cm ON cm.pr = p.name\nWHERE p.status <> 'Cancelled' AND (%(project)s = 'ALL' OR p.name = %(project)s)\nORDER BY p.name",
+  "ref_doctype": "Cost Center",
+  "report_name": "Project Capital Budget and Carry Forward",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "ALL",
+    "fieldname": "loan",
+    "fieldtype": "Data",
+    "label": "Loan (ALL, or a loan id)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "No",
+    "fieldname": "only_overdue",
+    "fieldtype": "Select",
+    "label": "Only overdue instalments",
+    "mandatory": 1,
+    "options": "No\nYes"
+   }
+  ],
+  "is_standard": "No",
+  "name": "URC Loan Schedule and Overdue",
+  "query": "SELECT l.name AS \"Loan:Link/URC Loan Request:130\", l.custom_loan_direction AS \"Direction:Data:80\", r.idx AS \"Instalment No:Int:90\", r.custom_due_date AS \"Due Date:Date:100\",\nROUND(r.custom_instalment_amount,2) AS \"Instalment:Currency:100\",\nROUND(b.opening * l.custom_interest_rate / 1200,2) AS \"Interest:Currency:100\",\nROUND(r.custom_instalment_amount - b.opening * l.custom_interest_rate / 1200,2) AS \"Principal:Currency:100\",\nROUND(b.opening - (r.custom_instalment_amount - b.opening * l.custom_interest_rate / 1200),2) AS \"Balance After:Currency:110\",\nr.custom_payment_status AS \"Status:Data:80\",\nCASE WHEN r.custom_payment_status <> 'Paid' AND r.custom_due_date < CURDATE() THEN DATEDIFF(CURDATE(), r.custom_due_date) ELSE 0 END AS \"Days Late:Int:80\",\nCASE WHEN r.custom_payment_status = 'Paid' THEN 'Paid' WHEN r.custom_due_date < CURDATE() THEN 'OVERDUE' ELSE 'Upcoming' END AS \"Position:Data:90\"\nFROM `tabURC Loan Repayment` r\nJOIN `tabURC Loan Request` l ON l.name = r.parent\nJOIN (SELECT r2.name AS rn, CASE WHEN IFNULL(l2.custom_interest_rate,0) = 0 THEN l2.custom_loan_principal - r2.custom_instalment_amount * (r2.idx - 1)\n ELSE l2.custom_loan_principal * POW(1 + l2.custom_interest_rate / 1200, r2.idx - 1) - r2.custom_instalment_amount * (POW(1 + l2.custom_interest_rate / 1200, r2.idx - 1) - 1) / (l2.custom_interest_rate / 1200) END AS opening\n FROM `tabURC Loan Repayment` r2 JOIN `tabURC Loan Request` l2 ON l2.name = r2.parent) b ON b.rn = r.name\nWHERE (%(loan)s = 'ALL' OR l.name = %(loan)s) AND (%(only_overdue)s = 'No' OR (r.custom_payment_status <> 'Paid' AND r.custom_due_date < CURDATE()))\nORDER BY l.name, r.idx",
+  "ref_doctype": "URC Loan Request",
+  "report_name": "URC Loan Schedule and Overdue",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "System Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "Supplier",
+    "fieldname": "group_by",
+    "fieldtype": "Select",
+    "label": "View by",
+    "mandatory": 1,
+    "options": "Supplier\nItem\nDepot\nMonth\nYear"
+   }
+  ],
+  "is_standard": "No",
+  "name": "Purchase Spend Dashboard",
+  "query": "SELECT CASE %(group_by)s WHEN 'Supplier' THEN pi.supplier WHEN 'Item' THEN pii.item_code WHEN 'Depot' THEN COALESCE(pii.cost_center,'-') WHEN 'Month' THEN DATE_FORMAT(pi.posting_date,'%%Y-%%m') ELSE CAST(YEAR(pi.posting_date) AS CHAR) END AS `Group:Data:220`, COUNT(DISTINCT pi.name) AS `Invoices:Int:90`, SUM(pii.base_net_amount) AS `Amount:Currency:150` FROM `tabPurchase Invoice` pi JOIN `tabPurchase Invoice Item` pii ON pii.parent=pi.name WHERE pi.docstatus=1 GROUP BY 1 ORDER BY 3 DESC",
+  "ref_doctype": "Cost Center",
+  "report_name": "Purchase Spend Dashboard",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "Cheque",
+    "fieldname": "mode",
+    "fieldtype": "Data",
+    "label": "Mode of payment",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "ALL",
+    "fieldname": "status",
+    "fieldtype": "Data",
+    "label": "Status (ALL, Pending clearance, Cleared)",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Cheque Register",
+  "query": "SELECT pe.name AS `Payment:Link/Payment Entry:150`, pe.posting_date AS `Date:Date:100`, pe.payment_type AS `Type:Data:80`, pe.party AS `Party:Data:200`, pe.reference_no AS `Cheque No:Data:120`, pe.reference_date AS `Cheque Date:Date:100`, pe.paid_amount AS `Amount:Currency:120`, CASE WHEN pe.clearance_date IS NULL THEN 'Pending clearance' ELSE 'Cleared' END AS `Status:Data:120`, pe.clearance_date AS `Cleared On:Date:100` FROM `tabPayment Entry` pe WHERE pe.docstatus=1 AND pe.mode_of_payment=%(mode)s AND (%(status)s = 'ALL' OR (%(status)s = 'Pending clearance' AND pe.clearance_date IS NULL) OR (%(status)s = 'Cleared' AND pe.clearance_date IS NOT NULL)) ORDER BY pe.reference_date DESC",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Cheque Register",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "Cash Book"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Data",
+    "label": "Company",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Imprest Reconciliation",
+  "query": "SELECT a.name AS `Imprest Account:Link/Account:230`, a.custom_imprest_limit AS `Approved Imprest:Currency:130`, IFNULL(SUM(g.debit-g.credit),0) AS `Cash on Hand:Currency:130`, a.custom_imprest_limit - IFNULL(SUM(g.debit-g.credit),0) AS `Spent to Replenish:Currency:150`, CASE WHEN IFNULL(SUM(g.debit-g.credit),0) < 0 THEN 'DISCREPANCY: negative cash balance' WHEN IFNULL(SUM(g.debit-g.credit),0) > a.custom_imprest_limit THEN 'DISCREPANCY: cash above approved imprest' WHEN IFNULL(SUM(g.debit-g.credit),0) < a.custom_imprest_limit THEN 'Replenish' ELSE 'OK' END AS `Flag:Data:260` FROM `tabAccount` a LEFT JOIN `tabGL Entry` g ON g.account=a.name AND g.is_cancelled=0 WHERE a.company=%(company)s AND a.custom_imprest_limit > 0 GROUP BY a.name, a.custom_imprest_limit",
+  "ref_doctype": "Account",
+  "report_name": "Imprest Reconciliation",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "Cash Book"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "financial_year",
+    "fieldtype": "Data",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "ALL",
+    "fieldname": "scenario",
+    "fieldtype": "Data",
+    "label": "Scenario (ALL, Base, Optimistic, Conservative, Alternative Funding)",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Consolidated Budget Summary",
+  "query": "SELECT CASE WHEN cc.parent_cost_center IS NULL THEN 'GRAND TOTAL (all units)' ELSE cc.parent_cost_center END AS `Organisation:Data:200`, CASE WHEN bp.cost_center IS NULL THEN 'Total of all units' ELSE bp.cost_center END AS `Unit (depot or branch):Data:200`, CASE WHEN bp.account IS NULL THEN 'Unit total' ELSE bp.account END AS `Account head:Data:240`, COUNT(bp.name) AS `Lines:Int:70`, SUM(bp.proposed_amount) AS `Proposed:Currency:130`, SUM(CASE WHEN bp.workflow_state='Approved' THEN bp.proposed_amount ELSE 0 END) AS `Approved:Currency:130`, SUM(IFNULL(bp.custom_previous_year_amount,0)) AS `Previous Year:Currency:130` FROM `tabBudget Proposal` bp JOIN `tabCost Center` cc ON cc.name=bp.cost_center WHERE bp.financial_year=%(financial_year)s AND (%(scenario)s='ALL' OR bp.custom_scenario=%(scenario)s) GROUP BY cc.parent_cost_center, bp.cost_center, bp.account WITH ROLLUP",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Consolidated Budget Summary",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "Budget Section"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Data",
+    "label": "Company",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "2026-2027",
+    "fieldname": "fiscal_year",
+    "fieldtype": "Data",
+    "label": "Fiscal Year",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget Head Snapshot",
+  "query": "SELECT x.unit AS `Depot / Unit:Link/Cost Center:170`, x.head AS `Budget Head:Link/Account:230`, x.allocated AS `Funds Allocated:Currency:130`, x.spent AS `Expenditure:Currency:120`, x.committed AS `Committed:Currency:120`, x.allocated - x.spent - x.committed AS `Balance Available:Currency:130`, CASE WHEN x.spent > x.allocated THEN 'ABNORMAL: expenditure above budget' WHEN x.spent + x.committed > x.allocated THEN 'ABNORMAL: commitments exceed budget' WHEN x.allocated > 0 AND (x.spent + x.committed) >= 0.9 * x.allocated THEN 'Alert: 90 percent or more used' WHEN x.allocated > 0 AND (x.spent + x.committed) = 0 THEN 'Unused so far' ELSE 'Normal' END AS `Flag:Data:250` FROM (SELECT b.cost_center AS unit, ba.account AS head, ba.budget_amount AS allocated, IFNULL((SELECT SUM(g.debit - g.credit) FROM `tabGL Entry` g WHERE g.is_cancelled = 0 AND g.account = ba.account AND g.cost_center = b.cost_center AND g.posting_date BETWEEN fy.year_start_date AND fy.year_end_date), 0) AS spent, IFNULL((SELECT SUM((mri.qty - IFNULL(mri.ordered_qty, 0)) * mri.rate) FROM `tabMaterial Request Item` mri JOIN `tabMaterial Request` mr ON mr.name = mri.parent WHERE mr.docstatus = 1 AND mr.status NOT IN ('Stopped', 'Cancelled') AND mri.expense_account = ba.account AND mri.cost_center = b.cost_center), 0) + IFNULL((SELECT SUM(poi.amount - IFNULL(poi.billed_amt, 0)) FROM `tabPurchase Order Item` poi JOIN `tabPurchase Order` po ON po.name = poi.parent WHERE po.docstatus = 1 AND po.status NOT IN ('Closed', 'Cancelled') AND poi.expense_account = ba.account AND poi.cost_center = b.cost_center), 0) AS committed FROM `tabBudget` b JOIN `tabBudget Account` ba ON ba.parent = b.name JOIN `tabFiscal Year` fy ON fy.name = b.fiscal_year WHERE b.docstatus = 1 AND b.fiscal_year = %(fiscal_year)s AND b.company = %(company)s) x ORDER BY x.unit, x.head",
+  "ref_doctype": "Cost Center",
+  "report_name": "Budget Head Snapshot",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "DGM"
+   },
+   {
+    "role": "DGM Finance"
+   },
+   {
+    "role": "GM"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "fiscal_year",
+    "fieldtype": "Data",
+    "label": "Fiscal Year",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "Monthly",
+    "fieldname": "period",
+    "fieldtype": "Select",
+    "label": "Period",
+    "mandatory": 1,
+    "options": "Daily\nWeekly\nMonthly\nQuarterly\nHalf-Yearly\nYearly"
+   },
+   {
+    "default": "2026-04-01",
+    "fieldname": "from_date",
+    "fieldtype": "Date",
+    "label": "From Date",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "2027-03-31",
+    "fieldname": "to_date",
+    "fieldtype": "Date",
+    "label": "To Date",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget vs Actual Analysis",
+  "query": "SELECT p.period AS `Period:Data:120`, b.cost_center AS `Unit:Link/Cost Center:170`, ba.account AS `Budget Head:Link/Account:220`, ROUND(ba.budget_amount * p.days / (DATEDIFF(fy.year_end_date, fy.year_start_date) + 1), 2) AS `Budget for Period:Currency:130`, p.actual AS `Actual:Currency:120`, ROUND(ba.budget_amount * p.days / (DATEDIFF(fy.year_end_date, fy.year_start_date) + 1) - p.actual, 2) AS `Variance Amount:Currency:130`, ROUND((ba.budget_amount * p.days / (DATEDIFF(fy.year_end_date, fy.year_start_date) + 1) - p.actual) * 100 / (ba.budget_amount * p.days / (DATEDIFF(fy.year_end_date, fy.year_start_date) + 1)), 1) AS `Variance Percent:Float:110`, IFNULL((SELECT SUM(y.debit - y.credit) FROM `tabGL Entry` y WHERE y.is_cancelled = 0 AND y.account = ba.account AND y.cost_center = b.cost_center AND y.posting_date BETWEEN fy.year_start_date AND %(to_date)s), 0) AS `Year to Date Actual:Currency:140`, ba.budget_amount AS `Annual Budget:Currency:130` FROM (SELECT g.cost_center AS cc, g.account AS acc, CASE %(period)s WHEN 'Daily' THEN DATE_FORMAT(g.posting_date,'%%Y-%%m-%%d') WHEN 'Weekly' THEN CONCAT(YEAR(g.posting_date),'-W',LPAD(WEEK(g.posting_date,3),2,'0')) WHEN 'Monthly' THEN DATE_FORMAT(g.posting_date,'%%Y-%%m') WHEN 'Quarterly' THEN CONCAT(YEAR(g.posting_date),'-Q',QUARTER(g.posting_date)) WHEN 'Half-Yearly' THEN CONCAT(YEAR(g.posting_date),IF(MONTH(g.posting_date) BETWEEN 4 AND 9,'-H1 (Apr-Sep)','-H2 (Oct-Mar)')) ELSE %(fiscal_year)s END AS period, CASE %(period)s WHEN 'Daily' THEN 1 WHEN 'Weekly' THEN 7 WHEN 'Monthly' THEN DAY(LAST_DAY(MIN(g.posting_date))) WHEN 'Quarterly' THEN 91 WHEN 'Half-Yearly' THEN 183 ELSE 365 END AS days, SUM(g.debit - g.credit) AS actual FROM `tabGL Entry` g WHERE g.is_cancelled = 0 AND g.posting_date BETWEEN %(from_date)s AND %(to_date)s GROUP BY g.cost_center, g.account, CASE %(period)s WHEN 'Daily' THEN DATE_FORMAT(g.posting_date,'%%Y-%%m-%%d') WHEN 'Weekly' THEN CONCAT(YEAR(g.posting_date),'-W',LPAD(WEEK(g.posting_date,3),2,'0')) WHEN 'Monthly' THEN DATE_FORMAT(g.posting_date,'%%Y-%%m') WHEN 'Quarterly' THEN CONCAT(YEAR(g.posting_date),'-Q',QUARTER(g.posting_date)) WHEN 'Half-Yearly' THEN CONCAT(YEAR(g.posting_date),IF(MONTH(g.posting_date) BETWEEN 4 AND 9,'-H1 (Apr-Sep)','-H2 (Oct-Mar)')) ELSE %(fiscal_year)s END) p JOIN `tabBudget` b ON b.cost_center = p.cc AND b.docstatus = 1 AND b.fiscal_year = %(fiscal_year)s JOIN `tabBudget Account` ba ON ba.parent = b.name AND ba.account = p.acc JOIN `tabFiscal Year` fy ON fy.name = b.fiscal_year ORDER BY p.period, b.cost_center",
+  "ref_doctype": "Cost Center",
+  "report_name": "Budget vs Actual Analysis",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "DGM"
+   },
+   {
+    "role": "DGM Finance"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [],
+  "is_standard": "No",
+  "name": "Cheque Default History",
+  "query": "select pe.party as `Party:Data:220`, count(*) as `Dishonoured Cheques:Int:140`, sum(pe.paid_amount) as `Amount:Currency:130`, max(pe.reference_date) as `Last Date:Date:110`, max(pe.custom_dishonour_reason) as `Reason:Data:260` from `tabPayment Entry` pe where pe.docstatus=1 and pe.custom_cheque_status='Dishonoured' group by pe.party order by count(*) desc",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Cheque Default History",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "Monthly",
+    "fieldname": "view",
+    "fieldtype": "Select",
+    "label": "View",
+    "mandatory": 1,
+    "options": "Monthly\nWeekly"
+   },
+   {
+    "default": "2026",
+    "fieldname": "year",
+    "fieldtype": "Int",
+    "label": "Year",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Imprest Statement",
+  "query": "select a.name as `Imprest Account:Link/Account:240`, case when %(view)s='Weekly' then concat(year(g.posting_date),'-W',lpad(week(g.posting_date,3),2,'0')) else date_format(g.posting_date,'%%Y-%%m') end as `Period:Data:100`, sum(g.debit) as `Receipts and Replenishment:Currency:170`, sum(g.credit) as `Expenditure:Currency:130`, sum(g.debit-g.credit) as `Net Movement:Currency:130`, max(a.custom_imprest_limit) as `Imprest Limit:Currency:120` from `tabGL Entry` g join `tabAccount` a on a.name=g.account where g.is_cancelled=0 and a.custom_imprest_limit>0 and year(g.posting_date)=%(year)s group by a.name, 2 order by a.name, 2",
+  "ref_doctype": "Account",
+  "report_name": "Imprest Statement",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "fy",
+    "fieldtype": "Data",
+    "label": "Fiscal Year",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Depot Liquidity Position",
+  "query": "select d.depot as `Depot:Link/Cost Center:180`, d.cash_bank as `Cash and Bank:Currency:130`, d.receivable as `Receivables:Currency:120`, d.open_po as `Open Purchase Orders:Currency:150`, d.unpaid_pi as `Unpaid Purchase Invoices:Currency:160`, d.quotes as `Open Quotations:Currency:140`, d.salary as `Salary Cost to Date:Currency:140`, d.budget as `Annual Budget:Currency:130`, (d.cash_bank+d.receivable-d.open_po-d.unpaid_pi) as `Liquidity Position:Currency:140` from (select cc.name as depot, (select ifnull(sum(g.debit-g.credit),0) from `tabGL Entry` g join `tabAccount` a on a.name=g.account where g.cost_center=cc.name and g.is_cancelled=0 and a.account_type in ('Bank','Cash')) as cash_bank, (select ifnull(sum(poi.amount-poi.billed_amt),0) from `tabPurchase Order Item` poi join `tabPurchase Order` po on po.name=poi.parent where po.docstatus=1 and po.status not in ('Closed','Cancelled','Completed') and poi.cost_center=cc.name) as open_po, (select ifnull(sum(pi.outstanding_amount),0) from `tabPurchase Invoice` pi where pi.docstatus=1 and pi.cost_center=cc.name) as unpaid_pi, (select ifnull(sum(si.outstanding_amount),0) from `tabSales Invoice` si where si.docstatus=1 and si.cost_center=cc.name) as receivable, (select ifnull(sum(qt.grand_total),0) from `tabQuotation` qt where qt.docstatus=1 and qt.status='Open' and qt.custom_depot=cc.name) as quotes, (select ifnull(sum(g.debit-g.credit),0) from `tabGL Entry` g where g.cost_center=cc.name and g.account='Salary - A' and g.is_cancelled=0) as salary, (select ifnull(sum(ba.budget_amount),0) from `tabBudget` b join `tabBudget Account` ba on ba.parent=b.name where b.docstatus=1 and b.cost_center=cc.name and b.fiscal_year=%(fy)s) as budget from `tabCost Center` cc where cc.is_group=0) d order by d.depot",
+  "ref_doctype": "Cost Center",
+  "report_name": "Depot Liquidity Position",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "fy",
+    "fieldtype": "Data",
+    "label": "Financial Year",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget Proposal BA Status",
+  "query": "select bp.name as `Proposal:Link/Budget Proposal:140`, bp.cost_center as `Cost Center:Link/Cost Center:150`, bp.account as `Account:Link/Account:170`, bp.proposed_amount as `Proposed:Currency:120`, bp.workflow_state as `Workflow State:Data:150`, case when bp.workflow_state='Draft' then 'New' when bp.workflow_state in ('DGM Review','IFA Review','Returned') then 'In Process' when bp.workflow_state='IFA Concurred' then 'For Approval' when bp.workflow_state='Approved' and exists (select 1 from `tabBudget` b where b.docstatus=1 and b.cost_center=bp.cost_center and b.fiscal_year=bp.financial_year) then 'Released' when bp.workflow_state='Approved' then 'Completed' else bp.workflow_state end as `BA Status:Data:120` from `tabBudget Proposal` bp where bp.financial_year=%(fy)s order by bp.name",
+  "ref_doctype": "Budget Proposal",
+  "report_name": "Budget Proposal BA Status",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "fy",
+    "fieldtype": "Data",
+    "label": "Fiscal Year",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget Exception Report",
+  "query": "select b.cost_center as `Area or Depot:Link/Cost Center:170`, ba.account as `Account:Link/Account:200`, ba.budget_amount as `Budget:Currency:120`, ifnull(a.actual,0) as `Actual to Date:Currency:130`, ifnull(a.actual,0)-ba.budget_amount as `Variance (over budget if positive):Currency:170`, case when ifnull(a.actual,0)>ba.budget_amount then 'Exceeded' else 'Within budget' end as `Status:Data:110` from `tabBudget` b join `tabBudget Account` ba on ba.parent=b.name left join (select g.cost_center, g.account, sum(g.debit-g.credit) as actual from `tabGL Entry` g join `tabFiscal Year` fy on fy.name=%(fy)s where g.is_cancelled=0 and g.posting_date between fy.year_start_date and fy.year_end_date group by g.cost_center, g.account) a on a.cost_center=b.cost_center and a.account=ba.account where b.docstatus=1 and b.fiscal_year=%(fy)s order by 5 desc",
+  "ref_doctype": "Budget",
+  "report_name": "Budget Exception Report",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "fy",
+    "fieldtype": "Data",
+    "label": "Fiscal Year",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "2026-12-31",
+    "fieldname": "as_on",
+    "fieldtype": "Data",
+    "label": "As On Date",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Budget Variance by Period",
+  "query": "select b.cost_center as `Area or Depot:Link/Cost Center:170`, ba.account as `Account:Link/Account:200`, ba.budget_amount as `FY Budget:Currency:120`, sum(case when g.posting_date between date_format(%(as_on)s,'%%Y-%%m-01') and %(as_on)s then g.debit-g.credit else 0 end) as `Current Month:Currency:120`, sum(case when g.posting_date between fy.year_start_date and %(as_on)s then g.debit-g.credit else 0 end) as `Year to Date:Currency:120`, sum(case when g.posting_date<=%(as_on)s then g.debit-g.credit else 0 end) as `Inception to Date:Currency:140`, sum(case when g.posting_date between fy.year_start_date and fy.year_end_date then g.debit-g.credit else 0 end) as `Fiscal Year Actual:Currency:140`, ba.budget_amount-sum(case when g.posting_date between fy.year_start_date and fy.year_end_date then g.debit-g.credit else 0 end) as `Balance Budget:Currency:130` from `tabBudget` b join `tabBudget Account` ba on ba.parent=b.name join `tabFiscal Year` fy on fy.name=b.fiscal_year left join `tabGL Entry` g on g.cost_center=b.cost_center and g.account=ba.account and g.is_cancelled=0 where b.docstatus=1 and b.fiscal_year=%(fy)s group by b.cost_center, ba.account, ba.budget_amount, fy.year_start_date, fy.year_end_date order by b.cost_center, ba.account",
+  "ref_doctype": "Budget",
+  "report_name": "Budget Variance by Period",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "7",
+    "fieldname": "admin_days",
+    "fieldtype": "Data",
+    "label": "Administrative Time (days)",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "30",
+    "fieldname": "sale_days",
+    "fieldtype": "Data",
+    "label": "Sale Period (days)",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Liquor Offtake Calculation",
+  "query": "select t.item as `Item:Link/Item:120`, t.item_name as `Name:Data:160`, t.avg_off as `Avg Monthly Offtake:Float:130`, t.lead as `Lead Time Days:Int:100`, t.admin as `Admin Time Days:Int:100`, t.sale as `Sale Period Days:Int:110`, t.reserve as `Reserve:Float:80`, t.pd as `Provisional Demand:Float:130`, t.stock as `Stock on Hand:Float:110`, t.fcast as `Latest Forecast:Float:110`, t.cover as `Required Cover:Float:120`, greatest(0, greatest(t.cover, t.pd) - t.stock) as `Offtake to Plan:Float:120` from (select i.name as item, i.item_name as item_name, ifnull(i.custom_avg_offtake,0) as avg_off, ifnull(i.lead_time_days,0) as lead, cast(%(admin_days)s as unsigned) as admin, cast(%(sale_days)s as unsigned) as sale, ifnull(i.safety_stock,0) as reserve, ifnull((select sum(mi.qty) from `tabMaterial Request Item` mi join `tabMaterial Request` m on m.name=mi.parent where mi.item_code=i.name and m.custom_demand_cycle='PD' and m.docstatus<2),0) as pd, ifnull((select sum(b.actual_qty) from `tabBin` b where b.item_code=i.name),0) as stock, ifnull((select f.forecast_qty from `tabLiquor Demand Forecast` f where f.item=i.name order by f.month desc limit 1),0) as fcast, round(ifnull(i.custom_avg_offtake,0)/30*(ifnull(i.lead_time_days,0)+cast(%(admin_days)s as unsigned)+cast(%(sale_days)s as unsigned))+ifnull(i.safety_stock,0),0) as cover from `tabItem` i where i.custom_is_liquor_product=1 and i.disabled=0) t order by t.item",
+  "ref_doctype": "Item",
+  "report_name": "Liquor Offtake Calculation",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Purchase Manager"
+   },
+   {
+    "role": "Stock Manager"
+   },
+   {
+    "role": "Depot Manager"
+   },
+   {
+    "role": "Regional Manager"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Data",
+    "label": "Company",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Odd Balances Alert",
+  "query": "select t.account as `Account:Link/Account:240`, t.root_type as `Root Type:Data:100`, t.bal as `Balance (debit positive):Currency:160`, t.alert as `Alert:Data:280` from (select a.name as account, a.root_type as root_type, round(sum(g.debit-g.credit),2) as bal, case when a.root_type in ('Asset','Expense') and sum(g.debit-g.credit) < 0 then 'Credit balance on a debit account' when a.root_type in ('Liability','Income','Equity') and sum(g.debit-g.credit) > 0 then 'Debit balance on a credit account' else null end as alert from `tabGL Entry` g join `tabAccount` a on a.name=g.account where g.is_cancelled=0 and g.company=%(company)s and a.is_group=0 and ifnull(a.account_type,'') not in ('Accumulated Depreciation','Round Off') group by a.name, a.root_type) t where t.alert is not null order by t.account",
+  "ref_doctype": "Account",
+  "report_name": "Odd Balances Alert",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "fy",
+    "fieldtype": "Data",
+    "label": "Fiscal Year",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "2026-12-31",
+    "fieldname": "as_on",
+    "fieldtype": "Data",
+    "label": "As On Date",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "50",
+    "fieldname": "threshold",
+    "fieldtype": "Data",
+    "label": "Threshold percent of quarter target",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Quarterly Expenditure Target",
+  "query": "select t.cc as `Area or Depot:Link/Cost Center:170`, t.budget as `Annual Budget:Currency:130`, round(t.budget/4,2) as `Quarter Target:Currency:130`, t.actual as `Spent in Quarter:Currency:130`, round(100*t.actual/(t.budget/4),1) as `Percent of Target:Float:110`, case when t.actual < (cast(%(threshold)s as decimal(10,2))/100)*(t.budget/4) then 'Below threshold' else 'On track' end as `Status:Data:120` from (select b.cost_center as cc, sum(ba.budget_amount) as budget, ifnull((select sum(g.debit-g.credit) from `tabGL Entry` g join `tabAccount` a on a.name=g.account where g.cost_center=b.cost_center and g.is_cancelled=0 and a.root_type='Expense' and g.posting_date between date_format(date_add(cast(%(as_on)s as date), interval -((month(cast(%(as_on)s as date))-1) mod 3) month), '%%Y-%%m-01') and cast(%(as_on)s as date)),0) as actual from `tabBudget` b join `tabBudget Account` ba on ba.parent=b.name where b.docstatus=1 and b.fiscal_year=%(fy)s group by b.cost_center) t order by t.cc",
+  "ref_doctype": "Budget",
+  "report_name": "Quarterly Expenditure Target",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Data",
+    "label": "Company",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Depot Receipts Awaiting Invoice",
+  "query": "select pr.name as `Receipt:Link/Purchase Receipt:150`, pr.posting_date as `Date:Date:100`, pr.supplier as `Supplier:Link/Supplier:200`, ifnull(nullif(pr.set_warehouse,''),(select i.warehouse from `tabPurchase Receipt Item` i where i.parent=pr.name limit 1)) as `Depot Warehouse:Link/Warehouse:180`, pr.grand_total as `Receipt Value:Currency:130`, pr.per_billed as `Billed Percent:Percent:100`, round(pr.grand_total*(100-pr.per_billed)/100,2) as `Unbilled Value:Currency:130`, datediff(curdate(),pr.posting_date) as `Days Unbilled:Int:100` from `tabPurchase Receipt` pr where pr.docstatus=1 and pr.per_billed<100 and pr.status<>'Closed' and pr.company=%(company)s order by pr.posting_date",
+  "ref_doctype": "Purchase Receipt",
+  "report_name": "Depot Receipts Awaiting Invoice",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "Purchase Manager"
+   },
+   {
+    "role": "Stock User"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Data",
+    "label": "Company",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "PO Receipts and Rejections",
+  "query": "select po.name as `PO:Link/Purchase Order:150`, po.supplier as `Supplier:Link/Supplier:200`, po.transaction_date as `PO Date:Date:100`, po.schedule_date as `Required By:Date:100`, sum(poi.qty) as `Ordered Qty:Float:100`, sum(poi.received_qty) as `Received Qty:Float:100`, ifnull(sum((select sum(pri.rejected_qty) from `tabPurchase Receipt Item` pri where pri.purchase_order_item=poi.name and pri.docstatus=1)),0) as `Rejected Qty:Float:100`, po.per_received as `Received Percent:Percent:100`, case when po.per_received>=100 then 'Complete' when po.schedule_date<curdate() then 'Overdue' else 'Open' end as `Schedule Status:Data:110` from `tabPurchase Order` po join `tabPurchase Order Item` poi on poi.parent=po.name where po.docstatus=1 and po.company=%(company)s group by po.name order by po.transaction_date desc",
+  "ref_doctype": "Purchase Order",
+  "report_name": "PO Receipts and Rejections",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "Purchase Manager"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Purchase User"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "2026-2027",
+    "fieldname": "fy",
+    "fieldtype": "Data",
+    "label": "Fiscal Year",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "2026-12-31",
+    "fieldname": "as_on",
+    "fieldtype": "Data",
+    "label": "As On Date",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "CDA Cash Assignment Report",
+  "query": "select t.cc as `Unit:Link/Cost Center:170`, t.assigned as `Cash Assigned:Currency:140`, t.spent as `Expenditure to Date:Currency:150`, round(t.assigned-t.spent,2) as `Balance:Currency:130`, round(100*t.spent/nullif(t.assigned,0),1) as `Used Percent:Float:110` from (select b.cost_center as cc, sum(ba.budget_amount) as assigned, ifnull((select sum(g.debit-g.credit) from `tabGL Entry` g join `tabAccount` a on a.name=g.account where g.cost_center=b.cost_center and g.is_cancelled=0 and a.root_type='Expense' and g.posting_date between (select y.year_start_date from `tabFiscal Year` y where y.name=%(fy)s) and cast(%(as_on)s as date)),0) as spent from `tabBudget` b join `tabBudget Account` ba on ba.parent=b.name where b.docstatus=1 and b.fiscal_year=%(fy)s group by b.cost_center) t order by t.cc",
+  "ref_doctype": "Budget",
+  "report_name": "CDA Cash Assignment Report",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "Budget Section"
+   },
+   {
+    "role": "CDA"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Data",
+    "label": "Company",
+    "mandatory": 1,
+    "options": null
+   },
+   {
+    "default": "Cheque",
+    "fieldname": "mode",
+    "fieldtype": "Data",
+    "label": "Mode of Payment",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Cheques Deposited vs Credited",
+  "query": "select if(pe.payment_type='Receive',pe.paid_to,pe.paid_from) as `Bank Account:Link/Account:230`, ba.bank_account_no as `Account Number:Data:150`, count(*) as `Cheques:Int:80`, sum(case when pe.payment_type='Receive' then pe.paid_amount else 0 end) as `Cheques Deposited:Currency:150`, sum(case when pe.payment_type='Receive' and pe.clearance_date is not null then pe.paid_amount else 0 end) as `Credited by Bank:Currency:150`, sum(case when pe.payment_type='Receive' and pe.clearance_date is null then pe.paid_amount else 0 end) as `Awaiting Credit:Currency:150`, sum(case when pe.payment_type='Pay' then pe.paid_amount else 0 end) as `Cheques Issued:Currency:140` from `tabPayment Entry` pe left join `tabBank Account` ba on ba.account=if(pe.payment_type='Receive',pe.paid_to,pe.paid_from) where pe.docstatus=1 and pe.mode_of_payment=%(mode)s and pe.company=%(company)s group by 1,2 order by 1",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Cheques Deposited vs Credited",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "CDA"
+   }
+  ]
+ },
+ {
+  "doctype": "Report",
+  "filters": [
+   {
+    "default": "AI-Test",
+    "fieldname": "company",
+    "fieldtype": "Data",
+    "label": "Company",
+    "mandatory": 1,
+    "options": null
+   }
+  ],
+  "is_standard": "No",
+  "name": "Inter Unit Transfers",
+  "query": "select pe.name as `Transfer:Link/Payment Entry:150`, pe.posting_date as `Date:Date:100`, pe.paid_from as `From (HO Account):Link/Account:220`, pe.paid_to as `To (Unit Account):Link/Account:230`, pe.cost_center as `Unit:Link/Cost Center:150`, pe.paid_amount as `Amount:Currency:120`, pe.reference_no as `UTR Number:Data:200`, pe.reference_date as `Bank Date:Date:100`, case when pe.clearance_date is null then 'Awaiting bank' else 'Credited' end as `Bank Status:Data:110`, sum(pe.paid_amount) over (partition by pe.paid_to) as `Total to this Unit Account:Currency:160` from `tabPayment Entry` pe where pe.docstatus=1 and pe.payment_type='Internal Transfer' and pe.company=%(company)s order by pe.posting_date desc",
+  "ref_doctype": "Payment Entry",
+  "report_name": "Inter Unit Transfers",
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Fund Controller"
+   },
+   {
+    "role": "IFA"
+   },
+   {
+    "role": "CDA"
+   },
+   {
+    "role": "Cash Book"
+   },
+   {
+    "role": "HO Imprest"
+   }
+  ]
  }
 ]

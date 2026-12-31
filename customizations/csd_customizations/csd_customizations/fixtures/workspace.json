@@ -2207,5 +2207,219 @@
    }
   ],
   "title": "Supplier Management Home"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>HR and Payroll Home</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Recent Salary Slips\", \"col\": 6}}, {\"id\": \"b03\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b04\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b05\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employees\", \"col\": 3}}, {\"id\": \"b07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Structures\", \"col\": 3}}, {\"id\": \"b08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payroll Entry\", \"col\": 3}}, {\"id\": \"b09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Payroll Entry\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Slips\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "HR and Payroll Home",
+  "module": "HR",
+  "name": "HR and Payroll Home",
+  "number_cards": [],
+  "public": 1,
+  "quick_lists": [
+   {
+    "document_type": "Salary Slip",
+    "label": "Recent Salary Slips",
+    "quick_list_filter": "[]"
+   }
+  ],
+  "roles": [
+   {
+    "role": "HR Manager"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Employees",
+    "link_to": "Employee",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Salary Structures",
+    "link_to": "Salary Structure",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Payroll Entry",
+    "link_to": "Payroll Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "New",
+    "label": "New Payroll Entry",
+    "link_to": "Payroll Entry",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Salary Slips",
+    "link_to": "Salary Slip",
+    "type": "DocType"
+   }
+  ],
+  "title": "HR and Payroll Home"
+ },
+ {
+  "charts": [
+   {
+    "chart_name": "SCM POs by Supplier",
+    "label": "SCM POs by Supplier"
+   }
+  ],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supply Chain MIS</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SCM Open URC Demands\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SCM Purchase Orders Issued\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SCM Stock Receipts Approved\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SCM Release Orders Issued\", \"col\": 4}}, {\"id\": \"b06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b07\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Recent Purchase Orders\", \"col\": 6}}, {\"id\": \"b08\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b09\", \"type\": \"chart\", \"data\": {\"chart_name\": \"SCM POs by Supplier\", \"col\": 6}}, {\"id\": \"b10\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b11\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"URC Demand Status\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"PO Lead Time by Depot\", \"col\": 3}}, {\"id\": \"b14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Receipts\", \"col\": 3}}, {\"id\": \"b15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Release Orders\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Supply Chain MIS",
+  "module": "Buying",
+  "name": "Supply Chain MIS",
+  "number_cards": [
+   {
+    "label": "SCM Open URC Demands",
+    "number_card_name": "SCM Open URC Demands"
+   },
+   {
+    "label": "SCM Purchase Orders Issued",
+    "number_card_name": "SCM Purchase Orders Issued"
+   },
+   {
+    "label": "SCM Stock Receipts Approved",
+    "number_card_name": "SCM Stock Receipts Approved"
+   },
+   {
+    "label": "SCM Release Orders Issued",
+    "number_card_name": "SCM Release Orders Issued"
+   }
+  ],
+  "public": 1,
+  "quick_lists": [
+   {
+    "document_type": "Purchase Order",
+    "label": "Recent Purchase Orders",
+    "quick_list_filter": "[]"
+   }
+  ],
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "Report Builder",
+    "label": "URC Demand Status",
+    "link_to": "Material Request",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "Report Builder",
+    "label": "PO Lead Time by Depot",
+    "link_to": "Purchase Order",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Stock Receipts",
+    "link_to": "Purchase Receipt",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Release Orders",
+    "link_to": "Delivery Note",
+    "type": "DocType"
+   }
+  ],
+  "title": "Supply Chain MIS"
+ },
+ {
+  "charts": [
+   {
+    "chart_name": "Fin Payments Paid by Month",
+    "label": "Fin Payments Paid by Month"
+   },
+   {
+    "chart_name": "Fin Receipts by Month",
+    "label": "Fin Receipts by Month"
+   },
+   {
+    "chart_name": "Fin Purchase Invoices by Month",
+    "label": "Fin Purchase Invoices by Month"
+   },
+   {
+    "chart_name": "Fin Sales Invoices by Month",
+    "label": "Fin Sales Invoices by Month"
+   },
+   {
+    "chart_name": "Fin Journals by Type",
+    "label": "Fin Journals by Type"
+   },
+   {
+    "chart_name": "Fin Bank Transactions by Status",
+    "label": "Fin Bank Transactions by Status"
+   },
+   {
+    "chart_name": "Fin Stock Movement by Warehouse",
+    "label": "Fin Stock Movement by Warehouse"
+   }
+  ],
+  "content": "[{\"id\": \"b01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Finance MIS</b></span>\", \"col\": 12}}, {\"id\": \"b02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fin Unreconciled Bank Transactions\", \"col\": 4}}, {\"id\": \"b03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fin Overdue Purchase Invoices\", \"col\": 4}}, {\"id\": \"b04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fin Overdue Sales Invoices\", \"col\": 4}}, {\"id\": \"b05\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fin Budgets Active\", \"col\": 4}}, {\"id\": \"b06\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fin Fund Requisitions Pending\", \"col\": 4}}, {\"id\": \"b07\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b08\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fin Payments Paid by Month\", \"col\": 6}}, {\"id\": \"b09\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fin Receipts by Month\", \"col\": 6}}, {\"id\": \"b10\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fin Purchase Invoices by Month\", \"col\": 6}}, {\"id\": \"b11\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fin Sales Invoices by Month\", \"col\": 6}}, {\"id\": \"b12\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fin Journals by Type\", \"col\": 6}}, {\"id\": \"b13\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fin Bank Transactions by Status\", \"col\": 6}}, {\"id\": \"b14\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fin Stock Movement by Warehouse\", \"col\": 6}}, {\"id\": \"b15\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b16\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"b17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Budgets\", \"col\": 3}}, {\"id\": \"b18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bank Transactions\", \"col\": 3}}, {\"id\": \"b19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"General Ledger Entries\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "doctype": "Workspace",
+  "label": "Finance MIS",
+  "module": "Accounts",
+  "name": "Finance MIS",
+  "number_cards": [
+   {
+    "label": "Fin Unreconciled Bank Transactions",
+    "number_card_name": "Fin Unreconciled Bank Transactions"
+   },
+   {
+    "label": "Fin Overdue Purchase Invoices",
+    "number_card_name": "Fin Overdue Purchase Invoices"
+   },
+   {
+    "label": "Fin Overdue Sales Invoices",
+    "number_card_name": "Fin Overdue Sales Invoices"
+   },
+   {
+    "label": "Fin Budgets Active",
+    "number_card_name": "Fin Budgets Active"
+   },
+   {
+    "label": "Fin Fund Requisitions Pending",
+    "number_card_name": "Fin Fund Requisitions Pending"
+   }
+  ],
+  "public": 1,
+  "quick_lists": [],
+  "roles": [],
+  "shortcuts": [
+   {
+    "doc_view": "List",
+    "label": "Budgets",
+    "link_to": "Budget",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "List",
+    "label": "Bank Transactions",
+    "link_to": "Bank Transaction",
+    "type": "DocType"
+   },
+   {
+    "doc_view": "Report Builder",
+    "label": "General Ledger Entries",
+    "link_to": "GL Entry",
+    "type": "DocType"
+   }
+  ],
+  "title": "Finance MIS"
  }
 ]

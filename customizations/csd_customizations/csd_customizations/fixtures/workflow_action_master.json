@@ -453,5 +453,30 @@
   "doctype": "Workflow Action Master",
   "name": "Verify and Send to Finance",
   "workflow_action_name": "Verify and Send to Finance"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Forward to F&A",
+  "workflow_action_name": "Forward to F&A"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Submit to Depot",
+  "workflow_action_name": "Submit to Depot"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Refuse Vehicle",
+  "workflow_action_name": "Refuse Vehicle"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Release Vehicle",
+  "workflow_action_name": "Release Vehicle"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Forward to GM",
+  "workflow_action_name": "Forward to GM"
  }
 ]

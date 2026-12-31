@@ -846,5 +846,45 @@
   "reference_doctype": "Material Request",
   "script": "if doc.get('custom_urc') and doc.get('customer') != doc.get('custom_urc'):\n    frappe.db.set_value('Material Request', doc.name, 'customer', doc.get('custom_urc'), update_modified=False)",
   "script_type": "DocType Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "event_frequency": "Hourly",
+  "name": "Asset 00001 depreciation link repair",
+  "script": "links = {\"p52t9g40ms\":\"ACC-JV-2026-00014\",\"p529rn5epb\":\"ACC-JV-2026-00015\",\"p52g0h6d55\":\"ACC-JV-2026-00016\",\"p52iftlolu\":\"ACC-JV-2026-00017\",\"p52u17ps8v\":\"ACC-JV-2026-00018\",\"p52hpt1458\":\"ACC-JV-2026-00019\",\"p52rp1us6g\":\"ACC-JV-2026-00020\"}\nfor row, je in links.items():\n    if frappe.db.get_value(\"Depreciation Schedule\", row, \"journal_entry\") != je and frappe.db.get_value(\"Journal Entry\", je, \"docstatus\") == 1:\n        frappe.db.set_value(\"Depreciation Schedule\", row, \"journal_entry\", je)\nlinked = frappe.db.count(\"Depreciation Schedule\", {\"parent\": \"ACC-ADS-2026-00001\", \"journal_entry\": [\"is\", \"set\"]})\nfrappe.db.set_value(\"Asset\", \"ACC-ASS-2026-00001\", \"value_after_depreciation\", 120000 - 10000 * linked)\n",
+  "script_type": "Scheduler Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "event_frequency": "Daily",
+  "name": "Lapse undelivered orders and restrict repeat defaulters",
+  "script": "LIMIT_FAILURES = 3\nWINDOW_DAYS = 365\ntoday = frappe.utils.nowdate()\nlate = frappe.get_all(\"Purchase Order\", filters={\"docstatus\": 1, \"per_received\": [\"<\", 100], \"schedule_date\": [\"<\", today], \"custom_po_lapsed\": 0, \"status\": [\"not in\", [\"Closed\", \"Cancelled\", \"Completed\"]]}, fields=[\"name\", \"supplier\"])\nfor p in late:\n    frappe.db.set_value(\"Purchase Order\", p.name, \"custom_po_lapsed\", 1)\nsuppliers = frappe.get_all(\"Purchase Order\", filters={\"docstatus\": 1, \"custom_po_lapsed\": 1}, fields=[\"supplier\"], group_by=\"supplier\")\nfor s in suppliers:\n    n = frappe.db.count(\"Purchase Order\", {\"supplier\": s.supplier, \"docstatus\": 1, \"custom_po_lapsed\": 1, \"schedule_date\": [\">=\", frappe.utils.add_days(today, 0 - WINDOW_DAYS)]})\n    if n >= LIMIT_FAILURES:\n        frappe.db.set_value(\"Supplier\", s.supplier, \"custom_is_restricted_to_order\", 1)\n        frappe.db.set_value(\"Supplier\", s.supplier, \"custom_restriction_reason\", \"Failed to deliver \" + str(n) + \" orders within the delivery period in the last year (set automatically)\")\n",
+  "script_type": "Scheduler Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "event_frequency": "Daily",
+  "name": "Apply and revoke URC temporary credit",
+  "script": "CYCLE_DAYS = 30\ntoday = frappe.utils.nowdate()\ncompany = frappe.db.get_single_value(\"Global Defaults\", \"default_company\")\nnew_ones = frappe.get_all(\"Temporary Credit Request\", filters={\"docstatus\": 1, \"workflow_state\": \"Approved\", \"custom_credit_applied\": 0}, fields=[\"name\", \"urc\", \"amount\"])\nfor t in new_ones:\n    cust = frappe.get_doc(\"Customer\", t.urc)\n    found = 0\n    for r in cust.credit_limits:\n        if r.company == company:\n            r.credit_limit = (r.credit_limit or 0) + t.amount\n            found = 1\n    if not found:\n        cust.append(\"credit_limits\", {\"company\": company, \"credit_limit\": t.amount})\n    cust.save(ignore_permissions=True)\n    frappe.db.set_value(\"Temporary Credit Request\", t.name, \"custom_credit_applied\", 1)\nold = frappe.get_all(\"Temporary Credit Request\", filters={\"docstatus\": 1, \"custom_credit_applied\": 1, \"custom_credit_revoked\": 0, \"request_date\": [\"<=\", frappe.utils.add_days(today, 0 - CYCLE_DAYS)]}, fields=[\"name\", \"urc\", \"amount\"])\nfor t in old:\n    cust = frappe.get_doc(\"Customer\", t.urc)\n    for r in cust.credit_limits:\n        if r.company == company:\n            r.credit_limit = max((r.credit_limit or 0) - t.amount, 0)\n    cust.save(ignore_permissions=True)\n    frappe.db.set_value(\"Temporary Credit Request\", t.name, \"custom_credit_revoked\", 1)\n",
+  "script_type": "Scheduler Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "event_frequency": "Daily",
+  "name": "Quarterly expenditure target alert",
+  "script": "THRESHOLD = 0.5\ntoday = frappe.utils.getdate(frappe.utils.nowdate())\nqm = ((today.month - 1) // 3) * 3 + 1\nqstart = frappe.utils.getdate(str(today.year) + \"-\" + (\"0\" + str(qm))[-2:] + \"-01\")\nqend = frappe.utils.add_days(frappe.utils.add_months(qstart, 3), -1)\nif frappe.utils.date_diff(qend, today) <= 15:\n    users = frappe.get_all(\"Has Role\", filters={\"role\": \"Budget Section\", \"parenttype\": \"User\"}, fields=[\"parent\"])\n    for b in frappe.get_all(\"Budget\", filters={\"docstatus\": 1}, fields=[\"name\", \"cost_center\"]):\n        target = 0\n        accounts = []\n        for ba in frappe.get_all(\"Budget Account\", filters={\"parent\": b.name}, fields=[\"account\", \"budget_amount\"]):\n            target = target + ba.budget_amount / 4\n            accounts.append(ba.account)\n        spent = 0\n        for g in frappe.get_all(\"GL Entry\", filters={\"cost_center\": b.cost_center, \"is_cancelled\": 0, \"account\": [\"in\", accounts], \"posting_date\": [\"between\", [qstart, qend]]}, fields=[\"debit\", \"credit\"]):\n            spent = spent + g.debit - g.credit\n        if target > 0 and spent < THRESHOLD * target:\n            for u in users:\n                frappe.get_doc({\"doctype\": \"Notification Log\", \"for_user\": u.parent, \"type\": \"Alert\", \"subject\": \"Quarterly expenditure target: \" + str(b.cost_center) + \" has spent \" + str(round(100 * spent / target)) + \" percent of its quarter target\", \"document_type\": \"Cost Center\", \"document_name\": b.cost_center}).insert(ignore_permissions=True)\n",
+  "script_type": "Scheduler Event"
+ },
+ {
+  "disabled": 0,
+  "doctype": "Server Script",
+  "event_frequency": "Daily",
+  "name": "Open next fiscal year automatically",
+  "script": "WINDOW_DAYS = 120\ntoday = frappe.utils.getdate(frappe.utils.nowdate())\nlast = frappe.get_all(\"Fiscal Year\", fields=[\"name\", \"year_end_date\"], order_by=\"year_end_date desc\", limit=1)\nif last:\n    end_last = frappe.utils.getdate(last[0].year_end_date)\n    if frappe.utils.date_diff(end_last, today) <= WINDOW_DAYS:\n        start = frappe.utils.add_days(end_last, 1)\n        end = frappe.utils.add_days(frappe.utils.add_years(start, 1), -1)\n        nm = str(start.year) + \"-\" + str(end.year)\n        if not frappe.db.exists(\"Fiscal Year\", nm):\n            frappe.get_doc({\"doctype\": \"Fiscal Year\", \"year\": nm, \"year_start_date\": start, \"year_end_date\": end}).insert(ignore_permissions=True)\n",
+  "script_type": "Scheduler Event"
  }
 ]

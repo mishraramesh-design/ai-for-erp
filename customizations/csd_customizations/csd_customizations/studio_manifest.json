@@ -4620,6 +4620,19 @@
    "title": "Populate MSTC demanded quantities"
   },
   {
+   "change_set": "01MA8X714BMPHE5W2GP1R0FSAN",
+   "created_by": "run:f6862dfa4cc0",
+   "operations": [
+    "Set Website Settings › banner_html = <div style='background:#fff3cd;color:#664d03;padding:6px 12px;font-size:12px;text-align:center'>Authorised use only. This is the Canteen Stores Department ERP. Activity is logged and monitored.</div>"
+   ],
+   "requirements": [
+    100396
+   ],
+   "risk": "high",
+   "session": "f6862dfa4cc0",
+   "title": "Website authorised-use banner"
+  },
+  {
    "change_set": "01MA8XH602Q9F7702YAS1FZ0K2",
    "created_by": "run:f76575409b1f",
    "operations": [
@@ -5339,6 +5352,2104 @@
    "risk": "medium",
    "session": "def117d0f8ce",
    "title": "Explicit operations for 100475"
+  },
+  {
+   "change_set": "01MB0P9KJBE1WQSRXPPVZV2SD3",
+   "created_by": "run:606c6536a7f7",
+   "operations": [
+    "Insert 3 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100476
+   ],
+   "risk": "medium",
+   "session": "606c6536a7f7",
+   "title": "Explicit operations for 100476"
+  },
+  {
+   "change_set": "01MB0P9NKVX2S0YACZBBRF4H9Z",
+   "created_by": "run:a70c2471e783",
+   "operations": [
+    "Insert 2 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100477
+   ],
+   "risk": "medium",
+   "session": "a70c2471e783",
+   "title": "Explicit operations for 100477"
+  },
+  {
+   "change_set": "01MB0P9QMPN7M93SQRE0XY0217",
+   "created_by": "run:aceb12c2a81e",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100478
+   ],
+   "risk": "medium",
+   "session": "aceb12c2a81e",
+   "title": "Explicit operations for 100478"
+  },
+  {
+   "change_set": "01MB0P9SQ2WNP2RNABP6BN9TGN",
+   "created_by": "run:bcb9eedee0b7",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100479
+   ],
+   "risk": "medium",
+   "session": "bcb9eedee0b7",
+   "title": "Explicit operations for 100479"
+  },
+  {
+   "change_set": "01MB0P9VRVNBXWHCYFAYJ7F9J5",
+   "created_by": "run:3a866f92748c",
+   "operations": [
+    "Insert 3 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100480
+   ],
+   "risk": "medium",
+   "session": "3a866f92748c",
+   "title": "Explicit operations for 100480"
+  },
+  {
+   "change_set": "01MB0P9XWV03HG072FKCTRDDT1",
+   "created_by": "run:10870e1a5fd2",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100481
+   ],
+   "risk": "medium",
+   "session": "10870e1a5fd2",
+   "title": "Explicit operations for 100481"
+  },
+  {
+   "change_set": "01MB0P9ZZ8QHDYHMBNCQWGXK0C",
+   "created_by": "run:8b60bf925755",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100482
+   ],
+   "risk": "medium",
+   "session": "8b60bf925755",
+   "title": "Explicit operations for 100482"
+  },
+  {
+   "change_set": "01MB0PA214ATQRW1AYT62QQ1C0",
+   "created_by": "run:bdcd8907ef9e",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100483
+   ],
+   "risk": "medium",
+   "session": "bdcd8907ef9e",
+   "title": "Explicit operations for 100483"
+  },
+  {
+   "change_set": "01MB0PA43S7G656SK3GN2G51DM",
+   "created_by": "run:768804e5ddcb",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100484
+   ],
+   "risk": "medium",
+   "session": "768804e5ddcb",
+   "title": "Explicit operations for 100484"
+  },
+  {
+   "change_set": "01MB0PA676FPQS1KZQA62R6T1Z",
+   "created_by": "run:58471dc95278",
+   "operations": [
+    "Insert 1 starter record(s) into Web Form"
+   ],
+   "requirements": [
+    100485
+   ],
+   "risk": "medium",
+   "session": "58471dc95278",
+   "title": "Explicit operations for 100485"
+  },
+  {
+   "change_set": "01MB2KVMNF9ZXJF23DYS51QHAA",
+   "created_by": "run:3587f7d1ed61",
+   "operations": [
+    "Insert 7 starter record(s) into Journal Entry"
+   ],
+   "requirements": [
+    100487
+   ],
+   "risk": "medium",
+   "session": "3587f7d1ed61",
+   "title": "Explicit operations for 100487"
+  },
+  {
+   "change_set": "01MB3ANPZX4VY375ZKE0137AKN",
+   "created_by": "run:5b469158578c",
+   "operations": [
+    "Insert 1 starter record(s) into Journal Entry"
+   ],
+   "requirements": [
+    100489
+   ],
+   "risk": "medium",
+   "session": "5b469158578c",
+   "title": "Explicit operations for 100489"
+  },
+  {
+   "change_set": "01MB3AY1VXGFS692MP3MNDDK15",
+   "created_by": "run:47eec55d1822",
+   "operations": [
+    "Insert 7 starter record(s) into Item Group"
+   ],
+   "requirements": [
+    100491
+   ],
+   "risk": "medium",
+   "session": "47eec55d1822",
+   "title": "Explicit operations for 100491"
+  },
+  {
+   "change_set": "01MB3AY4V45H6M8VNWSF0YA5JP",
+   "created_by": "run:6561b6f1d550",
+   "operations": [
+    "Insert 30 starter record(s) into Item"
+   ],
+   "requirements": [
+    100492
+   ],
+   "risk": "medium",
+   "session": "6561b6f1d550",
+   "title": "Explicit operations for 100492"
+  },
+  {
+   "change_set": "01MB3AYARB1X9ATYGMKP8XGGXP",
+   "created_by": "run:08bfc24fe763",
+   "operations": [
+    "Insert 6 starter record(s) into Warehouse"
+   ],
+   "requirements": [
+    100493
+   ],
+   "risk": "medium",
+   "session": "08bfc24fe763",
+   "title": "Explicit operations for 100493"
+  },
+  {
+   "change_set": "01MB3D3RSFN4YTEAGSD6FEMMSB",
+   "created_by": "run:83d07dc478e9",
+   "operations": [
+    "Insert 7 starter record(s) into Item Group"
+   ],
+   "requirements": [
+    100497
+   ],
+   "risk": "medium",
+   "session": "83d07dc478e9",
+   "title": "Explicit operations for 100497"
+  },
+  {
+   "change_set": "01MB3D3VRJ54H1CADY2HBZS5EF",
+   "created_by": "run:e85fed76b41d",
+   "operations": [
+    "Insert 30 starter record(s) into Item"
+   ],
+   "requirements": [
+    100498
+   ],
+   "risk": "medium",
+   "session": "e85fed76b41d",
+   "title": "Explicit operations for 100498"
+  },
+  {
+   "change_set": "01MB3D3YRVMTYERDP9KAT7NXK5",
+   "created_by": "run:239d5a4c9098",
+   "operations": [
+    "Insert 6 starter record(s) into Warehouse"
+   ],
+   "requirements": [
+    100499
+   ],
+   "risk": "medium",
+   "session": "239d5a4c9098",
+   "title": "Explicit operations for 100499"
+  },
+  {
+   "change_set": "01MB3E31ZKSM7QSY2GCB21A31T",
+   "created_by": "run:0db902dc805f",
+   "operations": [
+    "Insert 1 starter record(s) into Supplier"
+   ],
+   "requirements": [
+    100502
+   ],
+   "risk": "medium",
+   "session": "0db902dc805f",
+   "title": "Explicit operations for 100502"
+  },
+  {
+   "change_set": "01MB3E39EGARJR9SWK1K08AY6P",
+   "created_by": "run:837f187cb259",
+   "operations": [
+    "Insert 1 starter record(s) into Customer"
+   ],
+   "requirements": [
+    100503
+   ],
+   "risk": "medium",
+   "session": "837f187cb259",
+   "title": "Explicit operations for 100503"
+  },
+  {
+   "change_set": "01MB3E3GSKC30HY8R79CBKK5KP",
+   "created_by": "run:fbe9223bbb90",
+   "operations": [
+    "Insert 1 starter record(s) into Purchase Order"
+   ],
+   "requirements": [
+    100504
+   ],
+   "risk": "medium",
+   "session": "fbe9223bbb90",
+   "title": "Explicit operations for 100504"
+  },
+  {
+   "change_set": "01MB3EWD18346GP9492F9N4B0N",
+   "created_by": "run:322b4d0844a3",
+   "operations": [
+    "Insert 7 starter record(s) into Item Group"
+   ],
+   "requirements": [
+    100505
+   ],
+   "risk": "medium",
+   "session": "322b4d0844a3",
+   "title": "Explicit operations for 100505"
+  },
+  {
+   "change_set": "01MB3EWG015YR6AFY0FZTY123E",
+   "created_by": "run:5efbdc014b2e",
+   "operations": [
+    "Insert 30 starter record(s) into Item"
+   ],
+   "requirements": [
+    100506
+   ],
+   "risk": "medium",
+   "session": "5efbdc014b2e",
+   "title": "Explicit operations for 100506"
+  },
+  {
+   "change_set": "01MB3EWK06BGV2F5SHEA2D7GRR",
+   "created_by": "run:70e77b538b2c",
+   "operations": [
+    "Insert 6 starter record(s) into Warehouse"
+   ],
+   "requirements": [
+    100507
+   ],
+   "risk": "medium",
+   "session": "70e77b538b2c",
+   "title": "Explicit operations for 100507"
+  },
+  {
+   "change_set": "01MB3EWNZ94VJB8F6ZMQFKC40R",
+   "created_by": "run:4b128e2a09b8",
+   "operations": [
+    "Insert 12 starter record(s) into Supplier"
+   ],
+   "requirements": [
+    100508
+   ],
+   "risk": "medium",
+   "session": "4b128e2a09b8",
+   "title": "Explicit operations for 100508"
+  },
+  {
+   "change_set": "01MB3EWVVW42NRJD87Y4RRJRAX",
+   "created_by": "run:99f1e70bcf8a",
+   "operations": [
+    "Insert 10 starter record(s) into Customer"
+   ],
+   "requirements": [
+    100509
+   ],
+   "risk": "medium",
+   "session": "99f1e70bcf8a",
+   "title": "Explicit operations for 100509"
+  },
+  {
+   "change_set": "01MB3EWYTRNQRE105EKQMZ5TS7",
+   "created_by": "run:a12e701333f8",
+   "operations": [
+    "Insert 12 starter record(s) into Purchase Order"
+   ],
+   "requirements": [
+    100510
+   ],
+   "risk": "medium",
+   "session": "a12e701333f8",
+   "title": "Explicit operations for 100510"
+  },
+  {
+   "change_set": "01MB3F2VJA2JFXTYKMQ5X34GYB",
+   "created_by": "run:9b040e533939",
+   "operations": [
+    "Create hourly scheduled job \"Asset 00001 depreciation link repair\""
+   ],
+   "requirements": [
+    100511
+   ],
+   "risk": "medium",
+   "session": "9b040e533939",
+   "title": "Explicit operations for 100511"
+  },
+  {
+   "change_set": "01MB3S5SSDHQP85HMZDTRM36T6",
+   "created_by": "run:949ec88df140",
+   "operations": [
+    "Insert 2 starter record(s) into Account",
+    "Insert 1 starter record(s) into Company",
+    "Insert 4 starter record(s) into Salary Component"
+   ],
+   "requirements": [
+    100513
+   ],
+   "risk": "medium",
+   "session": "949ec88df140",
+   "title": "Explicit operations for 100513"
+  },
+  {
+   "change_set": "01MB3S8F63BPY8JN50WZV9G0V6",
+   "created_by": "run:5dc69add2c86",
+   "operations": [
+    "Set HR Settings › emp_created_by = Full Name"
+   ],
+   "requirements": [
+    100517
+   ],
+   "risk": "medium",
+   "session": "5dc69add2c86",
+   "title": "Explicit operations for 100517"
+  },
+  {
+   "change_set": "01MB3SEB81GBNAJ9CZAN01NCX1",
+   "created_by": "run:ddd6ec9ae822",
+   "operations": [
+    "Insert 4 starter record(s) into Salary Component"
+   ],
+   "requirements": [
+    100523
+   ],
+   "risk": "medium",
+   "session": "ddd6ec9ae822",
+   "title": "Explicit operations for 100523"
+  },
+  {
+   "change_set": "01MB3SG435F289Y4X8QGSXXH1E",
+   "created_by": "run:74aa3a3976a0",
+   "operations": [
+    "Insert 5 starter record(s) into Employee",
+    "Insert 1 starter record(s) into Salary Structure"
+   ],
+   "requirements": [
+    100521
+   ],
+   "risk": "medium",
+   "session": "74aa3a3976a0",
+   "title": "Explicit operations for 100521"
+  },
+  {
+   "change_set": "01MB3SJ3XRACKXW42853RKXC0Q",
+   "created_by": "run:5b5e6c5af8fe",
+   "operations": [
+    "Insert 5 starter record(s) into Salary Structure Assignment"
+   ],
+   "requirements": [
+    100525
+   ],
+   "risk": "medium",
+   "session": "5b5e6c5af8fe",
+   "title": "Explicit operations for 100525"
+  },
+  {
+   "change_set": "01MB3SM4SJH35ZW54EBN34W666",
+   "created_by": "run:82bb936c364b",
+   "operations": [
+    "Create workspace \"HR and Payroll Home\" with 0 number card(s), 0 chart(s) and 5 shortcut(s) and 1 live list(s)"
+   ],
+   "requirements": [
+    100527
+   ],
+   "risk": "low",
+   "session": "82bb936c364b",
+   "title": "Explicit operations for 100527"
+  },
+  {
+   "change_set": "01MB3STJJSF81T6PZH75S3RKHR",
+   "created_by": "run:736cf849beb6",
+   "operations": [
+    "Insert 1 starter record(s) into Holiday List"
+   ],
+   "requirements": [
+    100531
+   ],
+   "risk": "medium",
+   "session": "736cf849beb6",
+   "title": "Explicit operations for 100531"
+  },
+  {
+   "change_set": "01MB3STXFPE48JPAX9PATZK9PC",
+   "created_by": "run:2ad8cbe87c13",
+   "operations": [
+    "Insert 1 starter record(s) into Company"
+   ],
+   "requirements": [
+    100533
+   ],
+   "risk": "medium",
+   "session": "2ad8cbe87c13",
+   "title": "Explicit operations for 100533"
+  },
+  {
+   "change_set": "01MB3TCS7B03Y186WGDNSNG8YN",
+   "created_by": "run:49af996bda2c",
+   "operations": [
+    "Create number card \"Bank Guarantees in force\": Count on Bank Guarantee"
+   ],
+   "requirements": [
+    100537
+   ],
+   "risk": "low",
+   "session": "49af996bda2c",
+   "title": "Explicit operations for 100537"
+  },
+  {
+   "change_set": "01MB3V6JX9X9BSM2HWW5RZMEAC",
+   "created_by": "run:c882dc059d1e",
+   "operations": [
+    "Create report \"SCM URC Demand Status\" on Material Request with 7 columns",
+    "Create report \"SCM PO Lead Time by Depot\" on Purchase Order with 8 columns",
+    "Create number card \"SCM Open URC Demands\": Count on Material Request",
+    "Create number card \"SCM Purchase Orders Issued\": Count on Purchase Order",
+    "Create number card \"SCM Stock Receipts Approved\": Count on Purchase Receipt",
+    "Create number card \"SCM Release Orders Issued\": Count on Delivery Note",
+    "Create bar chart \"SCM POs by Supplier\" on Purchase Order"
+   ],
+   "requirements": [
+    100541
+   ],
+   "risk": "low",
+   "session": "c882dc059d1e",
+   "title": "Explicit operations for 100541"
+  },
+  {
+   "change_set": "01MB3V96C8VTT1TDT2NWSB730Z",
+   "created_by": "run:13cc8ca2f7ed",
+   "operations": [
+    "Create workspace \"Supply Chain MIS\" with 4 number card(s), 1 chart(s) and 4 shortcut(s) and 1 live list(s)"
+   ],
+   "requirements": [
+    100543
+   ],
+   "risk": "low",
+   "session": "13cc8ca2f7ed",
+   "title": "Explicit operations for 100543"
+  },
+  {
+   "change_set": "01MB3VD0TEW9BAJHAPZ6C3JYYV",
+   "created_by": "run:418f678971e1",
+   "operations": [
+    "Insert 2 starter record(s) into Item"
+   ],
+   "requirements": [
+    100545
+   ],
+   "risk": "medium",
+   "session": "418f678971e1",
+   "title": "Explicit operations for 100545"
+  },
+  {
+   "change_set": "01MB3VM5E8JE039DWBDFKD5RPR",
+   "created_by": "run:8e499533aafb",
+   "operations": [
+    "Create DocType \"Order Permit\" in module Buying with 5 fields and 3 role permission(s)",
+    "Add Float field \"Maximum Order Quantity\" (custom_max_order_qty) to Item after min_order_qty"
+   ],
+   "requirements": [
+    100549
+   ],
+   "risk": "low",
+   "session": "8e499533aafb",
+   "title": "Explicit operations for 100549"
+  },
+  {
+   "change_set": "01MB3VNKVNRXZQZQC9EQW2TC6Y",
+   "created_by": "run:9fc57c2cc586",
+   "operations": [
+    "Insert 1 starter record(s) into Order Permit",
+    "Insert 3 starter record(s) into Item"
+   ],
+   "requirements": [
+    100551
+   ],
+   "risk": "medium",
+   "session": "9fc57c2cc586",
+   "title": "Explicit operations for 100551"
+  },
+  {
+   "change_set": "01MB3WEHDQ6K9EVV3ZDVYVTZ8F",
+   "created_by": "run:e555b57f4cb0",
+   "operations": [
+    "Grant role \"Depot Manager\" on Payment Request (level 0): read, write, create, report"
+   ],
+   "requirements": [
+    100553
+   ],
+   "risk": "high",
+   "session": "e555b57f4cb0",
+   "title": "Explicit operations for 100553"
+  },
+  {
+   "change_set": "01MB3X6RX0Z6DXY8PEZMZ5MF35",
+   "created_by": "run:18318a9b365e",
+   "operations": [
+    "Grant role \"Depot Manager\" on Sales Invoice (level 0): read, report"
+   ],
+   "requirements": [
+    100559
+   ],
+   "risk": "high",
+   "session": "18318a9b365e",
+   "title": "Explicit operations for 100559"
+  },
+  {
+   "change_set": "01MB3XS4WWVMAWFW0QC53EQ231",
+   "created_by": "run:745236da72d6",
+   "operations": [
+    "Create system notification notification \"URC Payment Advice - Submitted - In-app acknowledgment\" on URC Payment Advice (Submit)"
+   ],
+   "requirements": [
+    100573
+   ],
+   "risk": "medium",
+   "session": "745236da72d6",
+   "title": "Explicit operations for 100573"
+  },
+  {
+   "change_set": "01MB3XSDXAKG22NCYDHPDHXVEC",
+   "created_by": "run:cf2f2435c8c5",
+   "operations": [
+    "Insert 1 starter record(s) into Notification"
+   ],
+   "requirements": [
+    100575
+   ],
+   "risk": "medium",
+   "session": "cf2f2435c8c5",
+   "title": "Explicit operations for 100575"
+  },
+  {
+   "change_set": "01MB3YS00Y0F2DQNHD2ZT9PYDV",
+   "created_by": "run:cf99f350e4b3",
+   "operations": [
+    "Add Select field \"Enterprise Category\" (custom_enterprise_category) to Supplier after custom_classification, options:  / MSME / Start-up / Large Firm / Women-owned / Ex-Serviceman",
+    "Add Small Text field \"TDS Details\" (tds_details) to Supplier Product Registration Item after generic_code",
+    "Add Data field \"Index Code\" (index_code) to Supplier Product Registration Item after tds_details",
+    "Add Currency field \"Retail Rate\" (retail_rate) to Supplier Product Registration Item after qty",
+    "Add Currency field \"Wholesale Rate\" (wholesale_rate) to Supplier Product Registration Item after retail_rate",
+    "Add Currency field \"Proposed Offer Rate to CSD\" (proposed_offer_rate) to Supplier Product Registration Item after wholesale_rate",
+    "Add Link field \"Supplier\" (supplier) to Branch Price Revision after branch, options: Supplier",
+    "Add Link field \"Item\" (item) to Branch Price Revision after supplier, options: Item",
+    "Add Currency field \"Retail Rate\" (retail_rate) to Branch Price Revision after item",
+    "Add Currency field \"Wholesale Rate\" (wholesale_rate) to Branch Price Revision after retail_rate",
+    "Add Currency field \"Proposed Offer Rate\" (proposed_offer_rate) to Branch Price Revision after wholesale_rate"
+   ],
+   "requirements": [
+    100579
+   ],
+   "risk": "low",
+   "session": "cf99f350e4b3",
+   "title": "Explicit operations for 100579"
+  },
+  {
+   "change_set": "01MB3YTPRNGDYEN20GSXB0DJ59",
+   "created_by": "run:0f0121904246",
+   "operations": [
+    "Insert 5 starter record(s) into Supplier",
+    "Insert 4 starter record(s) into Branch Price Revision"
+   ],
+   "requirements": [
+    100581
+   ],
+   "risk": "medium",
+   "session": "0f0121904246",
+   "title": "Explicit operations for 100581"
+  },
+  {
+   "change_set": "01MB3YZNBGCFXJDVQN3X7HF1YC",
+   "created_by": "run:0f669956d11e",
+   "operations": [
+    "Add Select field \"Registry Type\" (registry_type) to Regulatory Registry after registration_number, options:  / GSTIN / MSME-Udyam / CIN / FSSAI / BIS / Ayush / BEE / State Excise / Smart Consumer App / MRU Market Data / RoC-MCA",
+    "Add Percent field \"GST Rate\" (gst_rate) to Regulatory Registry after status",
+    "Add Currency field \"Annual Turnover\" (annual_turnover) to Regulatory Registry after gst_rate",
+    "Add Select field \"Financial Health\" (financial_health) to Regulatory Registry after annual_turnover, options:  / Strong / Adequate / Weak",
+    "Add Small Text field \"Product Profile\" (product_profile) to Regulatory Registry after financial_health",
+    "Add Link field \"Registry Entry (sandbox look-up)\" (custom_registry_entry) to Supplier Registration after company_name, options: Regulatory Registry",
+    "Add Data field \"Registry Status\" (custom_registry_status) to Supplier Registration after custom_registry_entry",
+    "Add Currency field \"Registry Turnover\" (custom_registry_turnover) to Supplier Registration after custom_registry_status",
+    "Add Data field \"Financial Health\" (custom_registry_health) to Supplier Registration after custom_registry_turnover",
+    "Add Link field \"Smart Consumer App / GST Registry Entry\" (custom_registry_entry) to Product Introduction Request after naming_series, options: Regulatory Registry",
+    "Add Small Text field \"Product Profile (fetched)\" (custom_product_profile) to Product Introduction Request after custom_registry_entry",
+    "Add Percent field \"GST Rate (fetched)\" (custom_gst_rate) to Product Introduction Request after custom_product_profile"
+   ],
+   "requirements": [
+    100583
+   ],
+   "risk": "low",
+   "session": "0f669956d11e",
+   "title": "Explicit operations for 100583"
+  },
+  {
+   "change_set": "01MB3Z17TM8R22RJQNDR51FER0",
+   "created_by": "run:5fc53d91974c",
+   "operations": [
+    "Insert 12 starter record(s) into Regulatory Registry"
+   ],
+   "requirements": [
+    100585
+   ],
+   "risk": "medium",
+   "session": "5fc53d91974c",
+   "title": "Explicit operations for 100585"
+  },
+  {
+   "change_set": "01MB407Z0XRGN850SV5RTQENKH",
+   "created_by": "run:b4e77e6dc418",
+   "operations": [
+    "Add Data field \"Registry Status\" (custom_reg_status) to Supplier Registration after custom_registry_entry",
+    "Add Currency field \"Registry Turnover\" (custom_reg_turnover) to Supplier Registration after custom_reg_status",
+    "Add Data field \"Financial Health\" (custom_reg_health) to Supplier Registration after custom_reg_turnover",
+    "Add Small Text field \"Product Profile (fetched)\" (custom_pir_profile) to Product Introduction Request after custom_registry_entry",
+    "Add Percent field \"GST Rate (fetched)\" (custom_pir_gst) to Product Introduction Request after custom_pir_profile",
+    "Set hidden = True on field \"custom_registry_status\" of Supplier Registration",
+    "Set hidden = True on field \"custom_registry_turnover\" of Supplier Registration",
+    "Set hidden = True on field \"custom_registry_health\" of Supplier Registration",
+    "Set hidden = True on field \"custom_product_profile\" of Product Introduction Request",
+    "Set hidden = True on field \"custom_gst_rate\" of Product Introduction Request"
+   ],
+   "requirements": [
+    100591
+   ],
+   "risk": "medium",
+   "session": "b4e77e6dc418",
+   "title": "Explicit operations for 100591"
+  },
+  {
+   "change_set": "01MB40F8PP5JSJC8CC622CBD3C",
+   "created_by": "run:7aa62f36bc0a",
+   "operations": [
+    "Grant role \"URC Demand User\" on Material Request (level 0): read, write, create"
+   ],
+   "requirements": [
+    100595
+   ],
+   "risk": "high",
+   "session": "7aa62f36bc0a",
+   "title": "Explicit operations for 100595"
+  },
+  {
+   "change_set": "01MB40RQ7YMD9ZB8XKYNTEXWDE",
+   "created_by": "run:fc4b6d67e755",
+   "operations": [
+    "Set options = Registration Certificate\nTax Certificate\nCompliance Certificate\nContract\nBank Details\nCompany Registration (ROC)\nMSME Certificate\nDPIIT Start-up Certificate\nEx-Serviceman Certificate\nWomen-owned Declaration\nOther on field \"document_type\" of Supplier Document",
+    "Create system notification notification \"Supplier Registration Submitted - Notify AGM Secretariat\" on Supplier Registration (Value Change)",
+    "Create system notification notification \"Supplier CPS - Approved - Notify Supplier\" on Supplier CPS (Value Change)"
+   ],
+   "requirements": [
+    100597
+   ],
+   "risk": "medium",
+   "session": "fc4b6d67e755",
+   "title": "Explicit operations for 100597"
+  },
+  {
+   "change_set": "01MB40WA5GG1HQKTR6REQN2Y08",
+   "created_by": "run:4282f4b6214c",
+   "operations": [
+    "Grant role \"Supplier\" on Branch Price Revision (level 0): read, write, create",
+    "Create portal web form \"Request a Price Revision\" (/supplier-price-revision) on Branch Price Revision with 8 field(s)"
+   ],
+   "requirements": [
+    100601
+   ],
+   "risk": "high",
+   "session": "4282f4b6214c",
+   "title": "Explicit operations for 100601"
+  },
+  {
+   "change_set": "01MB41X69RBAZPDWJHA45AHP3W",
+   "created_by": "run:9bedb4cffa55",
+   "operations": [
+    "Create system notification notification \"Supplier Registration Raised - Notify AGM Secretariat\" on Supplier Registration (New)"
+   ],
+   "requirements": [
+    100603
+   ],
+   "risk": "medium",
+   "session": "9bedb4cffa55",
+   "title": "Explicit operations for 100603"
+  },
+  {
+   "change_set": "01MB42DGQ1E4TC0QDX2HKGC3YR",
+   "created_by": "run:ffc3b989215f",
+   "operations": [
+    "Create system notification notification \"SCM PO Submitted - In-app to Supplier\" on Purchase Order (Submit)",
+    "Create system notification notification \"SCM PO Submitted - In-app to Depot\" on Purchase Order (Submit)",
+    "Insert 1 starter record(s) into Contact"
+   ],
+   "requirements": [
+    100605
+   ],
+   "risk": "medium",
+   "session": "ffc3b989215f",
+   "title": "Explicit operations for 100605"
+  },
+  {
+   "change_set": "01MB4302G6Y7VT13DSWK9RB1QY",
+   "created_by": "run:9af22a0f290a",
+   "operations": [
+    "Create DocType \"QD Allocation\" in module Custom with 7 fields and 4 role permission(s)",
+    "Create DocType \"QD Utilisation Certificate\" in module Custom with 7 fields and 3 role permission(s)"
+   ],
+   "requirements": [
+    100609
+   ],
+   "risk": "low",
+   "session": "9af22a0f290a",
+   "title": "Explicit operations for 100609"
+  },
+  {
+   "change_set": "01MB433SA16GS08CAVEEEVE00C",
+   "created_by": "run:221bb02324e3",
+   "operations": [
+    "Create workflow \"QD Utilisation Certificate Flow\" on QD Utilisation Certificate: 4 states, 3 transitions",
+    "Create workflow \"QD Allocation Flow\" on QD Allocation: 2 states, 1 transitions",
+    "Create system notification notification \"QD Certificate - Submitted - Notify Depot Manager\" on QD Utilisation Certificate (Value Change)",
+    "Create system notification notification \"QD Certificate - Forwarded - Notify F&A\" on QD Utilisation Certificate (Value Change)"
+   ],
+   "requirements": [
+    100613
+   ],
+   "risk": "high",
+   "session": "221bb02324e3",
+   "title": "Explicit operations for 100613"
+  },
+  {
+   "change_set": "01MB43SBQQ4DDYT42TXHS57634",
+   "created_by": "run:4ca430639232",
+   "operations": [
+    "Create role \"Gate Officer\"",
+    "Create DocType \"Gate Pass\" in module Custom with 7 fields and 3 role permission(s)",
+    "Add Link field \"E-Invoice / e-Way Bill Look-up (sandbox)\" (custom_einvoice_entry) to Gate Entry after eway_bill_number, options: Regulatory Registry",
+    "Add Data field \"E-Invoice Status\" (custom_einvoice_check) to Gate Entry after custom_einvoice_entry",
+    "Set options = \nGSTIN\nMSME-Udyam\nCIN\nFSSAI\nBIS\nAyush\nBEE\nState Excise\nSmart Consumer App\nMRU Market Data\nRoC-MCA\nE-Invoice and e-Way Bill on field \"registry_type\" of Regulatory Registry"
+   ],
+   "requirements": [
+    100615
+   ],
+   "risk": "medium",
+   "session": "4ca430639232",
+   "title": "Explicit operations for 100615"
+  },
+  {
+   "change_set": "01MB43VJC8QWRKE3MK6TY3Q5QN",
+   "created_by": "run:389f8a9f30cc",
+   "operations": [
+    "Create workflow \"Gate Pass Flow\" on Gate Pass: 3 states, 2 transitions",
+    "Insert 2 starter record(s) into Regulatory Registry"
+   ],
+   "requirements": [
+    100617
+   ],
+   "risk": "high",
+   "session": "389f8a9f30cc",
+   "title": "Explicit operations for 100617"
+  },
+  {
+   "change_set": "01MB5EAGC8M3Y67EJDTAVSTV6G",
+   "created_by": "run:c6b472adb8db",
+   "operations": [
+    "Add Link field \"URC\" (custom_urc) to URC Loan Request, mandatory, options: Customer",
+    "Add Currency field \"Loan Principal\" (custom_loan_principal) to URC Loan Request, mandatory",
+    "Add Date field \"Loan Start Date\" (custom_loan_start_date) to URC Loan Request, mandatory",
+    "Add Link field \"Loan\" (custom_loan) to URC Loan Repayment, mandatory, options: URC Loan Request",
+    "Add Date field \"Instalment Due Date\" (custom_due_date) to URC Loan Repayment, mandatory",
+    "Add Currency field \"Instalment Amount\" (custom_instalment_amount) to URC Loan Repayment, mandatory",
+    "Add Select field \"Payment Status\" (custom_payment_status) to URC Loan Repayment, mandatory, options: Unpaid / Paid",
+    "Create report \"URC Loan Repayment Status\" on URC Loan Repayment with 4 columns",
+    "Create system notification notification \"URC Overdue Instalment Alert\" on URC Loan Repayment (Days After)"
+   ],
+   "requirements": [
+    100618
+   ],
+   "risk": "medium",
+   "session": "c6b472adb8db",
+   "title": "URC loan repayment tracking"
+  },
+  {
+   "change_set": "01MB5EAN2KQ3FSNHNG2F76EFBC",
+   "created_by": "run:c6b472adb8db",
+   "operations": [
+    "Add Select field \"Loan Direction\" (custom_loan_direction) to URC Loan Request after urc, options: Given / Taken",
+    "Add Select field \"Loan Type\" (custom_loan_type) to URC Loan Request after custom_loan_direction, options: Borrower's Note Loan / Policy Loan / General Loan / Grant / Deposit",
+    "Add Select field \"Loan Source\" (custom_loan_source) to URC Loan Request after custom_loan_type, options: Government / Private",
+    "Add Date field \"Lender Agreement Date\" (custom_lender_agreement_date) to URC Loan Request after custom_loan_source",
+    "Add Int field \"Moratorium (months)\" (custom_moratorium_months) to URC Loan Request after tenure_months",
+    "Add Percent field \"Interest Rate (% p.a.)\" (custom_interest_rate) to URC Loan Request after custom_moratorium_months",
+    "Add Currency field \"Instalment Amount\" (custom_instalment_amount) to URC Loan Request after custom_interest_rate",
+    "Add Percent field \"Penalty Rate on Delay (% per month)\" (custom_penalty_rate) to URC Loan Request after custom_instalment_amount",
+    "Add Date field \"Next Instalment Due Date\" (custom_next_due_date) to URC Loan Request after custom_penalty_rate",
+    "Add Small Text field \"Security Details\" (custom_security_details) to URC Loan Request after custom_next_due_date",
+    "Add Currency field \"Penalty Amount\" (custom_penalty_amount) to URC Loan Repayment after amount",
+    "Add Date field \"Paid On\" (custom_paid_on) to URC Loan Repayment after paid",
+    "Create report \"URC Loan Repayment Status\" on URC Loan Request with 11 columns",
+    "Create system notification notification \"URC Loan Instalment Overdue\" on URC Loan Request (Days After)"
+   ],
+   "requirements": [
+    100619
+   ],
+   "risk": "medium",
+   "session": "c6b472adb8db",
+   "title": "Explicit operations for 100619"
+  },
+  {
+   "change_set": "01MB5EMMAT8HFJB4GW2GAD0BF7",
+   "created_by": "run:fd65f19a1fae",
+   "operations": [
+    "Set unique = 1 on field \"tax_id\" of Supplier",
+    "Set unique = 1 on field \"tax_id\" of Supplier"
+   ],
+   "requirements": [
+    100620,
+    100621
+   ],
+   "risk": "medium",
+   "session": "fd65f19a1fae",
+   "title": "Prevent duplicate supplier tax IDs"
+  },
+  {
+   "change_set": "01MB5HX24T3ZNJPZ57MN6G12FK",
+   "created_by": "run:a57e48092079",
+   "operations": [
+    "Set track_changes = 1 on Salary Slip (form level)",
+    "Set track_changes = 1 on Payroll Entry (form level)",
+    "Set track_changes = 1 on Purchase Invoice (form level)",
+    "Set track_changes = 1 on Fund Requisition (form level)",
+    "Set track_changes = 1 on Imprest Consolidation (form level)",
+    "Set track_changes = 1 on Payment Entry (form level)",
+    "Set track_changes = 1 on Payroll Entry (form level)",
+    "Set track_changes = 1 on Purchase Invoice (form level)",
+    "Set track_changes = 1 on Payment Entry (form level)",
+    "Set track_changes = 1 on Imprest Consolidation (form level)"
+   ],
+   "requirements": [
+    100628,
+    100629
+   ],
+   "risk": "medium",
+   "session": "a57e48092079",
+   "title": "Finance form change tracking"
+  },
+  {
+   "change_set": "01MB5J0R7MP22FHKV030BT7W2Y",
+   "created_by": "run:0b39a1f04b87",
+   "operations": [
+    "Create bar chart \"Fin Payments Paid by Month\" on Payment Entry",
+    "Create bar chart \"Fin Receipts by Month\" on Payment Entry",
+    "Create line chart \"Fin Purchase Invoices by Month\" on Purchase Invoice",
+    "Create line chart \"Fin Sales Invoices by Month\" on Sales Invoice",
+    "Create donut chart \"Fin Journals by Type\" on Journal Entry",
+    "Create pie chart \"Fin Bank Transactions by Status\" on Bank Transaction",
+    "Create bar chart \"Fin Stock Movement by Warehouse\" on Stock Ledger Entry",
+    "Create number card \"Fin Unreconciled Bank Transactions\": Count on Bank Transaction",
+    "Create number card \"Fin Overdue Purchase Invoices\": Count on Purchase Invoice",
+    "Create number card \"Fin Overdue Sales Invoices\": Count on Sales Invoice",
+    "Create number card \"Fin Budgets Active\": Count on Budget",
+    "Create number card \"Fin Fund Requisitions Pending\": Count on Fund Requisition",
+    "Create dashboard \"Finance MIS\" with 7 chart(s) and 5 number card(s)",
+    "Create workspace \"Finance MIS\" with 5 number card(s), 7 chart(s) and 3 shortcut(s)"
+   ],
+   "requirements": [
+    100627
+   ],
+   "risk": "low",
+   "session": "0b39a1f04b87",
+   "title": "Explicit operations for 100627"
+  },
+  {
+   "change_set": "01MB5JDTG1GKYENDSMSKHTQ5S3",
+   "created_by": "run:66d4fdedf4bf",
+   "operations": [
+    "Add Link field \"Depot\" (custom_depot) to Budget Proposal, options: Location",
+    "Add Link field \"Depot\" (custom_depot) to Budget Reappropriation, options: Location",
+    "Add Link field \"Depot\" (custom_depot) to Fund Allocation, options: Location",
+    "Create bar chart \"Fin Sales Invoices by Cost Center\" on Sales Invoice",
+    "Create bar chart \"Fin Purchase Invoices by Cost Center\" on Purchase Invoice",
+    "Create donut chart \"Fin Budget Proposals by Status\" on Budget Proposal",
+    "Create donut chart \"Fin Reappropriations by Status\" on Budget Reappropriation",
+    "Create bar chart \"Fin Fund Allocations by Cost Center\" on Fund Allocation",
+    "Create bar chart \"Fin Fund Requisitions by Depot\" on Fund Requisition",
+    "Create bar chart \"Finance MIS Budget Proposals by Depot\" on Budget Proposal",
+    "Create bar chart \"Finance MIS Budget Reappropriations by Depot\" on Budget Reappropriation",
+    "Create bar chart \"Finance MIS Fund Allocations by Depot\" on Fund Allocation",
+    "Create dashboard \"Finance MIS\" with 13 chart(s) and 5 number card(s)"
+   ],
+   "requirements": [
+    100631
+   ],
+   "risk": "low",
+   "session": "66d4fdedf4bf",
+   "title": "Finance MIS budget charts"
+  },
+  {
+   "change_set": "01MB5MCYF0YVMWHFY4DJWFNVPB",
+   "created_by": "run:6920ac8a5c7e",
+   "operations": [
+    "Create SQL query report \"Cash Flow Forecast Test\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100635
+   ],
+   "risk": "medium",
+   "session": "6920ac8a5c7e",
+   "title": "Explicit operations for 100635"
+  },
+  {
+   "change_set": "01MB5MFECRW6BSKHCMAJ85F3BH",
+   "created_by": "run:4c5cd681141e",
+   "operations": [
+    "Create DocType \"Cash Forecast Entry\" in module Custom with 7 fields and 3 role permission(s)",
+    "Create DocType \"Cash Forecast Line\" in module Accounts with 3 fields and 2 role permission(s)",
+    "Create SQL query report \"Manual Cash Forecast\" on Cash Forecast Line (custom development, read only)",
+    "Insert 6 starter record(s) into Cash Forecast Entry"
+   ],
+   "requirements": [
+    100636,
+    100637
+   ],
+   "risk": "medium",
+   "session": "4c5cd681141e",
+   "title": "Manual Cash Forecast"
+  },
+  {
+   "change_set": "01MB5NJ74JTBBZXCRJKYR11GV7",
+   "created_by": "run:87efd7781cdf",
+   "operations": [
+    "Create SQL query report \"Cash Flow Forecast 12 Months\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100641
+   ],
+   "risk": "medium",
+   "session": "87efd7781cdf",
+   "title": "Explicit operations for 100641"
+  },
+  {
+   "change_set": "01MB5NRXWBSJNS936Z25JPD3TZ",
+   "created_by": "run:f70fba68fa2e",
+   "operations": [
+    "Create SQL query report \"Cash Flow Forecast 12 Months\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100643
+   ],
+   "risk": "medium",
+   "session": "f70fba68fa2e",
+   "title": "Explicit operations for 100643"
+  },
+  {
+   "change_set": "01MB5NV6N9A9WSEP5NMYF95CD6",
+   "created_by": "run:783994668596",
+   "operations": [
+    "Create SQL query report \"Cash Flow Forecast 12 Months\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100645
+   ],
+   "risk": "medium",
+   "session": "783994668596",
+   "title": "Explicit operations for 100645"
+  },
+  {
+   "change_set": "01MB5NWGMN42SX796JM28HQH28",
+   "created_by": "run:677e27624ea2",
+   "operations": [
+    "Set options = Customer Receipts\nInterest Received\nLoan Drawdown\nNet Surplus\nMaturing Deposit\nCapital Projects\nRevenue Expenditure\nInterest Payment\nTax\nDividend\nLoans Repayment\nInvestment\nFixed Deposit Placement\nOther on Cash Forecast Entry (form level)"
+   ],
+   "requirements": [
+    100647
+   ],
+   "risk": "medium",
+   "session": "677e27624ea2",
+   "title": "Explicit operations for 100647"
+  },
+  {
+   "change_set": "01MB5NXVBK8TS1N9Y40ANSX4YK",
+   "created_by": "run:54d9c3e1512e",
+   "operations": [
+    "Create SQL query report \"Cash Flow Forecast 12 Months\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100649
+   ],
+   "risk": "medium",
+   "session": "54d9c3e1512e",
+   "title": "Explicit operations for 100649"
+  },
+  {
+   "change_set": "01MB5P8NZVEBTNSCS28N5KW2CH",
+   "created_by": "run:0be25563c0bf",
+   "operations": [
+    "Create SQL query report \"Budget Formula Planner\" on Budget Proposal (custom development, read only)",
+    "Create SQL query report \"Budget Pro-rata Allocation\" on Budget Proposal (custom development, read only)",
+    "Create SQL query report \"Depreciation Budget\" on Asset (custom development, read only)",
+    "Create SQL query report \"Modified Appropriation Return\" on Budget Proposal (custom development, read only)",
+    "Create SQL query report \"Final Return 31 March\" on Budget Proposal (custom development, read only)"
+   ],
+   "requirements": [
+    100653
+   ],
+   "risk": "medium",
+   "session": "0be25563c0bf",
+   "title": "Explicit operations for 100653"
+  },
+  {
+   "change_set": "01MB5PA870NK43364BSQ22HFBA",
+   "created_by": "run:0d1d2980d13b",
+   "operations": [
+    "Create SQL query report \"Budget Pro-rata Allocation\" on Budget Proposal (custom development, read only)",
+    "Create SQL query report \"Final Return 31 March\" on Budget Proposal (custom development, read only)"
+   ],
+   "requirements": [
+    100655
+   ],
+   "risk": "medium",
+   "session": "0d1d2980d13b",
+   "title": "Explicit operations for 100655"
+  },
+  {
+   "change_set": "01MB5PGYBT2E4JTDPB63W46BPY",
+   "created_by": "run:c22707646e1b",
+   "operations": [
+    "Create SQL query report \"Cash Flow Forecast 12 Months\" on Payment Entry (custom development, read only)",
+    "Create SQL query report \"Budget Formula Planner\" on Budget Proposal (custom development, read only)"
+   ],
+   "requirements": [
+    100657
+   ],
+   "risk": "medium",
+   "session": "c22707646e1b",
+   "title": "Explicit operations for 100657"
+  },
+  {
+   "change_set": "01MB5PS76QX0KMY6C05H181RWF",
+   "created_by": "run:347700264669",
+   "operations": [
+    "Create SQL query report \"Canteen Trade Surplus\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100659
+   ],
+   "risk": "medium",
+   "session": "347700264669",
+   "title": "Explicit operations for 100659"
+  },
+  {
+   "change_set": "01MB5Q2HG5JAEVYQ9JX0Y9C6PE",
+   "created_by": "run:742bdf918be2",
+   "operations": [
+    "Create DocType \"Consolidation Adjustment\" in module Accounts with 9 fields and 3 role permission(s)",
+    "Create SQL query report \"Consolidated Trial Balance\" on Consolidation Adjustment (custom development, read only)",
+    "Insert 2 starter record(s) into Consolidation Adjustment"
+   ],
+   "requirements": [
+    100661
+   ],
+   "risk": "medium",
+   "session": "742bdf918be2",
+   "title": "Explicit operations for 100661"
+  },
+  {
+   "change_set": "01MB5Q50DMYCZ78R1VPC5M72CE",
+   "created_by": "run:dd54b28fecb0",
+   "operations": [
+    "Create SQL query report \"CSF 101 Tax Reconciliation\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100663
+   ],
+   "risk": "medium",
+   "session": "dd54b28fecb0",
+   "title": "Explicit operations for 100663"
+  },
+  {
+   "change_set": "01MB5QEQJ4HMD6CJX05D2GE11F",
+   "created_by": "run:d66656a6ef85",
+   "operations": [
+    "Create DocType \"Pension Case\" in module Accounts with 7 fields and 3 role permission(s)",
+    "Create SQL query report \"Pension Computation\" on Pension Case (custom development, read only)",
+    "Insert 2 starter record(s) into Pension Case"
+   ],
+   "requirements": [
+    100665
+   ],
+   "risk": "medium",
+   "session": "d66656a6ef85",
+   "title": "Explicit operations for 100665"
+  },
+  {
+   "change_set": "01MB5R1QQDF59VJNK6K5B9QQSQ",
+   "created_by": "run:d8d96af0be48",
+   "operations": [
+    "Create SQL query report \"Budget Forecast Methods\" on Budget Proposal (custom development, read only)"
+   ],
+   "requirements": [
+    100669
+   ],
+   "risk": "medium",
+   "session": "d8d96af0be48",
+   "title": "Explicit operations for 100669"
+  },
+  {
+   "change_set": "01MB5R47BD2SH3A2DMK7GMBTGG",
+   "created_by": "run:dd240ea847be",
+   "operations": [
+    "Create child table \"Budget Template Line\" in module Accounts with 3 fields",
+    "Create DocType \"Budget Template\" in module Accounts with 3 fields and 3 role permission(s)",
+    "Create DocType \"User Product Mapping\" in module Accounts with 4 fields and 3 role permission(s)",
+    "Add Select field \"Budget Type\" (custom_budget_type) to Budget Proposal after financial_year, options: Annual / Project-based / Supplementary",
+    "Add Select field \"Scenario\" (custom_scenario) to Budget Proposal after custom_budget_type, options: Base / Optimistic / Conservative / Alternative Funding",
+    "Add Select field \"Budget Control Class\" (custom_budget_control) to Account after account_type, options: Controllable / Uncontrollable",
+    "Add Data field \"Control Class\" (custom_control_class) to Budget Proposal after account",
+    "Insert 2 starter record(s) into Budget Template",
+    "Insert 1 starter record(s) into User Product Mapping"
+   ],
+   "requirements": [
+    100671
+   ],
+   "risk": "medium",
+   "session": "dd240ea847be",
+   "title": "Explicit operations for 100671"
+  },
+  {
+   "change_set": "01MB5R74TDXD0CZ1BACY12627G",
+   "created_by": "run:379332f45e7c",
+   "operations": [
+    "Insert 1 starter record(s) into Budget Proposal"
+   ],
+   "requirements": [
+    100675
+   ],
+   "risk": "medium",
+   "session": "379332f45e7c",
+   "title": "Explicit operations for 100675"
+  },
+  {
+   "change_set": "01MB5REXNSVXWYK67PASPP1XV0",
+   "created_by": "run:edbe0658208c",
+   "operations": [
+    "Create DocType \"Change Request Nature\" in module Accounts with 2 fields and 3 role permission(s)",
+    "Create DocType \"Financial Change Request\" in module Accounts with 5 fields and 3 role permission(s)",
+    "Create workflow \"Financial Change Request Approval\" on Financial Change Request: 4 states, 3 transitions",
+    "Insert 5 starter record(s) into Change Request Nature"
+   ],
+   "requirements": [
+    100677
+   ],
+   "risk": "high",
+   "session": "edbe0658208c",
+   "title": "Explicit operations for 100677"
+  },
+  {
+   "change_set": "01MB5RYNFG7RG5GPFZ8PN4XQ0W",
+   "created_by": "run:ed2b1e41aaed",
+   "operations": [
+    "Add Link field \"Requester\" (custom_requester) to Budget Reappropriation, mandatory, options: Employee",
+    "Add Small Text field \"Reason for Re-appropriation\" (custom_request_reason) to Budget Reappropriation, mandatory",
+    "Grant role \"Fund Controller\" on Budget Reappropriation (level 0): read, write, create, report",
+    "Grant role \"Fund Controller\" on Budget Reappropriation (level 0): read, write, create"
+   ],
+   "requirements": [
+    100678,
+    100679
+   ],
+   "risk": "high",
+   "session": "ed2b1e41aaed",
+   "title": "Re-appropriation requests"
+  },
+  {
+   "change_set": "01MB5RZSYM41CFFBD1570QP4MY",
+   "created_by": "run:d6a34fc86a56",
+   "operations": [
+    "Grant role \"Fund Controller\" on Budget Reappropriation (level 0): read, write, create, report",
+    "Grant role \"Fund Controller\" on Budget Reappropriation (level 0): read, write, create"
+   ],
+   "requirements": [
+    100680,
+    100681
+   ],
+   "risk": "high",
+   "session": "d6a34fc86a56",
+   "title": "Budget Reappropriation access"
+  },
+  {
+   "change_set": "01MB5S94CVHNCQA0EZ42TVB646",
+   "created_by": "run:675694c47caa",
+   "operations": [
+    "Set reqd = 0 on field \"custom_requester\" of Budget Reappropriation",
+    "Set reqd = 0 on field \"custom_request_reason\" of Budget Reappropriation",
+    "Set reqd = 0 on field \"custom_requester\" of Budget Reappropriation",
+    "Set reqd = 0 on field \"custom_request_reason\" of Budget Reappropriation"
+   ],
+   "requirements": [
+    100682,
+    100683
+   ],
+   "risk": "medium",
+   "session": "675694c47caa",
+   "title": "Make reappropriation fields optional"
+  },
+  {
+   "change_set": "01MB5SNG6VGCH3B5QAF8XKZCCX",
+   "created_by": "run:ef95240167c5",
+   "operations": [
+    "Create DocType \"Extracted Invoice\" in module Accounts with 8 fields and 3 role permission(s)",
+    "Insert 1 starter record(s) into Extracted Invoice"
+   ],
+   "requirements": [
+    100687
+   ],
+   "risk": "medium",
+   "session": "ef95240167c5",
+   "title": "Explicit operations for 100687"
+  },
+  {
+   "change_set": "01MB5SY6392KS96N6YHCQS0T2Q",
+   "created_by": "run:03e86d71e335",
+   "operations": [
+    "Create SQL query report \"Cash Flow Forecast 12 Months\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100689
+   ],
+   "risk": "medium",
+   "session": "03e86d71e335",
+   "title": "Explicit operations for 100689"
+  },
+  {
+   "change_set": "01MB5TSPT1NC9AAS5R0Z4D7F66",
+   "created_by": "run:c1d8a19fca4d",
+   "operations": [
+    "Create workflow \"Reappropriation Approval\" on Budget Reappropriation: 6 states, 10 transitions"
+   ],
+   "requirements": [
+    100693
+   ],
+   "risk": "high",
+   "session": "c1d8a19fca4d",
+   "title": "Explicit operations for 100693"
+  },
+  {
+   "change_set": "01MB5W3W7NWCCJ07VD1B5W1VDC",
+   "created_by": "run:37d14c910206",
+   "operations": [
+    "Create SQL query report \"Budget Consolidation Check\" on Budget Proposal (custom development, read only)"
+   ],
+   "requirements": [
+    100697
+   ],
+   "risk": "medium",
+   "session": "37d14c910206",
+   "title": "Explicit operations for 100697"
+  },
+  {
+   "change_set": "01MB5W7X97VK3XVT7ZEE1QSR47",
+   "created_by": "run:2a3fae09d318",
+   "operations": [
+    "Create print format \"Budget Request Form\" for Budget Proposal",
+    "Create system notification notification \"Budget Request Shared with Branch\" on Budget Proposal (New)",
+    "Create print format \"Budget Proposal Request Form\" for Budget Proposal",
+    "Create email notification \"New Budget Proposal Notice\" on Budget Proposal (New)"
+   ],
+   "requirements": [
+    100699
+   ],
+   "risk": "medium",
+   "session": "2a3fae09d318",
+   "title": "Budget Proposal request format and notification"
+  },
+  {
+   "change_set": "01MB5WA1FEYG0MFXRPTDHFK83C",
+   "created_by": "run:eef516129d80",
+   "operations": [
+    "Create SQL query report \"Budget Pro-rata Allocation\" on Budget Proposal (custom development, read only)"
+   ],
+   "requirements": [
+    100701
+   ],
+   "risk": "medium",
+   "session": "eef516129d80",
+   "title": "Explicit operations for 100701"
+  },
+  {
+   "change_set": "01MB5WC7CQ0583FHEYTKH8CH6Z",
+   "created_by": "run:cc917a6faad0",
+   "operations": [
+    "Insert 2 starter record(s) into Budget Proposal"
+   ],
+   "requirements": [
+    100703
+   ],
+   "risk": "medium",
+   "session": "cc917a6faad0",
+   "title": "Explicit operations for 100703"
+  },
+  {
+   "change_set": "01MB5WH44DW88002XMFFGJY5AB",
+   "created_by": "run:04e5d3c845f0",
+   "operations": [
+    "Add Select field \"Budget Cycle Stage\" (custom_cycle_stage) to Budget Proposal after custom_budget_type, options: Budget Estimate (BE, subsequent year) / Preliminary Revised Estimate (PRE, current year) / Revised Estimate (RE, current year) / Modified Appropriation (MA, current year) / Supplementary Grant - 1st Batch / Supplementary Grant - 2nd Batch",
+    "Add Select field \"Budget Cycle Stage\" (custom_budget_cycle_stage) to Budget Proposal, options: BE / PRE / RE / Modified Appropriation / 1st Supplementary Grant / 2nd Supplementary Grant"
+   ],
+   "requirements": [
+    100704,
+    100705
+   ],
+   "risk": "low",
+   "session": "04e5d3c845f0",
+   "title": "Budget Cycle Stage"
+  },
+  {
+   "change_set": "01MB5WJDRN891YCS2WA27AFBD1",
+   "created_by": "run:2e3ce84d39c9",
+   "operations": [
+    "Set hidden = 1 on field \"custom_budget_cycle_stage\" of Budget Proposal"
+   ],
+   "requirements": [
+    100707
+   ],
+   "risk": "medium",
+   "session": "2e3ce84d39c9",
+   "title": "Explicit operations for 100707"
+  },
+  {
+   "change_set": "01MB5WKR30RFPH873S25QW9KE2",
+   "created_by": "run:72793ae54f38",
+   "operations": [
+    "Insert 2 starter record(s) into Budget Proposal"
+   ],
+   "requirements": [
+    100709
+   ],
+   "risk": "medium",
+   "session": "72793ae54f38",
+   "title": "Explicit operations for 100709"
+  },
+  {
+   "change_set": "01MB5WNADQ79D52QSM7SNCN2T3",
+   "created_by": "run:eb4d73fdcfcb",
+   "operations": [
+    "Add Small Text field \"Interest Rate Reset Clause\" (custom_rate_reset_clause) to URC Loan Request after custom_interest_rate"
+   ],
+   "requirements": [
+    100711
+   ],
+   "risk": "low",
+   "session": "eb4d73fdcfcb",
+   "title": "Explicit operations for 100711"
+  },
+  {
+   "change_set": "01MB5WPN7ENCGQ5PS9C7BCW64T",
+   "created_by": "run:34923cb30a46",
+   "operations": [
+    "Insert 1 starter record(s) into URC Loan Request"
+   ],
+   "requirements": [
+    100713
+   ],
+   "risk": "medium",
+   "session": "34923cb30a46",
+   "title": "Explicit operations for 100713"
+  },
+  {
+   "change_set": "01MB5X6Z9C2CY78A55QNTW532T",
+   "created_by": "run:e672ade7f9c6",
+   "operations": [
+    "Add Select field \"Source of Fund\" (custom_source_of_fund) to Project after cost_center, options: Government Grant / CSD Own Funds / Borrowing / Other"
+   ],
+   "requirements": [
+    100715
+   ],
+   "risk": "low",
+   "session": "e672ade7f9c6",
+   "title": "Explicit operations for 100715"
+  },
+  {
+   "change_set": "01MB5X8XH5KB2W22HZDSWENH9Y",
+   "created_by": "run:60dbc855f165",
+   "operations": [
+    "Insert 2 starter record(s) into Project"
+   ],
+   "requirements": [
+    100717
+   ],
+   "risk": "medium",
+   "session": "60dbc855f165",
+   "title": "Explicit operations for 100717"
+  },
+  {
+   "change_set": "01MB5XA6WF62D6HT5WR1AJXWTH",
+   "created_by": "run:376c62473b0b",
+   "operations": [
+    "Create SQL query report \"Project Capital Budget and Carry Forward\" on Project (custom development, read only)"
+   ],
+   "requirements": [
+    100719
+   ],
+   "risk": "medium",
+   "session": "376c62473b0b",
+   "title": "Explicit operations for 100719"
+  },
+  {
+   "change_set": "01MB5XGMR3JZYCZ66DZZVYRHBZ",
+   "created_by": "run:0f9f7422d686",
+   "operations": [
+    "Create SQL query report \"Project Capital Budget and Carry Forward\" on Project (custom development, read only)"
+   ],
+   "requirements": [
+    100721
+   ],
+   "risk": "medium",
+   "session": "0f9f7422d686",
+   "title": "Explicit operations for 100721"
+  },
+  {
+   "change_set": "01MB5XK9J2FYZJVEAN7Z9MFPM9",
+   "created_by": "run:6283a919dfff",
+   "operations": [
+    "Create SQL query report \"Project Capital Budget and Carry Forward\" on Project (custom development, read only)"
+   ],
+   "requirements": [
+    100723
+   ],
+   "risk": "medium",
+   "session": "6283a919dfff",
+   "title": "Explicit operations for 100723"
+  },
+  {
+   "change_set": "01MB5Z5BV34M4F44FN7GQVBV0P",
+   "created_by": "run:b5580a81a08b",
+   "operations": [
+    "Set options = Customer Receipts\nInterest Received\nLoan Drawdown\nNet Surplus\nMaturing Deposit\nCapital Projects\nRevenue Expenditure\nInterest Payment\nTax\nDividend\nLoans Repayment\nInvestment\nFixed Deposit Placement\nOther on field \"category\" of Cash Forecast Entry"
+   ],
+   "requirements": [
+    100724
+   ],
+   "risk": "medium",
+   "session": "b5580a81a08b",
+   "title": "Explicit operations for 100724"
+  },
+  {
+   "change_set": "01MB5Z6SYNBKNHR4AVFNG2R2GD",
+   "created_by": "run:2ca5b48b3c43",
+   "operations": [
+    "Insert 3 starter record(s) into Cash Forecast Entry"
+   ],
+   "requirements": [
+    100725
+   ],
+   "risk": "medium",
+   "session": "2ca5b48b3c43",
+   "title": "Explicit operations for 100725"
+  },
+  {
+   "change_set": "01MB5ZA69VPQ869ZG8ABZ1PFMW",
+   "created_by": "run:7435654538cb",
+   "operations": [
+    "Create SQL query report \"URC Loan Schedule and Overdue\" on URC Loan Request (custom development, read only)"
+   ],
+   "requirements": [
+    100726
+   ],
+   "risk": "medium",
+   "session": "7435654538cb",
+   "title": "Explicit operations for 100726"
+  },
+  {
+   "change_set": "01MB5ZD6JC3CSJQ5QR4QPVNS49",
+   "created_by": "run:a5818254e77f",
+   "operations": [
+    "Add Select field \"Block Reason Code\" (custom_block_reason_code) to Supplier after hold_type, options: Duplicate Invoice / Quality Dispute / Documentation Pending / Legal Hold / Other",
+    "Add Select field \"Block Reason Code\" (custom_block_reason_code) to Purchase Invoice after hold_comment, options: Duplicate Invoice / Quality Dispute / Documentation Pending / Legal Hold / Other"
+   ],
+   "requirements": [
+    100727
+   ],
+   "risk": "low",
+   "session": "a5818254e77f",
+   "title": "Explicit operations for 100727"
+  },
+  {
+   "change_set": "01MB5ZG51VY77HXMKFM1C5G8FX",
+   "created_by": "run:3aa8dfa61b4f",
+   "operations": [
+    "Set allow_on_submit = 1 on field \"custom_block_reason_code\" of Purchase Invoice",
+    "Insert 1 starter record(s) into Supplier"
+   ],
+   "requirements": [
+    100729
+   ],
+   "risk": "medium",
+   "session": "3aa8dfa61b4f",
+   "title": "Explicit operations for 100729"
+  },
+  {
+   "change_set": "01MB5ZY71NWNHYTSZ3ZC3RJQ56",
+   "created_by": "run:7d2411e2db90",
+   "operations": [
+    "Set Accounts Settings › check_supplier_invoice_uniqueness = 1"
+   ],
+   "requirements": [
+    100730
+   ],
+   "risk": "medium",
+   "session": "7d2411e2db90",
+   "title": "Explicit operations for 100730"
+  },
+  {
+   "change_set": "01MB608B41GQ4AP3D9NQWH21JX",
+   "created_by": "run:99c87b99eb88",
+   "operations": [
+    "Set unique = 1 on field \"custom_pan\" of Supplier",
+    "Insert 1 starter record(s) into Supplier"
+   ],
+   "requirements": [
+    100731
+   ],
+   "risk": "medium",
+   "session": "99c87b99eb88",
+   "title": "Explicit operations for 100731"
+  },
+  {
+   "change_set": "01MB60KSDR9QHK9XBESDK0C5DF",
+   "created_by": "run:bcbbd812cec9",
+   "operations": [
+    "Insert 1 starter record(s) into Item"
+   ],
+   "requirements": [
+    100735
+   ],
+   "risk": "medium",
+   "session": "bcbbd812cec9",
+   "title": "Explicit operations for 100735"
+  },
+  {
+   "change_set": "01MB60WZMD6BRN9EPE3JH3TRET",
+   "created_by": "run:f7d63eaca09f",
+   "operations": [
+    "Create SQL query report \"Project Capital Budget and Carry Forward\" on Cost Center (custom development, read only)"
+   ],
+   "requirements": [
+    100736
+   ],
+   "risk": "medium",
+   "session": "f7d63eaca09f",
+   "title": "Explicit operations for 100736"
+  },
+  {
+   "change_set": "01MB612M3QD6DGC5KT8KQAST7C",
+   "created_by": "run:5584e1995d1f",
+   "operations": [
+    "Create SQL query report \"Purchase Spend Dashboard\" on Cost Center (custom development, read only)"
+   ],
+   "requirements": [
+    100737
+   ],
+   "risk": "medium",
+   "session": "5584e1995d1f",
+   "title": "Explicit operations for 100737"
+  },
+  {
+   "change_set": "01MB614VRM77CR4924KB613CM9",
+   "created_by": "run:b37836580cce",
+   "operations": [
+    "Set track_changes = 1 on Item Price (form level)"
+   ],
+   "requirements": [
+    100738
+   ],
+   "risk": "medium",
+   "session": "b37836580cce",
+   "title": "Explicit operations for 100738"
+  },
+  {
+   "change_set": "01MB63TA9Z28001JB7NRNE3RZN",
+   "created_by": "run:d7d04f8eced1",
+   "operations": [
+    "Set unique = 1 on field \"custom_pan\" of Supplier"
+   ],
+   "requirements": [
+    100739
+   ],
+   "risk": "medium",
+   "session": "d7d04f8eced1",
+   "title": "Explicit operations for 100739"
+  },
+  {
+   "change_set": "01MB64EYJK8N8AAWV6ZSMT2VRW",
+   "created_by": "run:7292577cbb8a",
+   "operations": [
+    "Create system notification notification \"Supplier Payment Due Alert\" on Purchase Invoice (Days Before)"
+   ],
+   "requirements": [
+    100740
+   ],
+   "risk": "medium",
+   "session": "7292577cbb8a",
+   "title": "Explicit operations for 100740"
+  },
+  {
+   "change_set": "01MB64HPAXTXCV8F1MZCSA5PAD",
+   "created_by": "run:e155375e5070",
+   "operations": [
+    "Create SQL query report \"Cheque Register\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100741
+   ],
+   "risk": "medium",
+   "session": "e155375e5070",
+   "title": "Explicit operations for 100741"
+  },
+  {
+   "change_set": "01MB64R1G6E5SGGG7XHMK74A2D",
+   "created_by": "run:e8ad8684801e",
+   "operations": [
+    "Add Currency field \"Approved Imprest Limit\" (custom_imprest_limit) to Account",
+    "Create SQL query report \"Imprest Reconciliation\" on Account (custom development, read only)",
+    "Insert 1 starter record(s) into Account"
+   ],
+   "requirements": [
+    100742
+   ],
+   "risk": "medium",
+   "session": "e8ad8684801e",
+   "title": "Explicit operations for 100742"
+  },
+  {
+   "change_set": "01MB65CSDF50REZHCBXG3594GD",
+   "created_by": "run:325a2bbe970e",
+   "operations": [
+    "Create SQL query report \"Consolidated Budget Summary\" on Budget Proposal (custom development, read only)"
+   ],
+   "requirements": [
+    100743
+   ],
+   "risk": "medium",
+   "session": "325a2bbe970e",
+   "title": "Explicit operations for 100743"
+  },
+  {
+   "change_set": "01MB65H25DAT6YA8CDMK3XBT1F",
+   "created_by": "run:974fadd71f44",
+   "operations": [
+    "Grant role \"Depot Manager\" on Budget Proposal (level 0): read, write, create",
+    "Insert 1 starter record(s) into User Permission"
+   ],
+   "requirements": [
+    100744
+   ],
+   "risk": "high",
+   "session": "974fadd71f44",
+   "title": "Explicit operations for 100744"
+  },
+  {
+   "change_set": "01MB667ZJ5SAY0WYSZ7T1679CA",
+   "created_by": "run:55629da44d34",
+   "operations": [
+    "Grant role \"GM\" on Budget Proposal (level 0): read, write, report"
+   ],
+   "requirements": [
+    100745
+   ],
+   "risk": "high",
+   "session": "55629da44d34",
+   "title": "Explicit operations for 100745"
+  },
+  {
+   "change_set": "01MB66FKKS73D44NNSJSPPA0F3",
+   "created_by": "run:2a1820d3572e",
+   "operations": [
+    "Create SQL query report \"Budget Head Snapshot\" on Cost Center (custom development, read only)"
+   ],
+   "requirements": [
+    100747
+   ],
+   "risk": "medium",
+   "session": "2a1820d3572e",
+   "title": "Explicit operations for 100747"
+  },
+  {
+   "change_set": "01MB66H28CGV7207P2T67F2N6C",
+   "created_by": "run:9d4a0d8b7348",
+   "operations": [
+    "Create SQL query report \"Budget Head Snapshot\" on Cost Center (custom development, read only)"
+   ],
+   "requirements": [
+    100748
+   ],
+   "risk": "medium",
+   "session": "9d4a0d8b7348",
+   "title": "Explicit operations for 100748"
+  },
+  {
+   "change_set": "01MB66NE0C34SEMTKYCXHKRFEX",
+   "created_by": "run:fe8f06fb996b",
+   "operations": [
+    "Create SQL query report \"Budget vs Actual Analysis\" on Cost Center (custom development, read only)"
+   ],
+   "requirements": [
+    100749
+   ],
+   "risk": "medium",
+   "session": "fe8f06fb996b",
+   "title": "Explicit operations for 100749"
+  },
+  {
+   "change_set": "01MB68P9R9S0Y92RM5WEWENGDF",
+   "created_by": "run:d77de4c09ab7",
+   "operations": [
+    "Add Select field \"Cheque Status\" (custom_cheque_status) to Payment Entry after reference_date, options:  / Issued / Deposited / Cleared / Stopped / Dishonoured",
+    "Add Small Text field \"Stop or Dishonour Reason\" (custom_dishonour_reason) to Payment Entry after custom_cheque_status",
+    "Create SQL query report \"Cheque Default History\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100750
+   ],
+   "risk": "medium",
+   "session": "d77de4c09ab7",
+   "title": "Explicit operations for 100750"
+  },
+  {
+   "change_set": "01MB68S04D693JX8GE35QR989Y",
+   "created_by": "run:9dbc8cb7dae3",
+   "operations": [
+    "Set allow_on_submit = 1 on field \"custom_cheque_status\" of Payment Entry",
+    "Set allow_on_submit = 1 on field \"custom_dishonour_reason\" of Payment Entry"
+   ],
+   "requirements": [
+    100752
+   ],
+   "risk": "medium",
+   "session": "9dbc8cb7dae3",
+   "title": "Explicit operations for 100752"
+  },
+  {
+   "change_set": "01MB68T38RTC4EDY97E2Z4ZJWJ",
+   "created_by": "run:c4a9731823de",
+   "operations": [
+    "Insert 3 starter record(s) into Payment Entry"
+   ],
+   "requirements": [
+    100753
+   ],
+   "risk": "medium",
+   "session": "c4a9731823de",
+   "title": "Explicit operations for 100753"
+  },
+  {
+   "change_set": "01MB68XM8KQDYKJR745P8MEDJQ",
+   "created_by": "run:6a2f4181ae9d",
+   "operations": [
+    "Create SQL query report \"Imprest Statement\" on Account (custom development, read only)"
+   ],
+   "requirements": [
+    100755
+   ],
+   "risk": "medium",
+   "session": "6a2f4181ae9d",
+   "title": "Explicit operations for 100755"
+  },
+  {
+   "change_set": "01MB694M77XZPYV4EXW0S0B38W",
+   "created_by": "run:cbabccc920ca",
+   "operations": [
+    "Create SQL query report \"Depot Liquidity Position\" on Cost Center (custom development, read only)"
+   ],
+   "requirements": [
+    100756
+   ],
+   "risk": "medium",
+   "session": "cbabccc920ca",
+   "title": "Explicit operations for 100756"
+  },
+  {
+   "change_set": "01MB69655G6GBB63A41BWAQAHV",
+   "created_by": "run:a4ae85d690f7",
+   "operations": [
+    "Create SQL query report \"Depot Liquidity Position\" on Cost Center (custom development, read only)"
+   ],
+   "requirements": [
+    100757
+   ],
+   "risk": "medium",
+   "session": "a4ae85d690f7",
+   "title": "Explicit operations for 100757"
+  },
+  {
+   "change_set": "01MB6A17JCRY3GAZ7Q2NS4KKZM",
+   "created_by": "run:3924b67752a6",
+   "operations": [
+    "Set track_changes = 1 on Bank Guarantee (form level)"
+   ],
+   "requirements": [
+    100759
+   ],
+   "risk": "medium",
+   "session": "3924b67752a6",
+   "title": "Explicit operations for 100759"
+  },
+  {
+   "change_set": "01MB6A90S77A9SF37014THVEJB",
+   "created_by": "run:412d888a3a17",
+   "operations": [
+    "Create system notification notification \"Supplier Payment Released Notice\" on Payment Entry (Submit)",
+    "Create system notification notification \"Voucher Pending Approval Alert\" on Purchase Invoice (Value Change)"
+   ],
+   "requirements": [
+    100760
+   ],
+   "risk": "medium",
+   "session": "412d888a3a17",
+   "title": "Explicit operations for 100760"
+  },
+  {
+   "change_set": "01MB6B0YJK7S8N9BZ3DS6WAP9S",
+   "created_by": "run:cc0a42fb8423",
+   "operations": [
+    "Add Link field \"Depot\" (custom_depot) to Quotation after party_name, options: Cost Center"
+   ],
+   "requirements": [
+    100762
+   ],
+   "risk": "low",
+   "session": "cc0a42fb8423",
+   "title": "Explicit operations for 100762"
+  },
+  {
+   "change_set": "01MB6B6RA1F688SGQ8VAYWD3CX",
+   "created_by": "run:f8b77b0c1604",
+   "operations": [
+    "Create SQL query report \"Depot Liquidity Position\" on Cost Center (custom development, read only)"
+   ],
+   "requirements": [
+    100765
+   ],
+   "risk": "medium",
+   "session": "f8b77b0c1604",
+   "title": "Explicit operations for 100765"
+  },
+  {
+   "change_set": "01MB6B7VYJP1GJK4K4PJ66PX1F",
+   "created_by": "run:4456e7da1350",
+   "operations": [
+    "Create SQL query report \"Budget Proposal BA Status\" on Budget Proposal (custom development, read only)"
+   ],
+   "requirements": [
+    100766
+   ],
+   "risk": "medium",
+   "session": "4456e7da1350",
+   "title": "Explicit operations for 100766"
+  },
+  {
+   "change_set": "01MB6BC6ABPPPT4N4G8N8QW6A9",
+   "created_by": "run:a4759b2cb569",
+   "operations": [
+    "Create SQL query report \"Budget Exception Report\" on Budget (custom development, read only)",
+    "Create SQL query report \"Budget Variance by Period\" on Budget (custom development, read only)"
+   ],
+   "requirements": [
+    100767
+   ],
+   "risk": "medium",
+   "session": "a4759b2cb569",
+   "title": "Explicit operations for 100767"
+  },
+  {
+   "change_set": "01MB6C41F0JQHZYNS0WJT2RJED",
+   "created_by": "run:b8b9b2191221",
+   "operations": [
+    "Set Buying Settings › supp_master_name = Naming Series",
+    "Insert 1 starter record(s) into Location",
+    "Insert 1 starter record(s) into Location"
+   ],
+   "requirements": [
+    100769
+   ],
+   "risk": "medium",
+   "session": "b8b9b2191221",
+   "title": "Explicit operations for 100769"
+  },
+  {
+   "change_set": "01MB6C9HXGJN4PJDHCMJ1AHSMS",
+   "created_by": "run:960fcaf003bc",
+   "operations": [
+    "Add Check field \"Order Lapsed\" (custom_po_lapsed) to Purchase Order after schedule_date",
+    "Create daily scheduled job \"Lapse undelivered orders and restrict repeat defaulters\""
+   ],
+   "requirements": [
+    100770
+   ],
+   "risk": "medium",
+   "session": "960fcaf003bc",
+   "title": "Explicit operations for 100770"
+  },
+  {
+   "change_set": "01MB6CJ707PN6Z0SSADG5GKXKF",
+   "created_by": "run:02d38049b95f",
+   "operations": [
+    "Add Check field \"Credit Applied\" (custom_credit_applied) to Temporary Credit Request after amount",
+    "Add Check field \"Credit Revoked\" (custom_credit_revoked) to Temporary Credit Request after custom_credit_applied",
+    "Create daily scheduled job \"Apply and revoke URC temporary credit\""
+   ],
+   "requirements": [
+    100771
+   ],
+   "risk": "medium",
+   "session": "02d38049b95f",
+   "title": "Explicit operations for 100771"
+  },
+  {
+   "change_set": "01MB6CTMJTBXTM7CRS213F15GC",
+   "created_by": "run:608e157b8536",
+   "operations": [
+    "Create SQL query report \"Liquor Offtake Calculation\" on Item (custom development, read only)"
+   ],
+   "requirements": [
+    100772
+   ],
+   "risk": "medium",
+   "session": "608e157b8536",
+   "title": "Explicit operations for 100772"
+  },
+  {
+   "change_set": "01MB6D7E22VDN7T3VFEHHRK7MH",
+   "created_by": "run:0fe8a781ff21",
+   "operations": [
+    "Create SQL query report \"Odd Balances Alert\" on Account (custom development, read only)",
+    "Create SQL query report \"Quarterly Expenditure Target\" on Budget (custom development, read only)",
+    "Create daily scheduled job \"Quarterly expenditure target alert\""
+   ],
+   "requirements": [
+    100773
+   ],
+   "risk": "medium",
+   "session": "0fe8a781ff21",
+   "title": "Explicit operations for 100773"
+  },
+  {
+   "change_set": "01MB6DTJ81WBSP0R3Y96N37CAE",
+   "created_by": "run:6aaa017824b3",
+   "operations": [
+    "Create SQL query report \"Depot Receipts Awaiting Invoice\" on Purchase Receipt (custom development, read only)",
+    "Create SQL query report \"PO Receipts and Rejections\" on Purchase Order (custom development, read only)"
+   ],
+   "requirements": [
+    100775
+   ],
+   "risk": "medium",
+   "session": "6aaa017824b3",
+   "title": "Explicit operations for 100775"
+  },
+  {
+   "change_set": "01MB6DX435K6G71YB48HEPQJ1R",
+   "created_by": "run:e3b41d79dc64",
+   "operations": [
+    "Create daily scheduled job \"Open next fiscal year automatically\""
+   ],
+   "requirements": [
+    100776
+   ],
+   "risk": "medium",
+   "session": "e3b41d79dc64",
+   "title": "Explicit operations for 100776"
+  },
+  {
+   "change_set": "01MB6E169HW3X8A5PMEEAQHXNX",
+   "created_by": "run:e05b5d29ad47",
+   "operations": [
+    "Insert 1 starter record(s) into Monthly Distribution"
+   ],
+   "requirements": [
+    100777
+   ],
+   "risk": "medium",
+   "session": "e05b5d29ad47",
+   "title": "Explicit operations for 100777"
+  },
+  {
+   "change_set": "01MB6E717RECGCPFP2DZS8T4W3",
+   "created_by": "run:3f238569184a",
+   "operations": [
+    "Create SQL query report \"CDA Cash Assignment Report\" on Budget (custom development, read only)"
+   ],
+   "requirements": [
+    100778
+   ],
+   "risk": "medium",
+   "session": "3f238569184a",
+   "title": "Explicit operations for 100778"
+  },
+  {
+   "change_set": "01MB6E903ECQ60H0R2D82KEVN3",
+   "created_by": "run:3298a560c883",
+   "operations": [
+    "Create SQL query report \"Cheques Deposited vs Credited\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100779
+   ],
+   "risk": "medium",
+   "session": "3298a560c883",
+   "title": "Explicit operations for 100779"
+  },
+  {
+   "change_set": "01MB6EDG98WDEDBF093M5K53Q4",
+   "created_by": "run:22d2c468ff5f",
+   "operations": [
+    "Create SQL query report \"Inter Unit Transfers\" on Payment Entry (custom development, read only)"
+   ],
+   "requirements": [
+    100780
+   ],
+   "risk": "medium",
+   "session": "22d2c468ff5f",
+   "title": "Explicit operations for 100780"
   }
  ]
 }
