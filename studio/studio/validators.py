@@ -25,7 +25,7 @@ RESERVED_EXCEPT_FOR_DOCTYPES = {"naming_series", "items"}  # allowed in a brand-
 PROPERTY_TYPES = {
     "reqd": "Check", "hidden": "Check", "read_only": "Check", "in_list_view": "Check",
     "in_standard_filter": "Check", "allow_on_submit": "Check", "bold": "Check", "print_hide": "Check",
-    "unique": "Check", "in_global_search": "Check", "track_changes": "Check", "label": "Data", "default": "Text", "options": "Text", "description": "Text",
+    "unique": "Check", "in_global_search": "Check", "track_changes": "Check", "allow_auto_repeat": "Check", "label": "Data", "default": "Text", "options": "Text", "description": "Text",
     "depends_on": "Data", "mandatory_depends_on": "Code", "read_only_depends_on": "Code",
 }
 # Single DocTypes the configuration agent may edit. Extend deliberately; never wildcard.
@@ -409,7 +409,7 @@ def validate(cs: ChangeSet, snap) -> list:
                     if st["default"] and opts and st["default"] not in opts:
                         add("error", "select_default", f'The default "{st["default"]}" of {op.fieldname} must be one of its options ({", ".join(opts)}); '
                             "otherwise ERPNext rejects every later change to this form.", i)
-            if not op.fieldname and op.property not in ("label", "description", "track_changes"):
+            if not op.fieldname and op.property not in ("label", "description", "track_changes", "allow_auto_repeat"):
                 add("warning", "doctype_level_property", f"{op.property} is normally a field-level property.", i)
 
         elif t == "add_client_script":
