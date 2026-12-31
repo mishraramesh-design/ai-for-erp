@@ -388,3 +388,10 @@ def test_percent_is_not_a_report_filter_type():
     with pytest.raises(ValidationError):
         OpAdapter.validate_python({"op": "create_query_report", "name": "P", "doctype": "Supplier",
                                    "filters": [{"fieldname": "pct", "label": "P", "fieldtype": "Percent"}], "query": "SELECT 1"})
+
+
+def test_seed_may_use_a_field_added_earlier_in_the_same_change_set():
+    ops = [{"op": "add_custom_field", "doctype": "Supplier", "fieldname": "custom_risk", "label": "Risk", "fieldtype": "Data"},
+           {"op": "seed_records", "doctype": "Supplier", "key_field": "name", "update_existing": True,
+            "records": [{"name": "Acme", "custom_risk": "High"}]}]
+    assert "seed_field" not in codes(ops)
