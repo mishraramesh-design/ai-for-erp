@@ -45,6 +45,8 @@ SETTING_FIELDS_ONLY = {
 }
 SETTING_RANGES = {("System Settings", "allow_consecutive_login_attempts"): (1, 50), ("System Settings", "allow_login_after_fail"): (0, 86400),
                   ("System Settings", "minimum_password_score"): (0, 4)}
+# Table fields of settings DocTypes that may be replaced as a whole list of rows.
+SETTING_TABLE_FIELDS = {("Log Settings", "logs_to_clear")}
 SETTING_FIELD_TYPES = {"Data", "Int", "Float", "Currency", "Percent", "Check", "Select", "Link", "Small Text",
                        "Text", "Date", "Duration", "Code"}
 
@@ -463,7 +465,13 @@ def validate(cs: ChangeSet, snap) -> list:
             if not f:
                 add("error", "field_missing", f'{op.doctype} has no field "{op.field}".' + _close(op.field, [x["fieldname"] for x in m["fields"] if x.get("fieldname")]), i)
                 continue
-            if f.get("fieldtype") not in SETTING_FIELD_TYPES:
+            if (op.doctype, op.field) in SETTING_TABLE_FIELDS:
+                rows = op.value
+                if not isinstance(rows, list) or not rows or not all(
+                        isinstance(r, dict) and set(r) <= {"ref_doctype", "days"} and r.get("ref_doctype")
+                        and isinstance(r.get("days"), int) and r["days"] > 0 for r in rows):
+                    add("error", "setting_value", f"{op.field} needs a list of rows with ref_doctype and days (a whole number above 0).", i)
+            elif f.get("fieldtype") not in SETTING_FIELD_TYPES:
                 add("error", "setting_type", f'Field type {f.get("fieldtype")} cannot be set this way.', i)
             elif f["fieldtype"] == "Check" and _norm_check_value(op.value) is None:
                 add("error", "setting_value", "A checkbox setting must be true/false.", i)

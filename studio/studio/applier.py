@@ -67,7 +67,10 @@ class Applier:
         elif t == "set_setting":
             cur = self.erp.get_doc(op.doctype, op.doctype) or {}
             step["single"] = [op.doctype, op.field, cur.get(op.field)]
-            self.erp.set_value(op.doctype, op.doctype, op.field, op.value)
+            if isinstance(op.value, list):  # a Table field: replace the whole list of rows
+                self.erp.update(op.doctype, op.doctype, {op.field: op.value})
+            else:
+                self.erp.set_value(op.doctype, op.doctype, op.field, op.value)
         elif t == "create_role":
             cur = self.erp.get_doc("Role", op.role_name)
             if cur:
