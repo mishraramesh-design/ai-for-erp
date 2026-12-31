@@ -197,6 +197,12 @@ def report_payload(op) -> dict:
             "roles": [{"role": r} for r in op.roles]}
 
 
+def query_report_payload(op) -> dict:
+    return {"doctype": "Report", "name": op.name, "report_name": op.name, "ref_doctype": op.doctype,
+            "report_type": "Query Report", "is_standard": "No", "query": op.query.strip().rstrip(";").strip(),
+            "roles": [{"role": r} for r in op.roles]}
+
+
 def number_card_payload(op) -> dict:
     d = {"doctype": "Number Card", "name": op.label, "label": op.label, "type": "Document Type",
          "document_type": op.doctype, "function": op.function, "filters_json": _filter_json(op.doctype, op.filters),
@@ -319,7 +325,7 @@ def workspace_payload(op) -> dict:
 
 
 def record_payload(op) -> dict:
-    return {"create_notification": notification_payload, "create_report": report_payload,
+    return {"create_notification": notification_payload, "create_report": report_payload, "create_query_report": query_report_payload,
             "create_number_card": number_card_payload, "create_dashboard_chart": dashboard_chart_payload,
             "create_dashboard": dashboard_payload, "create_web_form": web_form_payload, "create_html_block": html_block_payload,
             "create_print_format": print_format_payload, "create_scheduled_job": scheduled_job_payload,
