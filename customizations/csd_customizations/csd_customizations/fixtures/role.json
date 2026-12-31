@@ -282,5 +282,12 @@
   "name": "Supplier",
   "role_name": "Supplier",
   "two_factor_auth": 1
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "name": "Gate Officer",
+  "role_name": "Gate Officer",
+  "two_factor_auth": 0
  }
 ]

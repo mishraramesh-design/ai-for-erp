@@ -2062,7 +2062,12 @@
     "state": "IFA Review"
    },
    {
-    "allow_edit": "IFA",
+    "allow_edit": "GM",
+    "doc_status": "0",
+    "state": "GM Approval"
+   },
+   {
+    "allow_edit": "GM",
     "doc_status": "0",
     "state": "Approved"
    },
@@ -2102,10 +2107,10 @@
     "state": "DGM Review"
    },
    {
-    "action": "Approve",
+    "action": "Forward to GM",
     "allow_self_approval": 1,
     "allowed": "IFA",
-    "next_state": "Approved",
+    "next_state": "GM Approval",
     "state": "IFA Review"
    },
    {
@@ -2121,6 +2126,27 @@
     "allowed": "IFA",
     "next_state": "Rejected",
     "state": "IFA Review"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "GM",
+    "next_state": "Approved",
+    "state": "GM Approval"
+   },
+   {
+    "action": "Return",
+    "allow_self_approval": 1,
+    "allowed": "GM",
+    "next_state": "Draft",
+    "state": "GM Approval"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "GM",
+    "next_state": "Rejected",
+    "state": "GM Approval"
    }
   ],
   "workflow_name": "Reappropriation Approval",
@@ -2706,6 +2732,191 @@
    }
   ],
   "workflow_name": "URC Registration Flow",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "QD Utilisation Certificate",
+  "is_active": 1,
+  "name": "QD Utilisation Certificate Flow",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "URC Demand User",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "0",
+    "state": "Submitted to Depot"
+   },
+   {
+    "allow_edit": "Accounts Manager",
+    "doc_status": "0",
+    "state": "Forwarded to F&A"
+   },
+   {
+    "allow_edit": "Accounts Manager",
+    "doc_status": "0",
+    "state": "Acknowledged by F&A"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Submit to Depot",
+    "allow_self_approval": 1,
+    "allowed": "URC Demand User",
+    "next_state": "Submitted to Depot",
+    "state": "Draft"
+   },
+   {
+    "action": "Forward to F&A",
+    "allow_self_approval": 1,
+    "allowed": "Depot Manager",
+    "next_state": "Forwarded to F&A",
+    "state": "Submitted to Depot"
+   },
+   {
+    "action": "Acknowledge",
+    "allow_self_approval": 1,
+    "allowed": "Accounts Manager",
+    "next_state": "Acknowledged by F&A",
+    "state": "Forwarded to F&A"
+   }
+  ],
+  "workflow_name": "QD Utilisation Certificate Flow",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "QD Allocation",
+  "is_active": 1,
+  "name": "QD Allocation Flow",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "Accounts Manager",
+    "doc_status": "0",
+    "state": "Approved"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Approve Allocation",
+    "allow_self_approval": 1,
+    "allowed": "Accounts Manager",
+    "next_state": "Approved",
+    "state": "Draft"
+   }
+  ],
+  "workflow_name": "QD Allocation Flow",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Gate Pass",
+  "is_active": 1,
+  "name": "Gate Pass Flow",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Gate Officer",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "0",
+    "state": "Released"
+   },
+   {
+    "allow_edit": "Depot Manager",
+    "doc_status": "0",
+    "state": "Refused"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Release Vehicle",
+    "allow_self_approval": 1,
+    "allowed": "Gate Officer",
+    "condition": "doc.release_order_state == 'Release Order Issued'",
+    "next_state": "Released",
+    "state": "Draft"
+   },
+   {
+    "action": "Refuse Vehicle",
+    "allow_self_approval": 1,
+    "allowed": "Gate Officer",
+    "next_state": "Refused",
+    "state": "Draft"
+   }
+  ],
+  "workflow_name": "Gate Pass Flow",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "doctype": "Workflow",
+  "document_type": "Financial Change Request",
+  "is_active": 1,
+  "name": "Financial Change Request Approval",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Accounts User",
+    "doc_status": "0",
+    "state": "Draft"
+   },
+   {
+    "allow_edit": "Accounts Manager",
+    "doc_status": "0",
+    "state": "Pending Superior Approval"
+   },
+   {
+    "allow_edit": "Accounts Manager",
+    "doc_status": "0",
+    "state": "Approved"
+   },
+   {
+    "allow_edit": "Accounts Manager",
+    "doc_status": "0",
+    "state": "Rejected"
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Submit for Approval",
+    "allow_self_approval": 1,
+    "allowed": "Accounts User",
+    "next_state": "Pending Superior Approval",
+    "state": "Draft"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 0,
+    "allowed": "Accounts Manager",
+    "next_state": "Approved",
+    "state": "Pending Superior Approval"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 0,
+    "allowed": "Accounts Manager",
+    "next_state": "Rejected",
+    "state": "Pending Superior Approval"
+   }
+  ],
+  "workflow_name": "Financial Change Request Approval",
   "workflow_state_field": "workflow_state"
  }
 ]

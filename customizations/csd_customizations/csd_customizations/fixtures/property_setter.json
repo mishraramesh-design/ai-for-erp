@@ -838,5 +838,246 @@
   "property": "description",
   "property_type": "Text",
   "value": "Required when the bill is put on hold."
+ },
+ {
+  "doc_type": "Supplier Registration",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_registry_status",
+  "name": "Supplier Registration-custom_registry_status-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Supplier Registration",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_registry_turnover",
+  "name": "Supplier Registration-custom_registry_turnover-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Supplier Registration",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_registry_health",
+  "name": "Supplier Registration-custom_registry_health-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Product Introduction Request",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_product_profile",
+  "name": "Product Introduction Request-custom_product_profile-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Product Introduction Request",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_gst_rate",
+  "name": "Product Introduction Request-custom_gst_rate-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Supplier Document",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "document_type",
+  "name": "Supplier Document-document_type-options",
+  "property": "options",
+  "property_type": "Text",
+  "value": "Registration Certificate\nTax Certificate\nCompliance Certificate\nContract\nBank Details\nCompany Registration (ROC)\nMSME Certificate\nDPIIT Start-up Certificate\nEx-Serviceman Certificate\nWomen-owned Declaration\nOther"
+ },
+ {
+  "doc_type": "Regulatory Registry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "registry_type",
+  "name": "Regulatory Registry-registry_type-options",
+  "property": "options",
+  "property_type": "Text",
+  "value": "\nGSTIN\nMSME-Udyam\nCIN\nFSSAI\nBIS\nAyush\nBEE\nState Excise\nSmart Consumer App\nMRU Market Data\nRoC-MCA\nE-Invoice and e-Way Bill"
+ },
+ {
+  "doc_type": "Supplier",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "tax_id",
+  "name": "Supplier-tax_id-unique",
+  "property": "unique",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Salary Slip",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Salary Slip-main-track_changes",
+  "property": "track_changes",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Payroll Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Payroll Entry-main-track_changes",
+  "property": "track_changes",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Purchase Invoice",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Purchase Invoice-main-track_changes",
+  "property": "track_changes",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Fund Requisition",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Fund Requisition-main-track_changes",
+  "property": "track_changes",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Imprest Consolidation",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Imprest Consolidation-main-track_changes",
+  "property": "track_changes",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Payment Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Payment Entry-main-track_changes",
+  "property": "track_changes",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Cash Forecast Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Cash Forecast Entry-main-options",
+  "property": "options",
+  "property_type": "Text",
+  "value": "Customer Receipts\nInterest Received\nLoan Drawdown\nNet Surplus\nMaturing Deposit\nCapital Projects\nRevenue Expenditure\nInterest Payment\nTax\nDividend\nLoans Repayment\nInvestment\nFixed Deposit Placement\nOther"
+ },
+ {
+  "doc_type": "Budget Reappropriation",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_requester",
+  "name": "Budget Reappropriation-custom_requester-reqd",
+  "property": "reqd",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Budget Reappropriation",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_request_reason",
+  "name": "Budget Reappropriation-custom_request_reason-reqd",
+  "property": "reqd",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Budget Proposal",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_budget_cycle_stage",
+  "name": "Budget Proposal-custom_budget_cycle_stage-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Cash Forecast Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "category",
+  "name": "Cash Forecast Entry-category-options",
+  "property": "options",
+  "property_type": "Text",
+  "value": "Customer Receipts\nInterest Received\nLoan Drawdown\nNet Surplus\nMaturing Deposit\nCapital Projects\nRevenue Expenditure\nInterest Payment\nTax\nDividend\nLoans Repayment\nInvestment\nFixed Deposit Placement\nOther"
+ },
+ {
+  "doc_type": "Purchase Invoice",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_block_reason_code",
+  "name": "Purchase Invoice-custom_block_reason_code-allow_on_submit",
+  "property": "allow_on_submit",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Supplier",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_pan",
+  "name": "Supplier-custom_pan-unique",
+  "property": "unique",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Item Price",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Item Price-main-track_changes",
+  "property": "track_changes",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Payment Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_cheque_status",
+  "name": "Payment Entry-custom_cheque_status-allow_on_submit",
+  "property": "allow_on_submit",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Payment Entry",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "custom_dishonour_reason",
+  "name": "Payment Entry-custom_dishonour_reason-allow_on_submit",
+  "property": "allow_on_submit",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Bank Guarantee",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocType",
+  "name": "Bank Guarantee-main-track_changes",
+  "property": "track_changes",
+  "property_type": "Check",
+  "value": "1"
  }
 ]

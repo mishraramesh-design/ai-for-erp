@@ -982,7 +982,7 @@
   "channel": "Email",
   "doctype": "Notification",
   "document_type": "URC Payment Advice",
-  "enabled": 1,
+  "enabled": 0,
   "event": "Submit",
   "message": "URC Payment Advice {{ doc.name }} for URC {{ doc.urc }} has been submitted. Depot Manager, please review authentication and proof.",
   "message_type": "HTML",
@@ -1245,6 +1245,318 @@
    }
   ],
   "subject": "BoA minutes {{ doc.name }} issued",
+  "value_changed": "workflow_state"
+ },
+ {
+  "channel": "System Notification",
+  "doctype": "Notification",
+  "document_type": "URC Payment Advice",
+  "enabled": 1,
+  "event": "Submit",
+  "message": "<p>URC Payment Advice {{ doc.name }} for URC {{ doc.urc }} has been submitted. Invoice {{ doc.sales_invoice }}, amount {{ doc.amount }}, mode {{ doc.payment_mode }}, reference {{ doc.payment_reference }}.</p><p>Acknowledgment to the Depot Manager and the Accounts section. (In-app notification: the email version needs SMTP, which is parked until go-live.)</p>",
+  "message_type": "HTML",
+  "name": "URC Payment Advice - Submitted - In-app acknowledgment",
+  "notification_title": "URC Payment Advice submitted: {{ doc.name }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Depot Manager"
+   },
+   {
+    "receiver_by_role": "Accounts User"
+   }
+  ],
+  "subject": "URC Payment Advice submitted: {{ doc.name }}"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.workflow_state == 'Submitted'",
+  "doctype": "Notification",
+  "document_type": "Supplier Registration",
+  "enabled": 1,
+  "event": "Value Change",
+  "message": "<p>{{ doc.company_name }} has raised registration {{ doc.name }}. Please review and approve.</p>",
+  "message_type": "HTML",
+  "name": "Supplier Registration Submitted - Notify AGM Secretariat",
+  "notification_title": "Supplier registration {{ doc.name }} submitted for review",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "AGM Secretariat"
+   }
+  ],
+  "subject": "Supplier registration {{ doc.name }} submitted for review",
+  "value_changed": "workflow_state"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.workflow_state == 'Approved'",
+  "doctype": "Notification",
+  "document_type": "Supplier CPS",
+  "enabled": 1,
+  "event": "Value Change",
+  "message": "<p>CPS {{ doc.name }} is approved. Enforcement and any delay penalties apply as per the scheme.</p>",
+  "message_type": "HTML",
+  "name": "Supplier CPS - Approved - Notify Supplier",
+  "notification_title": "Your CPS {{ doc.name }} has been approved",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_document_field": "owner"
+   }
+  ],
+  "subject": "Your CPS {{ doc.name }} has been approved",
+  "value_changed": "workflow_state"
+ },
+ {
+  "channel": "System Notification",
+  "doctype": "Notification",
+  "document_type": "Supplier Registration",
+  "enabled": 1,
+  "event": "New",
+  "message": "<p>{{ doc.company_name }} has raised registration {{ doc.name }} for review and approval.</p>",
+  "message_type": "HTML",
+  "name": "Supplier Registration Raised - Notify AGM Secretariat",
+  "notification_title": "New supplier registration {{ doc.name }} from {{ doc.company_name }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "AGM Secretariat"
+   }
+  ],
+  "subject": "New supplier registration {{ doc.name }} from {{ doc.company_name }}"
+ },
+ {
+  "channel": "System Notification",
+  "doctype": "Notification",
+  "document_type": "Purchase Order",
+  "enabled": 1,
+  "event": "Submit",
+  "message": "<p>PO {{ doc.name }} is issued. Delivery from {{ doc.custom_delivery_from }} to {{ doc.custom_delivery_to }}. Please acknowledge in the supplier portal.</p>",
+  "message_type": "HTML",
+  "name": "SCM PO Submitted - In-app to Supplier",
+  "notification_title": "Purchase order {{ doc.name }} issued to you",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_document_field": "contact_email"
+   }
+  ],
+  "subject": "Purchase order {{ doc.name }} issued to you"
+ },
+ {
+  "channel": "System Notification",
+  "doctype": "Notification",
+  "document_type": "Purchase Order",
+  "enabled": 1,
+  "event": "Submit",
+  "message": "<p>PO {{ doc.name }} for {{ doc.supplier }} is issued. Delivery window {{ doc.custom_delivery_from }} to {{ doc.custom_delivery_to }}.</p>",
+  "message_type": "HTML",
+  "name": "SCM PO Submitted - In-app to Depot",
+  "notification_title": "Delivery schedule: PO {{ doc.name }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Depot Manager"
+   }
+  ],
+  "subject": "Delivery schedule: PO {{ doc.name }}"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.workflow_state == 'Submitted to Depot'",
+  "doctype": "Notification",
+  "document_type": "QD Utilisation Certificate",
+  "enabled": 1,
+  "event": "Value Change",
+  "message": "<p>URC {{ doc.urc }} submitted a utilisation certificate for {{ doc.amount_utilised }}. Please verify and forward to F&A.</p>",
+  "message_type": "HTML",
+  "name": "QD Certificate - Submitted - Notify Depot Manager",
+  "notification_title": "QD utilisation certificate {{ doc.name }} received from {{ doc.urc }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Depot Manager"
+   }
+  ],
+  "subject": "QD utilisation certificate {{ doc.name }} received from {{ doc.urc }}",
+  "value_changed": "workflow_state"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.workflow_state == 'Forwarded to F&A'",
+  "doctype": "Notification",
+  "document_type": "QD Utilisation Certificate",
+  "enabled": 1,
+  "event": "Value Change",
+  "message": "<p>Depot has verified certificate {{ doc.name }} ({{ doc.urc }}, {{ doc.amount_utilised }}) and forwarded it to the F&A Branch for the monthly update.</p>",
+  "message_type": "HTML",
+  "name": "QD Certificate - Forwarded - Notify F&A",
+  "notification_title": "QD utilisation certificate {{ doc.name }} forwarded to F&A",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Accounts Manager"
+   }
+  ],
+  "subject": "QD utilisation certificate {{ doc.name }} forwarded to F&A",
+  "value_changed": "workflow_state"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.custom_payment_status == 'Unpaid'",
+  "date_changed": "custom_due_date",
+  "days_in_advance": 1,
+  "doctype": "Notification",
+  "document_type": "URC Loan Repayment",
+  "enabled": 1,
+  "event": "Days After",
+  "message": "<p>Repayment {{ doc.name }} for loan {{ doc.custom_loan }} was due on {{ doc.custom_due_date }} and is marked unpaid.</p>",
+  "message_type": "HTML",
+  "name": "URC Overdue Instalment Alert",
+  "notification_title": "Overdue URC loan instalment",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Accounts User"
+   }
+  ],
+  "subject": "Overdue URC loan instalment"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.workflow_state == 'Disbursed'",
+  "date_changed": "custom_next_due_date",
+  "days_in_advance": 1,
+  "doctype": "Notification",
+  "document_type": "URC Loan Request",
+  "enabled": 1,
+  "event": "Days After",
+  "message": "<p>The instalment for loan {{ doc.name }} ({{ doc.urc }}) was due on {{ doc.custom_next_due_date }} and is not marked paid. Penalty rate {{ doc.custom_penalty_rate }}% per month applies.</p>",
+  "message_type": "HTML",
+  "name": "URC Loan Instalment Overdue",
+  "notification_title": "URC loan instalment overdue: {{ doc.name }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Accounts Manager"
+   }
+  ],
+  "subject": "URC loan instalment overdue: {{ doc.name }}"
+ },
+ {
+  "channel": "System Notification",
+  "doctype": "Notification",
+  "document_type": "Budget Proposal",
+  "enabled": 1,
+  "event": "New",
+  "message": "<p>A budget request form {{ doc.name }} for {{ doc.cost_center }} ({{ doc.financial_year }}) has been raised. Open it, complete the amount and justification, and submit it for approval.</p>",
+  "message_type": "HTML",
+  "name": "Budget Request Shared with Branch",
+  "notification_title": "Budget request {{ doc.name }} for {{ doc.cost_center }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Depot Manager"
+   },
+   {
+    "receiver_by_role": "Fund Controller"
+   },
+   {
+    "receiver_by_role": "Regional Manager"
+   }
+  ],
+  "subject": "Budget request {{ doc.name }} for {{ doc.cost_center }}"
+ },
+ {
+  "channel": "Email",
+  "doctype": "Notification",
+  "document_type": "Budget Proposal",
+  "enabled": 1,
+  "event": "New",
+  "message": "<p>A new Budget Proposal, {{ doc.name | e }}, has been created.</p><p>Open the proposal in ERPNext to review it and print the Budget Proposal Request Form.</p>",
+  "message_type": "HTML",
+  "name": "New Budget Proposal Notice",
+  "recipients": [
+   {
+    "receiver_by_role": "Depot Manager"
+   },
+   {
+    "receiver_by_role": "Fund Controller"
+   },
+   {
+    "receiver_by_role": "Regional Manager"
+   }
+  ],
+  "subject": "New Budget Proposal {{ doc.name }}"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.outstanding_amount > 0 and not doc.on_hold",
+  "date_changed": "due_date",
+  "days_in_advance": 2,
+  "doctype": "Notification",
+  "document_type": "Purchase Invoice",
+  "enabled": 1,
+  "event": "Days Before",
+  "message": "<p>Invoice {{ doc.name }} of {{ doc.supplier }} (outstanding {{ doc.outstanding_amount }}) is due on {{ doc.due_date }}. Please schedule the payment.</p>",
+  "message_type": "HTML",
+  "name": "Supplier Payment Due Alert",
+  "notification_title": "Payment due soon: {{ doc.name }} for {{ doc.supplier }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Accounts Manager"
+   }
+  ],
+  "subject": "Payment due soon: {{ doc.name }} for {{ doc.supplier }}"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.payment_type == \"Pay\"",
+  "doctype": "Notification",
+  "document_type": "Payment Entry",
+  "enabled": 1,
+  "event": "Submit",
+  "message": "<p>Payment {{ doc.name }} of {{ doc.paid_amount }} was released to {{ doc.party_name }} (reference {{ doc.reference_no }}).</p>",
+  "message_type": "HTML",
+  "name": "Supplier Payment Released Notice",
+  "notification_title": "Payment {{ doc.name }} released to {{ doc.party_name }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Depot Manager"
+   },
+   {
+    "receiver_by_role": "Accounts Manager"
+   },
+   {
+    "receiver_by_document_field": "contact_email"
+   }
+  ],
+  "subject": "Payment {{ doc.name }} released to {{ doc.party_name }}"
+ },
+ {
+  "channel": "System Notification",
+  "condition": "doc.workflow_state in (\"Pending AM Approval\",\"Pending Regional Manager Approval\")",
+  "doctype": "Notification",
+  "document_type": "Purchase Invoice",
+  "enabled": 1,
+  "event": "Value Change",
+  "message": "<p>{{ doc.name }} ({{ doc.supplier_name }}, {{ doc.grand_total }}) is pending at {{ doc.workflow_state }}.</p>",
+  "message_type": "HTML",
+  "name": "Voucher Pending Approval Alert",
+  "notification_title": "Voucher {{ doc.name }} is waiting for approval: {{ doc.workflow_state }}",
+  "notification_type": "Alert",
+  "recipients": [
+   {
+    "receiver_by_role": "Accounts Manager"
+   },
+   {
+    "receiver_by_role": "Regional Manager"
+   }
+  ],
+  "subject": "Voucher {{ doc.name }} is waiting for approval: {{ doc.workflow_state }}",
   "value_changed": "workflow_state"
  }
 ]

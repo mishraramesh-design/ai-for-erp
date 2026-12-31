@@ -206,6 +206,7 @@ PERMISSIONS = [
  },
  {
   "doctype": "Material Request",
+  "if_owner": 1,
   "off": [],
   "permlevel": 0,
   "rights": [
@@ -4378,7 +4379,8 @@ PERMISSIONS = [
   "permlevel": 0,
   "rights": [
    "read",
-   "report"
+   "write",
+   "create"
   ],
   "role": "Fund Controller"
  },
@@ -6305,6 +6307,51 @@ PERMISSIONS = [
    "read"
   ],
   "role": "URC Demand User"
+ },
+ {
+  "doctype": "Payment Request",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Sales Invoice",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "report"
+  ],
+  "role": "Depot Manager"
+ },
+ {
+  "doctype": "Branch Price Revision",
+  "if_owner": 1,
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create"
+  ],
+  "role": "Supplier"
+ },
+ {
+  "doctype": "Budget Proposal",
+  "off": [],
+  "permlevel": 0,
+  "rights": [
+   "read",
+   "write",
+   "create"
+  ],
+  "role": "Depot Manager"
  }
 ]
 
@@ -6358,6 +6405,26 @@ SETTINGS = [
   "doctype": "System Settings",
   "field": "allowed_file_extensions",
   "value": "PDF\nJPG\nJPEG\nPNG\nXLSX\nDOCX\nCSV"
+ },
+ {
+  "doctype": "Website Settings",
+  "field": "banner_html",
+  "value": "<div style='background:#fff3cd;color:#664d03;padding:6px 12px;font-size:12px;text-align:center'>Authorised use only. This is the Canteen Stores Department ERP. Activity is logged and monitored.</div>"
+ },
+ {
+  "doctype": "HR Settings",
+  "field": "emp_created_by",
+  "value": "Full Name"
+ },
+ {
+  "doctype": "Accounts Settings",
+  "field": "check_supplier_invoice_uniqueness",
+  "value": 1
+ },
+ {
+  "doctype": "Buying Settings",
+  "field": "supp_master_name",
+  "value": "Naming Series"
  }
 ]
 
@@ -6372,6 +6439,8 @@ def run():
             pm.update(p['doctype'], p['role'], p['permlevel'], right, 1)
         for right in p.get('off', []):
             pm.update(p['doctype'], p['role'], p['permlevel'], right, 0)
+        if 'if_owner' in p:
+            pm.update(p['doctype'], p['role'], p['permlevel'], 'if_owner', p['if_owner'])
     for s in SETTINGS:
         if frappe.db.exists('DocType', s['doctype']):
             frappe.db.set_single_value(s['doctype'], s['field'], s['value'])
