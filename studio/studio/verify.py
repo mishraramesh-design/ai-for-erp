@@ -112,7 +112,13 @@ def verify_changeset(cs, erp) -> list[Check]:
             elif t == "set_setting":
                 d = erp.get_doc(op.doctype, op.doctype) or {}
                 live = d.get(op.field)
-                ok = _truthy(live) == _truthy(op.value) if str(op.value).lower() in ("0", "1", "true", "false") else str(live) == str(op.value)
+                if isinstance(op.value, list):  # a Table field: compare the rows on the fields that were set
+                    live_rows = [{k: r.get(k) for k in (op.value[0] if op.value else {})} for r in (live or [])]
+                    ok = len(live_rows) == len(op.value) and all(
+                        all(str(a.get(k)) == str(v) for k, v in b.items()) for a, b in zip(live_rows, op.value))
+                    live = f"{len(live or [])} row(s)"
+                else:
+                    ok = _truthy(live) == _truthy(op.value) if str(op.value).lower() in ("0", "1", "true", "false") else str(live) == str(op.value)
                 add(i, f"{op.doctype}.{op.field} = {op.value}", ok, f"live value {live!r}")
             elif t == "create_role":
                 rdoc = erp.get_doc("Role", op.role_name)
