@@ -77,7 +77,7 @@ services:
     entrypoint: ["bash", "-c"]
     command:
       - |
-        printf '%s\n' frappe erpnext hrms studio_bridge csd_customizations > sites/apps.txt
+        printf '%s\n' frappe erpnext hrms india_compliance studio_bridge csd_customizations > sites/apps.txt
         bench set-config -g db_host db
         bench set-config -gp db_port 3306
         bench set-config -g redis_cache "redis://redis-cache:6379"
@@ -100,9 +100,9 @@ services:
         if [ ! -d "sites/$$SITE_NAME" ]; then
           bench new-site "$$SITE_NAME" --mariadb-user-host-login-scope='%' \
             --admin-password "$$ERP_ADMIN_PASSWORD" --db-root-password "$$DB_ROOT_PASSWORD" \
-            --install-app erpnext --install-app hrms --install-app studio_bridge --install-app csd_customizations --set-default
+            --install-app erpnext --install-app hrms --install-app india_compliance --install-app studio_bridge --install-app csd_customizations --set-default
         else
-          for a in hrms studio_bridge csd_customizations; do
+          for a in hrms india_compliance studio_bridge csd_customizations; do
             bench --site "$$SITE_NAME" list-apps | grep -q "^$$a " || bench --site "$$SITE_NAME" install-app $$a
           done
           bench --site "$$SITE_NAME" migrate
