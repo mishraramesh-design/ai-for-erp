@@ -32,6 +32,7 @@ PROPERTY_TYPES = {
 SETTING_DOCTYPES = {
     "Selling Settings", "Buying Settings", "Stock Settings", "Accounts Settings", "HR Settings",
     "Manufacturing Settings", "CRM Settings", "Support Settings", "Projects Settings",
+    "Log Settings",  # how long logs and sent e-mails (Email Queue) are kept before clean-up
     "CSD Desk Theme",  # desk look and feel: field "css" holds the whole stylesheet, "enabled" switches it on
     "System Settings", "Website Settings",  # only the fields listed in SETTING_FIELDS_ONLY
 }
@@ -39,6 +40,7 @@ SETTING_DOCTYPES = {
 SETTING_FIELDS_ONLY = {
     "System Settings": {"session_expiry", "allow_consecutive_login_attempts", "allow_login_after_fail", "enable_password_policy",
                         "minimum_password_score", "language", "time_zone", "enable_two_factor_auth", "two_factor_method", "allowed_file_extensions"},
+    "Log Settings": {"logs_to_clear"},
     "Website Settings": {"banner_html", "disable_signup", "home_page"},
 }
 SETTING_RANGES = {("System Settings", "allow_consecutive_login_attempts"): (1, 50), ("System Settings", "allow_login_after_fail"): (0, 86400),
