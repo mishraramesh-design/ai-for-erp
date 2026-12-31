@@ -331,3 +331,11 @@ def test_track_changes_doctype_level_property():
     assert codes([op]) == []
     p = property_setter_payload(OpAdapter.validate_python(op))
     assert p["doctype_or_field"] == "DocType" and p["property"] == "track_changes" and p["value"] == "1" and p["property_type"] == "Check"
+
+
+def test_verify_doctype_level_check_property_accepts_true():
+    from studio.compiler import property_value
+    from studio.spec import OpAdapter
+    for v in (True, 1, "1"):
+        op = OpAdapter.validate_python({"op": "set_property", "doctype": "Supplier", "property": "track_changes", "value": v})
+        assert property_value(op) == "1"
