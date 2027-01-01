@@ -1,7 +1,7 @@
 """Dummy outside systems for the CSD PoC: bank, payment gateway, invoice reader (OCR), GST portal.
 One small service, standard library only. Every call is logged and shown at /  (the log screen).
 Real systems replace this by changing the address ERPNext posts to. Dummy data only."""
-import json, re, sqlite3, time, uuid, os, html
+import json, re, sqlite3, time, uuid, os, html, threading, urllib.request, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DB = os.environ.get("POC_DB", "/data/poc_external.db")
@@ -49,6 +49,24 @@ def ocr_invoice(body):
                  "gstin": f(r"gstin[:\s]*(\w{15})"), "po_no": f(r"po\s*(?:no|number)?[:\s]*([\w\-/]+)"),
                  "total": f(r"total[:\s]*(?:rs\.?|inr|₹)?\s*([\d,\.]+)"), "confidence": 0.93, "engine": "dummy-ocr"}
 
+ERP_URL = os.environ.get("ERP_URL", "http://backend:8000")
+ERP_SITE = os.environ.get("ERP_SITE", "erp.local")
+
+def write_back(capture, ocr, gst):
+    """PoC only: call ERPNext back on the same server, no login (Guest is allowed on Invoice Capture only)."""
+    tot = ocr.get("total")
+    fields = {"invoice_no": ocr.get("invoice_no"), "invoice_date": ocr.get("invoice_date"), "supplier_gstin": ocr.get("gstin"),
+              "po_reference": ocr.get("po_no"), "invoice_total": float(tot.replace(",", "")) if tot else None,
+              "extraction_confidence": (ocr.get("confidence") or 0) * 100, "gst_status": gst.get("status"),
+              "gst_legal_name": gst.get("legal_name", ""), "capture_status": "Extracted - supplier to verify"}
+    req = urllib.request.Request(ERP_URL + "/api/resource/Invoice%20Capture/" + urllib.parse.quote(capture), method="PUT",
+                                 data=json.dumps({k: v for k, v in fields.items() if v is not None}).encode(),
+                                 headers={"Content-Type": "application/json", "X-Frappe-Site-Name": ERP_SITE, "Host": ERP_SITE})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r: code, out = r.status, "written back to " + capture
+    except Exception as e: code, out = 0, "write back failed: %s" % e
+    log("erp-callback", "PUT", "/api/resource/Invoice Capture/" + capture, json.dumps(fields), code, {"result": out})
+
 def gst_lookup(gstin):
     r = GST.get(gstin.upper())
     if not r: return 404, {"gstin": gstin, "status": "Not found"}
@@ -91,7 +109,11 @@ class H(BaseHTTPRequestHandler):
             system, fn = table[p]
             # ERPNext webhooks may wrap the payload; accept both forms
             code, r = fn(body.get("data", body) if isinstance(body.get("data", None), dict) else body)
-            log(system, "POST", p, raw, code, r); return self._send(code, r)
+            log(system, "POST", p, raw, code, r)
+            if system == "ocr" and body.get("capture") and code == 200:
+                g = gst_lookup(r["gstin"])[1] if r.get("gstin") else {}
+                threading.Timer(3, write_back, (body["capture"], r, g)).start()  # after ERPNext has committed the new record
+            return self._send(code, r)
         self._send(404, {"error": "unknown path"})
     def log_message(self, *a): pass
 
