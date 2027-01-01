@@ -67,6 +67,8 @@ def write_back(capture, ocr, gst):
     except Exception as e: code, out = 0, "write back failed: %s" % e
     log("erp-callback", "PUT", "/api/resource/Invoice Capture/" + capture, json.dumps(fields), code, {"result": out})
 
+PREFILLED = set()
+
 def prefill_registration(name, gstin):
     """Supplier registration pre-fill from the GST portal (PoC: same-server callback, no login)."""
     code, g = gst_lookup(gstin or "")
@@ -123,7 +125,8 @@ class H(BaseHTTPRequestHandler):
         if p == "/gst/prefill":
             gstin = (body.get("gstin") or "").strip().upper(); name = body.get("name")
             log("gst", "POST", p, raw, 200, {"gstin": gstin, "name": name})
-            if name and gstin: threading.Timer(3, prefill_registration, (name, gstin)).start()
+            if name and gstin and name not in PREFILLED:  # the write-back saves the record again, so handle each record once
+                PREFILLED.add(name); threading.Timer(3, prefill_registration, (name, gstin)).start()
             return self._send(200, {"accepted": True})
         table = {"/bank/payments": ("bank", bank_pay), "/gateway/checkout": ("gateway", gateway_checkout), "/ocr/invoice": ("ocr", ocr_invoice)}
         if p in table:
