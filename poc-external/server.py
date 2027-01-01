@@ -1,5 +1,5 @@
 """Dummy outside systems for the CSD PoC: bank, payment gateway, invoice reader (OCR), GST portal,
-VAT portal, e-Jeevan Pramaan, specification reader and e-BG service.
+VAT portal, PAN verification, e-Jeevan Pramaan, specification reader and e-BG service.
 One small service, standard library only. Every call is logged and shown at /  (the log screen).
 Real systems replace this by changing the address ERPNext posts to. Dummy data only."""
 import json, re, sqlite3, time, uuid, os, html, threading, urllib.request, urllib.parse
@@ -17,6 +17,11 @@ MAX_SINGLE = float(os.environ.get("BANK_SINGLE_PAYMENT_LIMIT", "5000000"))
 GST = {"27AAAAA0000A1Z5": ("DEMO Supplier Alpha Pvt Ltd", "Active", "Maharashtra"),
        "29BBBBB1111B1Z6": ("DEMO Supplier Beta Foods Ltd", "Active", "Karnataka"),
        "07CCCCC2222C1Z7": ("DEMO Supplier Gamma Beverages Pvt Ltd", "Cancelled", "Delhi")}
+
+# dummy PAN register (same three demo suppliers as the GST register: PAN is characters 3 to 12 of the GSTIN)
+PAN = {"AAAAA0000A": ("DEMO Supplier Alpha Pvt Ltd", "Valid"),
+       "BBBBB1111B": ("DEMO Supplier Beta Foods Ltd", "Valid"),
+       "CCCCC2222C": ("DEMO Supplier Gamma Beverages Pvt Ltd", "Inoperative")}
 
 def log(system, method, path, req, status, resp):
     con.execute("insert into log(at,system,method,path,request,status,response) values(?,?,?,?,?,?,?)",
@@ -101,6 +106,25 @@ def prefill_registration(name, gstin):
     except Exception as e: st, out = 0, "pre-fill failed: %s" % e
     log("erp-callback", "PUT", "/api/resource/Supplier Registration/" + name, json.dumps(fields), st, {"result": out, "gst": g})
 
+PAN_DONE = set()
+
+def pan_lookup(pan):
+    r = PAN.get((pan or "").upper())
+    if not r: return 404, {"pan": pan, "status": "Not found"}
+    return 200, {"pan": pan, "name": r[0], "status": r[1]}
+
+def verify_registration_pan(name, pan):
+    """PAN check for a supplier registration (PoC: same-server callback, no login). Ticks 'PAN verified' only for a valid PAN."""
+    code, r = pan_lookup(pan)
+    fields = {"pan_verified": 1 if r.get("status") == "Valid" else 0}
+    req = urllib.request.Request(ERP_URL + "/api/resource/Supplier%20Registration/" + urllib.parse.quote(name), method="PUT",
+                                 data=json.dumps(fields).encode(),
+                                 headers={"Content-Type": "application/json", "X-Frappe-Site-Name": ERP_SITE, "Host": ERP_SITE})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp: st, out = resp.status, "PAN checked for " + name
+    except Exception as e: st, out = 0, "PAN check failed: %s" % e
+    log("erp-callback", "PUT", "/api/resource/Supplier Registration/" + name, json.dumps(fields), st, {"result": out, "pan": r})
+
 def gst_lookup(gstin):
     r = GST.get(gstin.upper())
     if not r: return 404, {"gstin": gstin, "status": "Not found"}
@@ -148,8 +172,8 @@ def page():
     tr = "".join("<tr>" + "".join("<td>%s</td>" % html.escape(str(c)) for c in r) + "</tr>" for r in rows)
     return ("<!doctype html><meta charset=utf-8><title>CSD PoC dummy external systems</title>"
             "<style>body{font:13px sans-serif;margin:16px}td,th{border:1px solid #ccc;padding:3px 6px;vertical-align:top;max-width:380px;word-break:break-all}</style>"
-            "<h2>Dummy external systems: bank, payment gateway, invoice reader, GST, VAT, e-Jeevan Pramaan, specification reader, e-BG</h2>"
-            "<p>Calls received, newest first. Endpoints: GET /vat/rate/&lt;state&gt;, POST /vat/return, GET /jeevan/verify/&lt;id&gt;, POST /spec/read, POST /ebg/issue, GET /ebg/&lt;id&gt;, POST /ebg/&lt;id&gt;/update, POST /bank/payments, GET /bank/statement, POST /gateway/checkout, POST /ocr/invoice, GET /gst/gstin/&lt;GSTIN&gt;</p>"
+            "<h2>Dummy external systems: bank, payment gateway, invoice reader, GST, PAN, VAT, e-Jeevan Pramaan, specification reader, e-BG</h2>"
+            "<p>Calls received, newest first. Endpoints: GET /vat/rate/&lt;state&gt;, POST /vat/return, GET /jeevan/verify/&lt;id&gt;, POST /spec/read, POST /ebg/issue, GET /ebg/&lt;id&gt;, POST /ebg/&lt;id&gt;/update, POST /bank/payments, GET /bank/statement, POST /gateway/checkout, POST /ocr/invoice, GET /gst/gstin/&lt;GSTIN&gt;, GET and POST /pan/verify</p>"
             "<table><tr><th>Time<th>System<th>Method<th>Path<th>Status<th>Request<th>Response</tr>" + tr + "</table>").encode()
 
 class H(BaseHTTPRequestHandler):
@@ -176,6 +200,8 @@ class H(BaseHTTPRequestHandler):
         if m: code, r = jeevan_verify(m.group(1)); log("e-jeevan", "GET", p, "", code, r); return self._send(code, r)
         m = re.match(r"/ebg/(EBG-\w+)$", p)
         if m: e = EBG.get(m.group(1)); code, r = (200, e) if e else (404, {"status": "Not found"}); log("e-bg", "GET", p, "", code, r); return self._send(code, r)
+        m = re.match(r"/pan/verify/(\w+)$", p)
+        if m: code, r = pan_lookup(m.group(1)); log("pan", "GET", p, "", code, r); return self._send(code, r)
         m = re.match(r"/gst/gstin/(\w+)$", p)
         if m: code, r = gst_lookup(m.group(1)); log("gst", "GET", p, "", code, r); return self._send(code, r)
         self._send(404, {"error": "unknown path"})
@@ -187,6 +213,12 @@ class H(BaseHTTPRequestHandler):
             if name and gstin and name not in PREFILLED:  # the write-back saves the record again, so handle each record once
                 PREFILLED.add(name); threading.Timer(3, prefill_registration, (name, gstin)).start()
             return self._send(200, {"accepted": True})
+        if p == "/pan/verify":
+            pan = (body.get("pan") or "").strip().upper(); name = body.get("name")
+            code, r = pan_lookup(pan); log("pan", "POST", p, raw, code, r)
+            if name and pan and name not in PAN_DONE:  # the write-back saves the record again, so handle each record once
+                PAN_DONE.add(name); threading.Timer(4, verify_registration_pan, (name, pan)).start()
+            return self._send(200, {"accepted": True, "result": r})
         m = re.match(r"/ebg/(EBG-\w+)/update$", p)
         if m: code, r = ebg_update(m.group(1), body); log("e-bg", "POST", p, raw, code, r); return self._send(code, r)
         table = {"/vat/return": ("vat", vat_return), "/spec/read": ("spec", spec_read), "/jeevan/verify": ("e-jeevan", lambda b: jeevan_verify(str(b.get("life_certificate_id") or b.get("id") or ""))), "/ebg/issue": ("e-bg", ebg_issue), "/bank/payments": ("bank", bank_pay), "/gateway/checkout": ("gateway", gateway_checkout), "/ocr/invoice": ("ocr", ocr_invoice)}
