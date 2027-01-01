@@ -16,8 +16,12 @@ RUN SP="$(/home/frappe/frappe-bench/env/bin/python -c 'import site;print(site.ge
  && echo /home/frappe/frappe-bench/apps/csd_customizations > "$SP/csd_customizations.pth" \
  && printf '%s\n' frappe erpnext hrms india_compliance studio_bridge csd_customizations > /home/frappe/frappe-bench/sites/apps.txt
 # Build every app's assets once, at the end, after all apps are in place, so assets.json lists every bundle
-# (india_compliance.bundle.js, hrms.bundle.js and the rest). Without this the served assets.json can miss them and
-# forms that need them (Sales Invoice with India Compliance, HR forms) open blank. Fails the image build if a bundle is missing.
+# (india_compliance.bundle.js, hrms.bundle.js and the rest). The running stack mounts a volume over sites/, whose
+# sites/assets link points at /home/frappe/frappe-bench/assets, so the build output is moved THERE and sites/assets
+# links to it (otherwise the new bundles sit in a folder the volume hides and Sales Invoice and HR forms open blank).
+# The build fails if a bundle is missing.
 RUN cd /home/frappe/frappe-bench && bench build \
- && grep -q '"india_compliance.bundle.js"' sites/assets/assets.json \
- && grep -q '"hrms.bundle.js"' sites/assets/assets.json
+ && rm -rf assets && mv sites/assets assets && ln -s /home/frappe/frappe-bench/assets sites/assets \
+ && grep -q '"india_compliance.bundle.js"' assets/assets.json \
+ && grep -q '"hrms.bundle.js"' assets/assets.json \
+ && test -e assets/india_compliance/dist/js
