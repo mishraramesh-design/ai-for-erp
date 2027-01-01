@@ -66,11 +66,16 @@ def page():
 class H(BaseHTTPRequestHandler):
     def _send(self, code, obj, ctype="application/json"):
         b = obj if isinstance(obj, bytes) else json.dumps(obj).encode()
-        self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+        self.send_response(code); self.send_header("Access-Control-Allow-Origin", "*"); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     def _body(self):
         n = int(self.headers.get("Content-Length") or 0); raw = self.rfile.read(n).decode() if n else ""
         try: return raw, json.loads(raw) if raw else {}
         except Exception: return raw, {}
+    def do_OPTIONS(self):
+        self.send_response(204)
+        for k, v in (("Access-Control-Allow-Origin", "*"), ("Access-Control-Allow-Methods", "GET, POST, OPTIONS"), ("Access-Control-Allow-Headers", "Content-Type")):
+            self.send_header(k, v)
+        self.end_headers()
     def do_GET(self):
         p = self.path.split("?")[0]
         if p in ("/", "/log"): return self._send(200, page(), "text/html; charset=utf-8")
