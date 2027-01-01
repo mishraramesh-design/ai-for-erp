@@ -43,12 +43,24 @@ def gateway_checkout(body):
                  "gateway_reference": "PAY" + uuid.uuid4().hex[:10].upper() if ok else None,
                  "message": "Payment captured (dummy gateway)" if ok else "Declined (dummy gateway; card ending 0000 always declines)"}
 
+def ocr_lines(text):
+    """Line items: rows written as 'description | qty | rate | amount' or 'description qty 10 rate 50 amount 500'."""
+    rows = []
+    num = r"([\d,]+(?:\.\d+)?)"
+    for ln in text.splitlines():
+        m = re.match(r"^\s*(?:\d+[.)]\s*)?([^|]+?)\s*\|\s*" + num + r"\s*\|\s*" + num + r"\s*\|\s*" + num + r"\s*$", ln) or \
+            re.match(r"^\s*(?:\d+[.)]\s*)?(.+?)\s+qty[:\s]*" + num + r"\s+rate[:\s]*" + num + r"\s+(?:amount|amt)[:\s]*" + num + r"\s*$", ln, re.I)
+        if m and not re.match(r"\s*(description|item)\b", m.group(1), re.I):
+            q, r_, a = (float(x.replace(",", "")) for x in m.groups()[1:])
+            rows.append({"description": m.group(1).strip(), "qty": q, "rate": r_, "amount": a})
+    return rows
+
 def ocr_invoice(body):
     text = body.get("text", "")  # stands in for the text layer read from the PDF
     def f(p): m = re.search(p, text, re.I); return m.group(1).strip() if m else None
     return 200, {"invoice_no": f(r"invoice\s*(?:no|number|#)[:\s]*([\w\-/]+)"), "invoice_date": f(r"date[:\s]*([\d\-/]+)"),
                  "gstin": f(r"gstin[:\s]*(\w{15})"), "po_no": f(r"po\s*(?:no|number)?[:\s]*([\w\-/]+)"),
-                 "total": f(r"total[:\s]*(?:rs\.?|inr|₹)?\s*([\d,\.]+)"), "confidence": 0.93, "engine": "dummy-ocr"}
+                 "total": f(r"total[:\s]*(?:rs\.?|inr|₹)?\s*([\d,\.]+)"), "lines": ocr_lines(text), "confidence": 0.93, "engine": "dummy-ocr"}
 
 ERP_URL = os.environ.get("ERP_URL", "http://backend:8000")
 ERP_SITE = os.environ.get("ERP_SITE", "erp.local")
@@ -60,6 +72,9 @@ def write_back(capture, ocr, gst):
               "po_reference": ocr.get("po_no"), "invoice_total": float(tot.replace(",", "")) if tot else None,
               "extraction_confidence": (ocr.get("confidence") or 0) * 100, "gst_status": gst.get("status"),
               "gst_legal_name": gst.get("legal_name", ""), "capture_status": "Extracted - supplier to verify"}
+    lines = ocr.get("lines") or []
+    if lines:
+        fields["line_items"] = "\n".join("%s | qty %g | rate %g | amount %g" % (l["description"], l["qty"], l["rate"], l["amount"]) for l in lines)
     req = urllib.request.Request(ERP_URL + "/api/resource/Invoice%20Capture/" + urllib.parse.quote(capture), method="PUT",
                                  data=json.dumps({k: v for k, v in fields.items() if v is not None}).encode(),
                                  headers={"Content-Type": "application/json", "X-Frappe-Site-Name": ERP_SITE, "Host": ERP_SITE})
