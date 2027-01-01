@@ -1,4 +1,5 @@
-"""Dummy outside systems for the CSD PoC: bank, payment gateway, invoice reader (OCR), GST portal.
+"""Dummy outside systems for the CSD PoC: bank, payment gateway, invoice reader (OCR), GST portal,
+VAT portal, e-Jeevan Pramaan, specification reader and e-BG service.
 One small service, standard library only. Every call is logged and shown at /  (the log screen).
 Real systems replace this by changing the address ERPNext posts to. Dummy data only."""
 import json, re, sqlite3, time, uuid, os, html, threading, urllib.request, urllib.parse
@@ -90,13 +91,50 @@ def gst_lookup(gstin):
     if not r: return 404, {"gstin": gstin, "status": "Not found"}
     return 200, {"gstin": gstin, "legal_name": r[0], "status": r[1], "state": r[2]}
 
+# dummy VAT register, e-Jeevan Pramaan, specification reader and e-BG service (very simple, in memory plus the call log)
+VAT = {"Maharashtra": 13.5, "Karnataka": 14.5, "Delhi": 12.5}
+INDEX = {("groceries", "staples"): "IDX-GRO-001", ("groceries", "beverages"): "IDX-GRO-002", ("personal care", "soap"): "IDX-PCR-001"}
+EBG = {}
+
+def vat_rate(state):
+    r = VAT.get(state.strip().title())
+    return (200, {"state": state, "vat_rate_percent": r}) if r is not None else (404, {"state": state, "status": "Not found"})
+
+def vat_return(body):
+    return 200, {"receipt": "VATRET-" + uuid.uuid4().hex[:8].upper(), "state": body.get("state"), "period": body.get("period"), "status": "Received"}
+
+def jeevan_verify(pid):
+    ok = bool(re.match(r"^JP-[A-Z0-9-]{6,}$", pid.upper()))
+    return (200, {"id": pid, "status": "Valid", "valid_until": "2027-12-31"}) if ok else (404, {"id": pid, "status": "Not found"})
+
+def spec_read(body):
+    text = body.get("text", ""); out = {}
+    for line in text.splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1); out[k.strip().lower().replace(" ", "_")] = v.strip()
+    code = INDEX.get((out.get("category", "").lower(), out.get("sub_category", "").lower()))
+    out["index_code"] = code or "UNASSIGNED"
+    return 200, out
+
+def ebg_issue(body):
+    i = "EBG-" + uuid.uuid4().hex[:8].upper()
+    EBG[i] = {"id": i, "supplier": body.get("supplier"), "amount": body.get("amount"), "valid_to": body.get("valid_to"), "status": "Issued",
+              "history": [{"at": time.strftime("%Y-%m-%d %H:%M:%S"), "event": "Issued"}]}
+    return 200, EBG[i]
+
+def ebg_update(i, body):
+    e = EBG.get(i)
+    if not e: return 404, {"id": i, "status": "Not found"}
+    e["status"] = body.get("status", e["status"]); e["history"].append({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "event": body.get("status", "Updated"), "note": body.get("note", "")})
+    return 200, e
+
 def page():
     rows = con.execute("select at,system,method,path,status,request,response from log order by id desc limit 200").fetchall()
     tr = "".join("<tr>" + "".join("<td>%s</td>" % html.escape(str(c)) for c in r) + "</tr>" for r in rows)
     return ("<!doctype html><meta charset=utf-8><title>CSD PoC dummy external systems</title>"
             "<style>body{font:13px sans-serif;margin:16px}td,th{border:1px solid #ccc;padding:3px 6px;vertical-align:top;max-width:380px;word-break:break-all}</style>"
-            "<h2>Dummy external systems: bank, payment gateway, invoice reader, GST portal</h2>"
-            "<p>Calls received, newest first. Endpoints: POST /bank/payments, GET /bank/statement, POST /gateway/checkout, POST /ocr/invoice, GET /gst/gstin/&lt;GSTIN&gt;</p>"
+            "<h2>Dummy external systems: bank, payment gateway, invoice reader, GST, VAT, e-Jeevan Pramaan, specification reader, e-BG</h2>"
+            "<p>Calls received, newest first. Endpoints: GET /vat/rate/&lt;state&gt;, POST /vat/return, GET /jeevan/verify/&lt;id&gt;, POST /spec/read, POST /ebg/issue, GET /ebg/&lt;id&gt;, POST /ebg/&lt;id&gt;/update, POST /bank/payments, GET /bank/statement, POST /gateway/checkout, POST /ocr/invoice, GET /gst/gstin/&lt;GSTIN&gt;</p>"
             "<table><tr><th>Time<th>System<th>Method<th>Path<th>Status<th>Request<th>Response</tr>" + tr + "</table>").encode()
 
 class H(BaseHTTPRequestHandler):
@@ -117,6 +155,12 @@ class H(BaseHTTPRequestHandler):
         if p in ("/", "/log"): return self._send(200, page(), "text/html; charset=utf-8")
         if p == "/health": return self._send(200, {"ok": True})
         if p == "/bank/statement": code, r = bank_statement(); log("bank", "GET", p, "", code, r); return self._send(code, r)
+        m = re.match(r"/vat/rate/([\w %]+)$", p)
+        if m: code, r = vat_rate(urllib.parse.unquote(m.group(1))); log("vat", "GET", p, "", code, r); return self._send(code, r)
+        m = re.match(r"/jeevan/verify/([\w-]+)$", p)
+        if m: code, r = jeevan_verify(m.group(1)); log("e-jeevan", "GET", p, "", code, r); return self._send(code, r)
+        m = re.match(r"/ebg/(EBG-\w+)$", p)
+        if m: e = EBG.get(m.group(1)); code, r = (200, e) if e else (404, {"status": "Not found"}); log("e-bg", "GET", p, "", code, r); return self._send(code, r)
         m = re.match(r"/gst/gstin/(\w+)$", p)
         if m: code, r = gst_lookup(m.group(1)); log("gst", "GET", p, "", code, r); return self._send(code, r)
         self._send(404, {"error": "unknown path"})
@@ -128,7 +172,9 @@ class H(BaseHTTPRequestHandler):
             if name and gstin and name not in PREFILLED:  # the write-back saves the record again, so handle each record once
                 PREFILLED.add(name); threading.Timer(3, prefill_registration, (name, gstin)).start()
             return self._send(200, {"accepted": True})
-        table = {"/bank/payments": ("bank", bank_pay), "/gateway/checkout": ("gateway", gateway_checkout), "/ocr/invoice": ("ocr", ocr_invoice)}
+        m = re.match(r"/ebg/(EBG-\w+)/update$", p)
+        if m: code, r = ebg_update(m.group(1), body); log("e-bg", "POST", p, raw, code, r); return self._send(code, r)
+        table = {"/vat/return": ("vat", vat_return), "/spec/read": ("spec", spec_read), "/ebg/issue": ("e-bg", ebg_issue), "/bank/payments": ("bank", bank_pay), "/gateway/checkout": ("gateway", gateway_checkout), "/ocr/invoice": ("ocr", ocr_invoice)}
         if p in table:
             system, fn = table[p]
             # ERPNext webhooks may wrap the payload; accept both forms
