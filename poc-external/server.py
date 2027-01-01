@@ -67,6 +67,22 @@ def write_back(capture, ocr, gst):
     except Exception as e: code, out = 0, "write back failed: %s" % e
     log("erp-callback", "PUT", "/api/resource/Invoice Capture/" + capture, json.dumps(fields), code, {"result": out})
 
+def prefill_registration(name, gstin):
+    """Supplier registration pre-fill from the GST portal (PoC: same-server callback, no login)."""
+    code, g = gst_lookup(gstin or "")
+    fields = {"gstin_verified": 1 if g.get("status") == "Active" else 0}
+    if code == 200:
+        fields["company_name"] = g.get("legal_name")
+        fields["address"] = "Registered state: " + str(g.get("state"))
+        fields["pan"] = gstin[2:12]
+    req = urllib.request.Request(ERP_URL + "/api/resource/Supplier%20Registration/" + urllib.parse.quote(name), method="PUT",
+                                 data=json.dumps(fields).encode(),
+                                 headers={"Content-Type": "application/json", "X-Frappe-Site-Name": ERP_SITE, "Host": ERP_SITE})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r: st, out = r.status, "pre-filled " + name
+    except Exception as e: st, out = 0, "pre-fill failed: %s" % e
+    log("erp-callback", "PUT", "/api/resource/Supplier Registration/" + name, json.dumps(fields), st, {"result": out, "gst": g})
+
 def gst_lookup(gstin):
     r = GST.get(gstin.upper())
     if not r: return 404, {"gstin": gstin, "status": "Not found"}
@@ -104,6 +120,11 @@ class H(BaseHTTPRequestHandler):
         self._send(404, {"error": "unknown path"})
     def do_POST(self):
         p = self.path.split("?")[0]; raw, body = self._body()
+        if p == "/gst/prefill":
+            gstin = (body.get("gstin") or "").strip().upper(); name = body.get("name")
+            log("gst", "POST", p, raw, 200, {"gstin": gstin, "name": name})
+            if name and gstin: threading.Timer(3, prefill_registration, (name, gstin)).start()
+            return self._send(200, {"accepted": True})
         table = {"/bank/payments": ("bank", bank_pay), "/gateway/checkout": ("gateway", gateway_checkout), "/ocr/invoice": ("ocr", ocr_invoice)}
         if p in table:
             system, fn = table[p]
