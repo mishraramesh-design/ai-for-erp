@@ -174,7 +174,7 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, {"accepted": True})
         m = re.match(r"/ebg/(EBG-\w+)/update$", p)
         if m: code, r = ebg_update(m.group(1), body); log("e-bg", "POST", p, raw, code, r); return self._send(code, r)
-        table = {"/vat/return": ("vat", vat_return), "/spec/read": ("spec", spec_read), "/ebg/issue": ("e-bg", ebg_issue), "/bank/payments": ("bank", bank_pay), "/gateway/checkout": ("gateway", gateway_checkout), "/ocr/invoice": ("ocr", ocr_invoice)}
+        table = {"/vat/return": ("vat", vat_return), "/spec/read": ("spec", spec_read), "/jeevan/verify": ("e-jeevan", lambda b: jeevan_verify(str(b.get("life_certificate_id") or b.get("id") or ""))), "/ebg/issue": ("e-bg", ebg_issue), "/bank/payments": ("bank", bank_pay), "/gateway/checkout": ("gateway", gateway_checkout), "/ocr/invoice": ("ocr", ocr_invoice)}
         if p in table:
             system, fn = table[p]
             # ERPNext webhooks may wrap the payload; accept both forms
