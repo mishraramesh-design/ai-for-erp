@@ -1,0 +1,41 @@
+# Dummy outside systems for the CSD PoC, next to the pilot stack (deploy/pilot.compose.yml).
+# Start:  docker compose -p poc-services -f poc-services.compose.yml up -d --build
+# Needs the pilot stack running first (it creates the network ai-for-erp_default).
+#
+#   Mail catcher (all outgoing mail lands here)   http://<server-ip>:18025
+#   Dummy bank, gateway, invoice reader, GST portal, with a log screen   http://<server-ip>:18090
+#
+# ERPNext reaches them on the internal network:  http://poc-external:8090   and   mailpit:1025 (SMTP)
+# Dummy data only. A real bank, gateway or portal replaces these by changing the address ERPNext posts to.
+name: poc-services
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mailpit
+    ports:
+      - "18025:8025"
+    volumes:
+      - mailpit-data:/data
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    restart: unless-stopped
+    networks: [erp]
+  poc-external:
+    build:
+      context: https://github.com/mishraramesh-design/ai-for-erp.git#main:poc-external
+    container_name: poc-external
+    ports:
+      - "18090:8090"
+    volumes:
+      - poc-external-data:/data
+    environment:
+      BANK_SINGLE_PAYMENT_LIMIT: "5000000"
+    restart: unless-stopped
+    networks: [erp]
+volumes:
+  mailpit-data:
+  poc-external-data:
+networks:
+  erp:
+    external: true
+    name: ai-for-erp_default
