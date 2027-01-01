@@ -1,0 +1,94 @@
+"""Dummy outside systems for the CSD PoC: bank, payment gateway, invoice reader (OCR), GST portal.
+One small service, standard library only. Every call is logged and shown at /  (the log screen).
+Real systems replace this by changing the address ERPNext posts to. Dummy data only."""
+import json, re, sqlite3, time, uuid, os, html
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+DB = os.environ.get("POC_DB", "/data/poc_external.db")
+os.makedirs(os.path.dirname(DB), exist_ok=True)
+con = sqlite3.connect(DB, check_same_thread=False)
+con.execute("create table if not exists log(id integer primary key, at text, system text, method text, path text, request text, status int, response text)")
+con.execute("create table if not exists payments(ref text primary key, at text, beneficiary text, account text, amount real, status text, utr text, note text)")
+con.commit()
+MAX_SINGLE = float(os.environ.get("BANK_SINGLE_PAYMENT_LIMIT", "5000000"))
+
+# dummy GST register: a few GSTINs, the rest are reported as not found
+GST = {"27AAAAA0000A1Z5": ("DEMO Supplier Alpha Pvt Ltd", "Active", "Maharashtra"),
+       "29BBBBB1111B1Z6": ("DEMO Supplier Beta Foods Ltd", "Active", "Karnataka"),
+       "07CCCCC2222C1Z7": ("DEMO Supplier Gamma Beverages Pvt Ltd", "Cancelled", "Delhi")}
+
+def log(system, method, path, req, status, resp):
+    con.execute("insert into log(at,system,method,path,request,status,response) values(?,?,?,?,?,?,?)",
+                (time.strftime("%Y-%m-%d %H:%M:%S"), system, method, path, req[:2000], status, json.dumps(resp)[:2000]))
+    con.commit()
+
+def bank_pay(body):
+    amt = float(body.get("amount", 0)); ref = body.get("reference") or str(uuid.uuid4())[:8]
+    if amt <= 0: return 400, {"status": "Rejected", "reason": "Amount must be positive"}
+    if not body.get("beneficiary_account"): return 400, {"status": "Rejected", "reason": "Beneficiary account missing"}
+    if amt > MAX_SINGLE: st, utr, note = "Rejected", None, "Above single payment limit"
+    else: st, utr, note = "Paid", "UTR" + uuid.uuid4().hex[:10].upper(), "Credited to beneficiary (dummy bank)"
+    con.execute("insert or replace into payments values(?,?,?,?,?,?,?,?)", (ref, time.strftime("%Y-%m-%d %H:%M:%S"),
+                body.get("beneficiary", ""), body.get("beneficiary_account", ""), amt, st, utr, note)); con.commit()
+    return 200, {"reference": ref, "status": st, "utr": utr, "message": note}
+
+def bank_statement():
+    rows = con.execute("select at,ref,beneficiary,amount,status,utr from payments where status='Paid' order by at").fetchall()
+    return 200, {"statement": [{"date": r[0][:10], "reference": r[1], "description": "NEFT to " + r[2], "debit": r[3], "credit": 0, "utr": r[5]} for r in rows]}
+
+def gateway_checkout(body):
+    amt = float(body.get("amount", 0)); ok = amt > 0 and not str(body.get("card_last4", "")).endswith("0000")
+    return 200, {"order_id": "GW" + uuid.uuid4().hex[:8].upper(), "status": "Paid" if ok else "Failed",
+                 "gateway_reference": "PAY" + uuid.uuid4().hex[:10].upper() if ok else None,
+                 "message": "Payment captured (dummy gateway)" if ok else "Declined (dummy gateway; card ending 0000 always declines)"}
+
+def ocr_invoice(body):
+    text = body.get("text", "")  # stands in for the text layer read from the PDF
+    def f(p): m = re.search(p, text, re.I); return m.group(1).strip() if m else None
+    return 200, {"invoice_no": f(r"invoice\s*(?:no|number|#)[:\s]*([\w\-/]+)"), "invoice_date": f(r"date[:\s]*([\d\-/]+)"),
+                 "gstin": f(r"gstin[:\s]*(\w{15})"), "po_no": f(r"po\s*(?:no|number)?[:\s]*([\w\-/]+)"),
+                 "total": f(r"total[:\s]*(?:rs\.?|inr|₹)?\s*([\d,\.]+)"), "confidence": 0.93, "engine": "dummy-ocr"}
+
+def gst_lookup(gstin):
+    r = GST.get(gstin.upper())
+    if not r: return 404, {"gstin": gstin, "status": "Not found"}
+    return 200, {"gstin": gstin, "legal_name": r[0], "status": r[1], "state": r[2]}
+
+def page():
+    rows = con.execute("select at,system,method,path,status,request,response from log order by id desc limit 200").fetchall()
+    tr = "".join("<tr>" + "".join("<td>%s</td>" % html.escape(str(c)) for c in r) + "</tr>" for r in rows)
+    return ("<!doctype html><meta charset=utf-8><title>CSD PoC dummy external systems</title>"
+            "<style>body{font:13px sans-serif;margin:16px}td,th{border:1px solid #ccc;padding:3px 6px;vertical-align:top;max-width:380px;word-break:break-all}</style>"
+            "<h2>Dummy external systems: bank, payment gateway, invoice reader, GST portal</h2>"
+            "<p>Calls received, newest first. Endpoints: POST /bank/payments, GET /bank/statement, POST /gateway/checkout, POST /ocr/invoice, GET /gst/gstin/&lt;GSTIN&gt;</p>"
+            "<table><tr><th>Time<th>System<th>Method<th>Path<th>Status<th>Request<th>Response</tr>" + tr + "</table>").encode()
+
+class H(BaseHTTPRequestHandler):
+    def _send(self, code, obj, ctype="application/json"):
+        b = obj if isinstance(obj, bytes) else json.dumps(obj).encode()
+        self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+    def _body(self):
+        n = int(self.headers.get("Content-Length") or 0); raw = self.rfile.read(n).decode() if n else ""
+        try: return raw, json.loads(raw) if raw else {}
+        except Exception: return raw, {}
+    def do_GET(self):
+        p = self.path.split("?")[0]
+        if p in ("/", "/log"): return self._send(200, page(), "text/html; charset=utf-8")
+        if p == "/health": return self._send(200, {"ok": True})
+        if p == "/bank/statement": code, r = bank_statement(); log("bank", "GET", p, "", code, r); return self._send(code, r)
+        m = re.match(r"/gst/gstin/(\w+)$", p)
+        if m: code, r = gst_lookup(m.group(1)); log("gst", "GET", p, "", code, r); return self._send(code, r)
+        self._send(404, {"error": "unknown path"})
+    def do_POST(self):
+        p = self.path.split("?")[0]; raw, body = self._body()
+        table = {"/bank/payments": ("bank", bank_pay), "/gateway/checkout": ("gateway", gateway_checkout), "/ocr/invoice": ("ocr", ocr_invoice)}
+        if p in table:
+            system, fn = table[p]
+            # ERPNext webhooks may wrap the payload; accept both forms
+            code, r = fn(body.get("data", body) if isinstance(body.get("data", None), dict) else body)
+            log(system, "POST", p, raw, code, r); return self._send(code, r)
+        self._send(404, {"error": "unknown path"})
+    def log_message(self, *a): pass
+
+if __name__ == "__main__":
+    ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8090"))), H).serve_forever()
