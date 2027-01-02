@@ -8,6 +8,7 @@
   meaning: The case is written but not yet sent. Only the HR Reviewer can edit it.
   status: draft
   source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+  initial: true
 - type: state
   doctype: Case
   state: Submitted
@@ -336,6 +337,7 @@
   help: What the case is about, in a few words. Required.
   status: draft
   source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+  required: true
 - type: field
   doctype: Case
   fieldname: description
@@ -364,6 +366,7 @@
   help: The user who raised the case. Required.
   status: draft
   source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+  required: true
 - type: field
   doctype: Case
   fieldname: current_owner

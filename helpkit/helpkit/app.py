@@ -37,7 +37,7 @@ def _log_miss(text, ctx, res):
 def _ctx(d):
     d = d or {}
     return {"doctype": d.get("doctype"), "state": d.get("state"), "field": d.get("field"),
-            "roles": [str(r) for r in (d.get("roles") or [])][:40], "message": (d.get("message") or "")[:400]}
+            "roles": [str(r) for r in (d.get("roles") or [])][:40], "message": (d.get("message") or "")[:400], "is_new": bool(d.get("is_new"))}
 
 
 @app.get("/health")
@@ -68,6 +68,8 @@ async def sense(req: Request):
     """Proactive hint for the current screen: what state it is in and what the user can do next."""
     ctx = _ctx((await req.json()).get("context"))
     dt, st = ctx.get("doctype"), ctx.get("state")
+    if dt and not st:
+        st = next((n["state"] for n in onto.of("state", dt) if n.get("initial")), "")
     hint = None
     if dt and st:
         acts = onto.next_actions(dt, st, ctx.get("roles"))

@@ -12,7 +12,7 @@
       var r = frappe.get_route();
       if (r && r[0] === "Form") {
         c.doctype = r[1];
-        if (window.cur_frm && cur_frm.doc) c.state = cur_frm.doc.workflow_state || cur_frm.doc.status || "";
+        if (window.cur_frm && cur_frm.doc) { c.state = cur_frm.doc.workflow_state || ""; c.is_new = !!cur_frm.is_new(); }
       } else if (r && r[0] === "List") c.doctype = r[1];
     } catch (e) {}
     return c;
@@ -55,7 +55,7 @@
     post("sense", { context: ctx() }).then(function (s) {
       var w = el("div");
       if (s.error) { w.appendChild(el("div", "hk-say", "You just got a message. " + s.error.say)); (s.error.steps || []).forEach(function (t) { w.appendChild(el("div", "hk-say", "→ " + t)); }); }
-      else if (s.hint) w.appendChild(el("div", "hk-say", "This case is " + s.hint.state + ". You can: " + s.hint.next.map(function (n) { return n.label; }).join(", ") + "."));
+      else if (s.hint) w.appendChild(el("div", "hk-say", "This record is " + s.hint.state + ". You can: " + s.hint.next.map(function (n) { return n.label; }).join(", ") + ". Ask me \"what do I do here?\" for the steps."));
       else w.appendChild(el("div", "hk-say", "Ask me anything about this screen."));
       bubble("bot", w);
     }).catch(function () {});

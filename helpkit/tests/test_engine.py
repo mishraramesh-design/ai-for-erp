@@ -95,3 +95,18 @@ def test_no_external_urls_in_shipped_files():
                         if not allowed.match(u) and "{" not in u:
                             bad.append((f, u))
     assert bad == []
+
+
+@pytest.mark.parametrize("q", ["what am i supposed to do on this form", "now what", "is form mein mujhe kya karna hai", "what next"])
+def test_what_do_i_do_here(q):
+    r = eng.ask(q, {"doctype": "Case", "is_new": True, "roles": ["HR Reviewer"]})
+    assert r["id"] == "GUIDE"
+    assert "Title" in r["steps"][0] and "Reporter" in r["steps"][0]
+    assert any("Submit the case" in t for t in r["steps"])
+
+
+def test_guide_other_role_and_later_state():
+    r = eng.ask("what should i do", {"doctype": "Case", "state": "Escalated", "roles": ["HR Reviewer"]})
+    assert "Department Head" in r["steps"][-1]
+    r = eng.ask("what should i do", {"doctype": "Case", "state": "Closed", "roles": ["HR Reviewer"]})
+    assert "Nothing more" in r["steps"][-1]
