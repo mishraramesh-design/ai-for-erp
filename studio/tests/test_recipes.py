@@ -395,3 +395,29 @@ def test_seed_may_use_a_field_added_earlier_in_the_same_change_set():
            {"op": "seed_records", "doctype": "Supplier", "key_field": "name", "update_existing": True,
             "records": [{"name": "Acme", "custom_risk": "High"}]}]
     assert "seed_field" not in codes(ops)
+
+
+def test_context_includes_doctypes_linked_from_named_doctype():
+    """A requirement that names Purchase Order must also show the fields of the Supplier it links to, even when Supplier is not named."""
+    from studio.agent import build_context
+    ctx = build_context("limit the value of every Purchase Order", {}, Snapshot(FakeErp(), ttl=0))
+    fields = ctx.split("DOCTYPE FIELDS")[1].split("CUSTOM DOCTYPES")[0]
+    assert "Purchase Order" in fields and "Supplier" in fields and "supplier_name" in fields
+
+
+def test_api_event_builds_an_api_server_script_and_needs_a_person():
+    from studio.compiler import server_script_payload
+    from studio.spec import OpAdapter, risk_of
+    op = OpAdapter.validate_python({"op": "add_server_validation", "doctype": "Fund Requisition", "event": "api", "name": "Fund Requisition Balance",
+                                    "script": "frappe.response['message'] = 1"})
+    p = server_script_payload(op)
+    assert p["script_type"] == "API" and p["api_method"] == "fund_requisition_balance" and p["allow_guest"] == 0
+    assert risk_of([op]) == "high"
+
+
+def test_web_form_field_description_reaches_the_web_form():
+    from studio.compiler import web_form_payload
+    from studio.spec import OpAdapter
+    op = OpAdapter.validate_python({"op": "create_web_form", "title": "Notes Form", "route": "notes-form", "doctype": "Supplier",
+                                    "fields": [{"fieldname": "supplier_name", "fieldtype": "Data", "description": "Example: Alpha Potter Pvt Ltd"}]})
+    assert web_form_payload(op)["web_form_fields"][0]["description"] == "Example: Alpha Potter Pvt Ltd"
