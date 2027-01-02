@@ -421,3 +421,12 @@ def test_web_form_field_description_reaches_the_web_form():
     op = OpAdapter.validate_python({"op": "create_web_form", "title": "Notes Form", "route": "notes-form", "doctype": "Supplier",
                                     "fields": [{"fieldname": "supplier_name", "fieldtype": "Data", "description": "Example: Alpha Potter Pvt Ltd"}]})
     assert web_form_payload(op)["web_form_fields"][0]["description"] == "Example: Alpha Potter Pvt Ltd"
+
+
+def test_restorable_strips_child_row_identity():
+    from studio.applier import restorable
+    before = {"title": "Form", "web_form_fields": [{"name": "abc", "parent": "Form", "idx": 1, "fieldname": "gstin", "label": "GSTIN"}]}
+    out = restorable(before)
+    assert out["title"] == "Form"
+    assert out["web_form_fields"] == [{"idx": 1, "fieldname": "gstin", "label": "GSTIN"}]
+    assert restorable({}) == {}

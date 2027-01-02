@@ -15,6 +15,21 @@ PM = "frappe.core.page.permission_manager.permission_manager"
 RIGHTS = ("read", "write", "create", "delete", "submit", "cancel", "amend", "report", "export", "print", "email", "share")
 
 
+_ROW_KEYS = ("name", "creation", "modified", "owner", "modified_by", "parent", "parentfield", "parenttype", "docstatus")
+
+
+def restorable(before: dict) -> dict:
+    """Saved values can hold child tables (web form fields, workflow states). Their rows carry the names of rows the change
+    deleted, so ERPNext dropped them on undo and the table came back empty. Strip the row identity; the rows are re-created."""
+    out = {}
+    for k, v in (before or {}).items():
+        if isinstance(v, list) and v and all(isinstance(r, dict) for r in v):
+            out[k] = [{a: b for a, b in r.items() if a not in _ROW_KEYS} for r in v]
+        else:
+            out[k] = v
+    return out
+
+
 class Applier:
     def __init__(self, erp, snap):
         self.erp = erp
@@ -254,7 +269,7 @@ class Applier:
                     dt, field, before = s["single"]
                     self.erp.set_value(dt, dt, field, before if before is not None else "")
                 for dt, name, before in reversed(s.get("updated") or []):
-                    self.erp.update(dt, name, before)
+                    self.erp.update(dt, name, restorable(before))
                 for dt, name in reversed(s.get("submitted") or []):
                     try:
                         self.erp.call_method("frappe.client.cancel", {"doctype": dt, "name": name})
