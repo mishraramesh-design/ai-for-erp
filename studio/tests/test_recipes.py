@@ -395,3 +395,11 @@ def test_seed_may_use_a_field_added_earlier_in_the_same_change_set():
            {"op": "seed_records", "doctype": "Supplier", "key_field": "name", "update_existing": True,
             "records": [{"name": "Acme", "custom_risk": "High"}]}]
     assert "seed_field" not in codes(ops)
+
+
+def test_context_includes_doctypes_linked_from_named_doctype():
+    """A requirement that names Purchase Order must also show the fields of the Supplier it links to, even when Supplier is not named."""
+    from studio.agent import build_context
+    ctx = build_context("limit the value of every Purchase Order", {}, Snapshot(FakeErp(), ttl=0))
+    fields = ctx.split("DOCTYPE FIELDS")[1].split("CUSTOM DOCTYPES")[0]
+    assert "Purchase Order" in fields and "Supplier" in fields and "supplier_name" in fields

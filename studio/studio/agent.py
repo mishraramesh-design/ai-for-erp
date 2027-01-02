@@ -92,6 +92,16 @@ def build_context(message: str, ctx: dict, snap, extra_doctypes: Optional[list] 
     for n in extra_doctypes or []:
         if n in names and n not in want and len(want) < max_want + 1:
             want.append(n)
+    # One hop along Link fields: a requirement that names Fund Allocation also needs the fields of the Fiscal Year it links to,
+    # even when the text says "financial year". Without this the model reports "fields not provided" and builds only part of the rule.
+    linked: list = []
+    for n in list(want[:4]):
+        m = snap.meta(n) or {}
+        for f in m.get("fields", []):
+            tgt = f.get("options")
+            if f.get("fieldtype") == "Link" and tgt and tgt in names and tgt not in want and tgt not in linked and len(linked) < 4:
+                linked.append(tgt)
+    want.extend(linked)
     parts = ["DOCTYPE FIELDS (fieldname:type→link target):"] + [_fields_line(snap, n) for n in want]
     facts = []
     for n in want:
