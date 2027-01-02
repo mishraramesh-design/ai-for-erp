@@ -1,0 +1,22 @@
+# Add these two services to the dev stack (docker-compose.yml, project ai-for-erp). No internet needed at run time.
+services:
+  helpkit:
+    image: mishramesh/ai-for-erp:helpkit-latest
+    environment:
+      HELPKIT_SLM_URL: ""        # leave empty: no model. Later: http://<vm>:8080 for a local model server.
+    volumes:
+      - helpkit-data:/data
+    restart: unless-stopped
+
+  helpkit-proxy:
+    image: mishramesh/ai-for-erp:helpkit-proxy-latest
+    environment:
+      UPSTREAM: "frontend:8080"
+      HELPKIT: "helpkit:8200"
+    ports:
+      - "18180:8080"
+    depends_on: [helpkit, frontend]
+    restart: unless-stopped
+
+volumes:
+  helpkit-data:

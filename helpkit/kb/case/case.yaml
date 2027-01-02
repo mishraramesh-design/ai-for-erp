@@ -1,0 +1,102 @@
+# SAMPLE knowledge for Case Management. Everything here is a DRAFT written from the general lifecycle.
+# It is replaced by facts read from the real Case doctype (fields, workflow, messages) before any demo.
+- {type: screen, doctype: Case, label: Case, source: SAMPLE}
+
+- {type: state, doctype: Case, state: Open, meaning: "The case is logged and nobody is working on it yet.", source: SAMPLE}
+- {type: state, doctype: Case, state: Assigned, meaning: "A handler has been named. Work has not started.", source: SAMPLE}
+- {type: state, doctype: Case, state: In Progress, meaning: "The handler is working on the case.", source: SAMPLE}
+- {type: state, doctype: Case, state: Escalated, meaning: "The case went to a senior person because it could not be settled at the first level.", source: SAMPLE}
+- {type: state, doctype: Case, state: Resolved, meaning: "The handler says the problem is solved. The person who logged it still has to agree.", source: SAMPLE}
+- {type: state, doctype: Case, state: Closed, meaning: "Finished. A closed case can be reopened, not edited.", source: SAMPLE}
+
+- {type: action, doctype: Case, label: Assign the case, from: Open, to: Assigned, roles: [Depot Manager],
+   help: "Pick a handler in the Assigned To field, then press Assign.", steps: ["Open the case", "Fill Assigned To", "Press Assign"],
+   rules: [R-ASSIGN], phrases: [assign case, give it to someone, who will handle this, hand over the case], source: SAMPLE}
+- {type: action, doctype: Case, label: Start work, from: Assigned, to: In Progress, roles: [Depot User, Depot Manager],
+   help: "Press Start Work when you begin on the case.", steps: ["Open the case", "Press Start Work"], phrases: [start work, begin the case, i am working on it], source: SAMPLE}
+- {type: action, doctype: Case, label: Escalate, from: In Progress, to: Escalated, roles: [Depot User, Depot Manager],
+   help: "Use Escalate when you cannot settle the case yourself. Write the reason first.", steps: ["Fill Escalation Reason", "Press Escalate"],
+   rules: [R-ESCALATE], phrases: [escalate the case, send to senior, i cannot solve this], source: SAMPLE}
+- {type: action, doctype: Case, label: Resolve, from: In Progress, to: Resolved, roles: [Depot User, Depot Manager],
+   help: "Write what you did in Resolution Notes, then press Resolve.", steps: ["Fill Resolution Notes", "Press Resolve"],
+   rules: [R-RESOLVE], phrases: [resolve the case, mark as solved, finish the case], source: SAMPLE}
+- {type: action, doctype: Case, label: Close the case, from: Resolved, to: Closed, roles: [Depot Manager],
+   help: "Close the case after the person who logged it agrees it is solved.", steps: ["Check the resolution", "Press Close"],
+   phrases: [close case, finish the case, shut the case], source: SAMPLE}
+- {type: action, doctype: Case, label: Reopen, from: Closed, to: Open, roles: [Depot Manager],
+   help: "Reopen a closed case if the problem came back. It goes back to Open.", steps: ["Open the closed case", "Press Reopen"],
+   phrases: [reopen the case, problem came back, open again], source: SAMPLE}
+
+- id: R-ASSIGN
+  type: rule
+  doctype: Case
+  title: A case needs a handler before it can be assigned
+  text: "Assigned To must be filled before you assign. A case without a handler stays Open."
+  example: "Case C-0042 is Open. Assigned To is empty, so Assign is refused. Choose the handler, then Assign works."
+  fields: [assigned_to]
+  phrases: [assign refused, assigned to empty, cannot assign, who do i choose]
+  source: SAMPLE
+- id: R-ESCALATE
+  type: rule
+  doctype: Case
+  title: Escalation needs a reason
+  text: "Escalation Reason must be written. The senior person reads it first."
+  example: "Case C-0042 waits for a part. Write 'Part not in stock at depot' in Escalation Reason, then Escalate."
+  fields: [escalation_reason]
+  phrases: [escalate refused, escalation reason, why reason needed]
+  source: SAMPLE
+- id: R-RESOLVE
+  type: rule
+  doctype: Case
+  title: Resolution Notes are mandatory to resolve
+  text: "Resolution Notes must say what was done. Empty notes block Resolve."
+  example: "Write 'Replaced the label printer roll' in Resolution Notes, then Resolve."
+  fields: [resolution_notes]
+  phrases: [resolve refused, resolution notes empty, cannot resolve]
+  source: SAMPLE
+
+- id: E-NOASSIGN
+  type: error
+  doctype: Case
+  pattern: "assigned to.*(mandatory|required)|please (set|select) assigned"
+  cause: "You pressed Assign but Assigned To is empty."
+  fix: "Choose a handler in Assigned To, then press Assign again."
+  rule: R-ASSIGN
+  fields: [assigned_to]
+  phrases: [assign gives error, assigned to mandatory, assign not working]
+  source: SAMPLE
+- id: E-NORESOLUTION
+  type: error
+  doctype: Case
+  pattern: "resolution notes.*(mandatory|required)"
+  cause: "You pressed Resolve without Resolution Notes."
+  fix: "Write what you did in Resolution Notes, then press Resolve again."
+  rule: R-RESOLVE
+  fields: [resolution_notes]
+  phrases: [resolve gives error, resolution notes mandatory, resolve not working]
+  source: SAMPLE
+- id: E-PERM
+  type: error
+  doctype: "*"
+  pattern: "not permitted|insufficient permission|no permission"
+  cause: "Your role does not allow this action on this screen."
+  fix: "Ask your Depot Manager to do it, or to give you the role."
+  phrases: [not permitted, no permission, access denied, i cannot do this]
+  source: SAMPLE
+
+- id: T-NEWCASE
+  type: task
+  doctype: Case
+  title: Log a new case
+  summary: "Open Case, press New, fill Subject and Description, Save."
+  steps: ["Open the Case list", "Press New", "Fill Subject and Description", "Press Save"]
+  roles: [Depot User, Depot Manager]
+  phrases: [log a new case, create complaint, new ticket, register a problem, naya case banao]
+  source: SAMPLE
+- id: T-FOLLOW
+  type: faq
+  doctype: Case
+  title: Where is my case now?
+  answer: "Open the case and read the status at the top. Each status is explained if you ask about it by name."
+  phrases: [where is my case, case status, what is happening with my case, status of my ticket]
+  source: SAMPLE

@@ -1,0 +1,89 @@
+# Words the matcher should ignore, and plain-English / Hinglish words mapped to the words the KB uses.
+stopwords: [a, an, the, is, are, am, was, be, to, of, in, on, at, for, and, or, it, this, that, my, me, i, we, you, please, pls, plz,
+            can, could, do, does, did, how, what, where, when, which, want, need, help, tell, show, about, with, if, so, then, ho, hai, hain, kare, karo, karun, karein, sakta, sakte, ka, ki, ke, ko, se, me, mein, kya, kaise, karna, karu, kar, hu, hoon, ye, yeh, wo]
+map:
+  dena: give
+  kisi: someone
+  doosre: someone
+  kyu: why
+  kyun: why
+  kaise: how
+  nahi: not
+  nhi: not
+  nahin: not
+  band: close
+  khatam: close
+  bhejo: send
+  bhejna: send
+  bhej: send
+  jama: submit
+  mangna: request
+  manjuri: approve
+  manzoori: approve
+  manjoor: approve
+  rok: stop
+  ruk: stuck
+  atak: stuck
+  atka: stuck
+  shuru: open
+  naya: new
+  nayi: new
+  banao: create
+  banana: create
+  dikh: show
+  dikha: show
+  save: save
+  submit: submit
+  submt: submit
+  sumbit: submit
+  assign: assign
+  asign: assign
+  allocate: assign
+  handover: assign
+  escalate: escalate
+  escelate: escalate
+  resolve: resolve
+  resolved: resolve
+  solve: resolve
+  solved: resolve
+  fix: resolve
+  fixed: resolve
+  complaint: case
+  ticket: case
+  issue: case
+  problem: case
+  query: case
+  reject: reject
+  decline: reject
+  deny: reject
+  denied: reject
+  permission: role
+  access: role
+  authorize: approve
+  authorise: approve
+  okay: approve
+  sanction: approve
+  status: state
+  stage: state
+  workflow: state
+  reopen: reopen
+  reopened: reopen
+  cancel: cancel
+  cancle: cancel
+abbrev:
+  pls: please
+  plz: please
+  u: you
+  ur: your
+  abt: about
+  wrk: work
+  wat: what
+  wht: what
+  hw: how
+  cant: cannot
+  dont: do not
+  wont: will not
+  cnt: cannot
+  dnt: do not
+  rm: manager
+  dm: depot manager
