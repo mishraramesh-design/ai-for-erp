@@ -1,0 +1,160 @@
+# Clean demo copy of the CSD PoC for the oral: ERPNext + dummy outside systems, NO Studio, developer mode off.
+# Separate project (csd-demo), own database, own dummy services with their own call log.
+#   ERPNext demo   http://<server-ip>:18280
+#   Dummy systems call log  http://<server-ip>:18290/log       Mail catcher  http://<server-ip>:18225
+# Passwords come from a file named .env next to this file (created by the owner, never stored in GitHub):
+#   ERP_ADMIN_PASSWORD   only for the empty site that is created first; the restore brings the real logins
+#   DB_ROOT_PASSWORD     any strong string for the demo database
+name: csd-demo
+
+x-secrets: &secrets
+  ERP_ADMIN_PASSWORD: ${ERP_ADMIN_PASSWORD:?set in .env}
+  DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
+  SITE_NAME: "erp.local"
+
+x-erp: &erp
+  image: mishramesh/ai-for-erp:erp-latest
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+  restart: unless-stopped
+  depends_on:
+    configurator:
+      condition: service_completed_successfully
+
+services:
+  db:
+    image: mariadb:10.6
+    command: >
+      --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+      --skip-character-set-client-handshake --skip-innodb-read-only-compressed
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
+    healthcheck:
+      test: mysqladmin ping -h localhost --password=$$MYSQL_ROOT_PASSWORD
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - db-data:/var/lib/mysql
+    restart: unless-stopped
+
+  redis-cache:
+    image: redis:6.2-alpine
+    restart: unless-stopped
+
+  redis-queue:
+    image: redis:6.2-alpine
+    volumes:
+      - redis-queue-data:/data
+    restart: unless-stopped
+
+  configurator:
+    <<: *erp
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        printf '%s\n' frappe erpnext hrms india_compliance studio_bridge csd_customizations > sites/apps.txt
+        bench set-config -g db_host db
+        bench set-config -gp db_port 3306
+        bench set-config -g redis_cache "redis://redis-cache:6379"
+        bench set-config -g redis_queue "redis://redis-queue:6379"
+        bench set-config -g redis_socketio "redis://redis-queue:6379"
+        bench set-config -gp socketio_port 9000
+
+  create-site:
+    <<: *erp
+    restart: "no"
+    environment: *secrets
+    depends_on:
+      configurator: {condition: service_completed_successfully}
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        wait-for-it -t 180 db:3306
+        wait-for-it -t 180 redis-cache:6379
+        wait-for-it -t 180 redis-queue:6379
+        if [ ! -d "sites/$$SITE_NAME" ]; then
+          bench new-site "$$SITE_NAME" --mariadb-user-host-login-scope='%' \
+            --admin-password "$$ERP_ADMIN_PASSWORD" --db-root-password "$$DB_ROOT_PASSWORD" \
+            --install-app erpnext --install-app hrms --install-app india_compliance --install-app studio_bridge --install-app csd_customizations --set-default
+        fi
+        bench --site "$$SITE_NAME" set-config developer_mode 0
+        bench set-config -g server_script_enabled true
+
+  backend:
+    <<: *erp
+    environment: *secrets
+    depends_on:
+      create-site: {condition: service_completed_successfully}
+
+  websocket:
+    <<: *erp
+    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+    depends_on:
+      create-site: {condition: service_completed_successfully}
+
+  queue:
+    <<: *erp
+    command: ["bench", "worker", "--queue", "short,default,long"]
+    depends_on:
+      create-site: {condition: service_completed_successfully}
+
+  scheduler:
+    <<: *erp
+    command: ["bench", "schedule"]
+    depends_on:
+      create-site: {condition: service_completed_successfully}
+
+  frontend:
+    <<: *erp
+    command: ["nginx-entrypoint.sh"]
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      FRAPPE_SITE_NAME_HEADER: erp.local
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: "300"
+      CLIENT_MAX_BODY_SIZE: 50m
+    ports:
+      - "18280:8080"
+    depends_on:
+      backend: {condition: service_started}
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: csd-demo-mailpit
+    hostname: mailpit
+    ports:
+      - "18225:8025"
+    volumes:
+      - mailpit-data:/data
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    restart: unless-stopped
+
+  poc-external:
+    build:
+      context: https://github.com/mishraramesh-design/ai-for-erp.git#main:poc-external
+    container_name: csd-demo-poc-external
+    hostname: poc-external
+    ports:
+      - "18290:8090"
+    volumes:
+      - poc-external-data:/data
+    environment:
+      BANK_SINGLE_PAYMENT_LIMIT: "5000000"
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  redis-queue-data:
+  sites:
+  logs:
+  mailpit-data:
+  poc-external-data:
