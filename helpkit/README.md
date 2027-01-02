@@ -22,5 +22,5 @@ the same matcher runs. Answer text never comes from the model. If the server is 
 Test: `python -m pytest` (covers off, on and failing).
 
 ## Status
-The Case knowledge in `kb/case/` is SAMPLE text (status draft) until replaced from the real Case screen.
+The Case knowledge in `kb/case/` was read from the real Case screen, workflow (Case Approval) and scripts on the dev site on 2027-01-02. Help text is status draft until the BA reviews it.
 Extend `tests/phrases.yaml` with real messy phrases; CI must keep at least 75 percent first-answer accuracy.

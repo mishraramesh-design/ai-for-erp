@@ -1,22 +1,21 @@
-# Messy phrases a real user might type, and the entry each must reach. BA/user corrects and extends this file.
-# expect: entry id that must be the top answer (band answer) or appear in the options (band maybe).
-- {q: "how to asign case", expect: "A:Case.Open>Assigned"}
-- {q: "assign kaise kare", expect: "A:Case.Open>Assigned"}
-- {q: "case kisi ko dena hai", expect: "A:Case.Open>Assigned"}
-- {q: "resolev not wrking", expect: "E-NORESOLUTION"}
-- {q: "how to resolve case", expect: "A:Case.In Progress>Resolved"}
+# Messy phrases and the entry each must reach (first answer, or within the options).
+- {q: "how to submit case", expect: "A:Case.Draft>Submitted"}
+- {q: "sumbit kaise kare", expect: "A:Case.Draft>Submitted"}
+- {q: "case lena hai kaise", expect: "A:Case.Submitted>Under Review"}
+- {q: "escelate kaise kare", expect: "A:Case.Under Review>Escalated"}
+- {q: "i want to send case to department head", expect: "A:Case.Under Review>Escalated"}
+- {q: "how to resolev escalated case", expect: "A:Case.Escalated>Resolved"}
 - {q: "kaise case band karu", expect: "A:Case.Resolved>Closed"}
-- {q: "escelate kaise kare", expect: "A:Case.In Progress>Escalated"}
-- {q: "i cant solve this send to senior", expect: "A:Case.In Progress>Escalated"}
-- {q: "what is asigned", expect: "S:Case.Assigned"}
 - {q: "wat is escalated", expect: "S:Case.Escalated"}
-- {q: "reopen kaise hota hai", expect: "A:Case.Closed>Open"}
-- {q: "problem came back after close", expect: "A:Case.Closed>Open"}
-- {q: "naya ticket banao", expect: "T-NEWCASE"}
+- {q: "what is under review", expect: "S:Case.Under Review"}
+- {q: "naya case banao", expect: "T-NEWCASE"}
 - {q: "how to log new complaint", expect: "T-NEWCASE"}
 - {q: "where is my case", expect: "T-FOLLOW"}
 - {q: "status of my ticket", expect: "T-FOLLOW"}
 - {q: "no permission", expect: "E-PERM"}
 - {q: "why not permited", expect: "E-PERM"}
-- {q: "start work kaise", expect: "A:Case.Assigned>In Progress"}
-- {q: "assign gives error", expect: "E-NOASSIGN"}
+- {q: "urc kya hai", expect: "F:Case.custom_related_urc"}
+- {q: "why depot required", expect: "R-WAIVER"}
+- {q: "who can create case", expect: "R-ROLE"}
+- {q: "cannot save waiver amount", expect: "E-WAIVERTYPE"}
+- {q: "case history kisne kiya", expect: "R-MOVE"}

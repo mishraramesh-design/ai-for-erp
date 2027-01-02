@@ -140,8 +140,12 @@ class Engine:
     _WHY = re.compile(r"\b(why|kyu|kyun|kyon|error|refus\w*|not working|not allowed|cannot|cant|can't|stuck|fail\w*)\b", re.I)
     _WHAT = re.compile(r"\b(what is|what does|meaning|matlab|kya hai)\b", re.I)
 
+    _WHERE = re.compile(r"\b(where|kahan|kaha|status|progress|track)\b", re.I)
+
     def _intent_boost(self, e, text):
         b = 0.0
+        if self._WHERE.search(text) and e.kind == "faq":
+            b += 0.30
         if self._HOW.search(text) and e.kind in ("action", "task"):
             b += 0.15
         elif self._HOW.search(text) and e.kind in ("state", "rule", "error"):

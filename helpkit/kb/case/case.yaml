@@ -1,102 +1,457 @@
-# SAMPLE knowledge for Case Management. Everything here is a DRAFT written from the general lifecycle.
-# It is replaced by facts read from the real Case doctype (fields, workflow, messages) before any demo.
-- {type: screen, doctype: Case, label: Case, source: SAMPLE}
-
-- {type: state, doctype: Case, state: Open, meaning: "The case is logged and nobody is working on it yet.", source: SAMPLE}
-- {type: state, doctype: Case, state: Assigned, meaning: "A handler has been named. Work has not started.", source: SAMPLE}
-- {type: state, doctype: Case, state: In Progress, meaning: "The handler is working on the case.", source: SAMPLE}
-- {type: state, doctype: Case, state: Escalated, meaning: "The case went to a senior person because it could not be settled at the first level.", source: SAMPLE}
-- {type: state, doctype: Case, state: Resolved, meaning: "The handler says the problem is solved. The person who logged it still has to agree.", source: SAMPLE}
-- {type: state, doctype: Case, state: Closed, meaning: "Finished. A closed case can be reopened, not edited.", source: SAMPLE}
-
-- {type: action, doctype: Case, label: Assign the case, from: Open, to: Assigned, roles: [Depot Manager],
-   help: "Pick a handler in the Assigned To field, then press Assign.", steps: ["Open the case", "Fill Assigned To", "Press Assign"],
-   rules: [R-ASSIGN], phrases: [assign case, give it to someone, who will handle this, hand over the case], source: SAMPLE}
-- {type: action, doctype: Case, label: Start work, from: Assigned, to: In Progress, roles: [Depot User, Depot Manager],
-   help: "Press Start Work when you begin on the case.", steps: ["Open the case", "Press Start Work"], phrases: [start work, begin the case, i am working on it], source: SAMPLE}
-- {type: action, doctype: Case, label: Escalate, from: In Progress, to: Escalated, roles: [Depot User, Depot Manager],
-   help: "Use Escalate when you cannot settle the case yourself. Write the reason first.", steps: ["Fill Escalation Reason", "Press Escalate"],
-   rules: [R-ESCALATE], phrases: [escalate the case, send to senior, i cannot solve this], source: SAMPLE}
-- {type: action, doctype: Case, label: Resolve, from: In Progress, to: Resolved, roles: [Depot User, Depot Manager],
-   help: "Write what you did in Resolution Notes, then press Resolve.", steps: ["Fill Resolution Notes", "Press Resolve"],
-   rules: [R-RESOLVE], phrases: [resolve the case, mark as solved, finish the case], source: SAMPLE}
-- {type: action, doctype: Case, label: Close the case, from: Resolved, to: Closed, roles: [Depot Manager],
-   help: "Close the case after the person who logged it agrees it is solved.", steps: ["Check the resolution", "Press Close"],
-   phrases: [close case, finish the case, shut the case], source: SAMPLE}
-- {type: action, doctype: Case, label: Reopen, from: Closed, to: Open, roles: [Depot Manager],
-   help: "Reopen a closed case if the problem came back. It goes back to Open.", steps: ["Open the closed case", "Press Reopen"],
-   phrases: [reopen the case, problem came back, open again], source: SAMPLE}
-
-- id: R-ASSIGN
+- type: screen
+  doctype: Case
+  label: Case
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: state
+  doctype: Case
+  state: Draft
+  meaning: The case is written but not yet sent. Only the HR Reviewer can edit it.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: state
+  doctype: Case
+  state: Submitted
+  meaning: The case has been sent and is waiting for an HR Reviewer to take it up.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: state
+  doctype: Case
+  state: Under Review
+  meaning: An HR Reviewer is working on the case.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: state
+  doctype: Case
+  state: Escalated
+  meaning: The case went to the Department Head. Only the Department Head can edit it now.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: state
+  doctype: Case
+  state: Resolved
+  meaning: The case has an outcome. An HR Reviewer closes it.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: state
+  doctype: Case
+  state: Closed
+  meaning: Finished. Nobody moves it further from here.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: action
+  doctype: Case
+  label: Submit the case
+  from: Draft
+  to: Submitted
+  roles:
+  - HR Reviewer
+  help: Press Actions, then Submit, when the case is ready to go for review.
+  steps:
+  - Check Title and Reporter are filled
+  - Open the Actions menu
+  - Press Submit
+  phrases:
+  - submit case
+  - send the case
+  - jama karo case
+  - case bhejna hai
+  rules: []
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: action
+  doctype: Case
+  label: Take up the case
+  from: Submitted
+  to: Under Review
+  roles:
+  - HR Reviewer
+  help: Press Actions, then Take Up, to start reviewing a submitted case.
+  steps:
+  - Open the submitted case
+  - Open the Actions menu
+  - Press Take Up
+  phrases:
+  - take up case
+  - start review
+  - case lena hai
+  - begin reviewing
+  rules: []
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: action
+  doctype: Case
+  label: Escalate to the Department Head
+  from: Under Review
+  to: Escalated
+  roles:
+  - HR Reviewer
+  help: Press Actions, then Escalate, when the Department Head must decide. The Current Owner and Assigned Role should show who has it.
+  steps:
+  - Fill Current Owner or Assigned Role
+  - Open the Actions menu
+  - Press Escalate
+  phrases:
+  - escalate case
+  - send to department head
+  - upar bhejo
+  - escalate kaise kare
+  rules:
+  - R-MOVE
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: action
+  doctype: Case
+  label: Resolve the case (HR Reviewer)
+  from: Under Review
+  to: Resolved
+  roles:
+  - HR Reviewer
+  help: Press Actions, then Resolve, once the case has an outcome.
+  steps:
+  - Open the case
+  - Open the Actions menu
+  - Press Resolve
+  phrases:
+  - resolve case
+  - mark case solved
+  - case solve karo
+  - finish review
+  rules: []
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: action
+  doctype: Case
+  label: Resolve the escalated case (Department Head)
+  from: Escalated
+  to: Resolved
+  roles:
+  - Department Head
+  help: Only the Department Head can resolve an escalated case. Press Actions, then Resolve.
+  steps:
+  - Open the escalated case
+  - Open the Actions menu
+  - Press Resolve
+  phrases:
+  - resolve escalated case
+  - department head resolve
+  - escalated case solve
+  rules: []
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: action
+  doctype: Case
+  label: Close the case
+  from: Resolved
+  to: Closed
+  roles:
+  - HR Reviewer
+  help: Press Actions, then Close, to finish a resolved case.
+  steps:
+  - Open the resolved case
+  - Open the Actions menu
+  - Press Close
+  phrases:
+  - close case
+  - case band karo
+  - finish the case
+  - shut the case
+  rules: []
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- id: R-WAIVER
   type: rule
   doctype: Case
-  title: A case needs a handler before it can be assigned
-  text: "Assigned To must be filled before you assign. A case without a handler stays Open."
-  example: "Case C-0042 is Open. Assigned To is empty, so Assign is refused. Choose the handler, then Assign works."
-  fields: [assigned_to]
-  phrases: [assign refused, assigned to empty, cannot assign, who do i choose]
-  source: SAMPLE
-- id: R-ESCALATE
+  title: Waiver of Penal Interest needs a customer and a depot
+  text: When Case Type is Waiver of Penal Interest, Related URC (a Customer) and Related Depot (a Warehouse) must both be filled when the case is first created.
+  example: 'A waiver case for penal interest: choose Case Type ''Waiver of Penal Interest'', then pick the URC customer and the depot warehouse, then Save.'
+  fields:
+  - custom_case_type
+  - custom_related_urc
+  - custom_related_depot
+  phrases:
+  - waiver case needs urc
+  - penal interest waiver rule
+  - why depot required
+  - urc kya hai
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- id: R-AMOUNT
   type: rule
   doctype: Case
-  title: Escalation needs a reason
-  text: "Escalation Reason must be written. The senior person reads it first."
-  example: "Case C-0042 waits for a part. Write 'Part not in stock at depot' in Escalation Reason, then Escalate."
-  fields: [escalation_reason]
-  phrases: [escalate refused, escalation reason, why reason needed]
-  source: SAMPLE
-- id: R-RESOLVE
+  title: A waiver amount needs a Case Type
+  text: If Waiver Amount is filled, Case Type must be chosen too. This is checked when the case is first created.
+  example: Waiver Amount 5,000 with Case Type empty is refused. Choose Case Type, then Save.
+  fields:
+  - custom_waiver_amount
+  - custom_case_type
+  phrases:
+  - waiver amount needs case type
+  - amount entered case type missing
+  - why case type required
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- id: R-MOVE
   type: rule
   doctype: Case
-  title: Resolution Notes are mandatory to resolve
-  text: "Resolution Notes must say what was done. Empty notes block Resolve."
-  example: "Write 'Replaced the label printer roll' in Resolution Notes, then Resolve."
-  fields: [resolution_notes]
-  phrases: [resolve refused, resolution notes empty, cannot resolve]
-  source: SAMPLE
-
-- id: E-NOASSIGN
+  title: Every change of owner is written to Movements
+  text: When Current Owner, Assigned Role or an escalation changes, the system adds a line to Movements with time, from, to and remark. You do not type these lines.
+  example: 'Change Current Owner from Anil to Meera and Save: Movements gets one new line.'
+  fields:
+  - current_owner
+  - custom_assigned_role
+  - movements
+  phrases:
+  - movements table
+  - who had this case
+  - case history
+  - owner change record
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- id: R-ROLE
+  type: rule
+  doctype: Case
+  title: Who can do what on a Case
+  text: HR Reviewer can create, edit and move the case through Submit, Take Up, Escalate, Resolve and Close. Department Head can read and edit, and resolve an Escalated case, but cannot create a case.
+  example: A Department Head opens New Case and is refused; an HR Reviewer creates it.
+  phrases:
+  - who can create case
+  - department head cannot create
+  - role for case
+  - permission for case
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- id: E-WAIVERTYPE
   type: error
   doctype: Case
-  pattern: "assigned to.*(mandatory|required)|please (set|select) assigned"
-  cause: "You pressed Assign but Assigned To is empty."
-  fix: "Choose a handler in Assigned To, then press Assign again."
-  rule: R-ASSIGN
-  fields: [assigned_to]
-  phrases: [assign gives error, assigned to mandatory, assign not working]
-  source: SAMPLE
-- id: E-NORESOLUTION
+  pattern: custom_case_type is required
+  cause: Waiver Amount is filled but Case Type is empty.
+  fix: Choose a Case Type, then Save again.
+  rule: R-AMOUNT
+  fields:
+  - custom_case_type
+  phrases:
+  - case type is required
+  - waiver amount error
+  - cannot save waiver amount
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- id: E-WAIVERURC
   type: error
   doctype: Case
-  pattern: "resolution notes.*(mandatory|required)"
-  cause: "You pressed Resolve without Resolution Notes."
-  fix: "Write what you did in Resolution Notes, then press Resolve again."
-  rule: R-RESOLVE
-  fields: [resolution_notes]
-  phrases: [resolve gives error, resolution notes mandatory, resolve not working]
-  source: SAMPLE
+  pattern: custom_related_urc
+  cause: Case Type is Waiver of Penal Interest but Related URC is empty.
+  fix: Choose the Customer in Related URC, then Save again.
+  rule: R-WAIVER
+  fields:
+  - custom_related_urc
+  phrases:
+  - related urc required
+  - urc mandatory
+  - waiver case cannot save
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- id: E-WAIVERDEPOT
+  type: error
+  doctype: Case
+  pattern: custom_related_depot
+  cause: Case Type is Waiver of Penal Interest but Related Depot is empty.
+  fix: Choose the Warehouse in Related Depot, then Save again.
+  rule: R-WAIVER
+  fields:
+  - custom_related_depot
+  phrases:
+  - related depot required
+  - depot mandatory
+  - warehouse required waiver
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- id: E-MANDATORY
+  type: error
+  doctype: Case
+  pattern: mandatory fields required|missing fields|value missing
+  cause: A required field is empty. On a Case, Title and Reporter are required.
+  fix: Fill the fields the message lists, then Save again.
+  fields:
+  - title
+  - reporter
+  phrases:
+  - mandatory field error
+  - missing fields
+  - cannot save case
+  - save not working
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
 - id: E-PERM
   type: error
-  doctype: "*"
-  pattern: "not permitted|insufficient permission|no permission"
-  cause: "Your role does not allow this action on this screen."
-  fix: "Ask your Depot Manager to do it, or to give you the role."
-  phrases: [not permitted, no permission, access denied, i cannot do this]
-  source: SAMPLE
-
+  doctype: '*'
+  pattern: not permitted|insufficient permission|no permission
+  cause: Your role does not allow this action on this screen.
+  fix: Ask the person with the right role, or ask your administrator for the role.
+  rule: R-ROLE
+  phrases:
+  - not permitted
+  - no permission
+  - access denied
+  - i cannot do this
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
 - id: T-NEWCASE
   type: task
   doctype: Case
   title: Log a new case
-  summary: "Open Case, press New, fill Subject and Description, Save."
-  steps: ["Open the Case list", "Press New", "Fill Subject and Description", "Press Save"]
-  roles: [Depot User, Depot Manager]
-  phrases: [log a new case, create complaint, new ticket, register a problem, naya case banao]
-  source: SAMPLE
+  summary: Open Case, press Add Case, fill Title and Reporter (both required), then Save. Use an HR Reviewer login.
+  steps:
+  - Open the Case list
+  - Press Add Case
+  - Fill Title and Reporter
+  - Choose Case Type, Category and Priority
+  - Press Save
+  roles:
+  - HR Reviewer
+  phrases:
+  - log a new case
+  - create complaint
+  - new ticket
+  - naya case banao
+  - register a problem
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
 - id: T-FOLLOW
   type: faq
   doctype: Case
   title: Where is my case now?
-  answer: "Open the case and read the status at the top. Each status is explained if you ask about it by name."
-  phrases: [where is my case, case status, what is happening with my case, status of my ticket]
-  source: SAMPLE
+  answer: Open the case and read the status at the top (Draft, Submitted, Under Review, Escalated, Resolved or Closed). Current Owner shows who has it, and Movements shows where it has been.
+  phrases:
+  - where is my case
+  - case status
+  - what is happening with my case
+  - status of my ticket
+  - mera case kahan hai
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: title
+  label: Title
+  help: What the case is about, in a few words. Required.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: description
+  label: Description
+  help: Full details of the case.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: category
+  label: Category
+  help: Personnel, Administration or Other.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: priority
+  label: Priority
+  help: Low, Medium, High or Critical.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: reporter
+  label: Reporter
+  help: The user who raised the case. Required.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: current_owner
+  label: Current Owner
+  help: The user who has the case now. Changing it adds a line to Movements.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: custom_assigned_role
+  label: Assigned Role
+  help: The role that should handle the case now. Changing it adds a line to Movements.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: date_opened
+  label: Date Opened
+  help: When the case was opened. Days Open counts from here.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: date_closed
+  label: Date Closed
+  help: When the case was closed. Days Open stops counting here.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: related_document
+  label: Related Document
+  help: Attach a supporting file.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: custom_case_type
+  label: Case Type
+  help: General, Expenditure Variance or Waiver of Penal Interest. Waiver cases need more fields.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: custom_audit_entity
+  label: Audit Query Raised By
+  help: Shown only when the type is Audit Query. Depot Audit Section, LAO or IFA.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: custom_days_open
+  label: Days Open
+  help: Filled in by the system from the dates. You do not type it.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: custom_days_overdue
+  label: Days Overdue
+  help: Days overdue related to penal interest.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: custom_related_depot
+  label: Related Depot
+  help: The depot (Warehouse) tied to this case. Required for waiver cases.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: custom_related_urc
+  label: Related URC
+  help: The URC (Customer) in a waiver case. Required for waiver cases.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: custom_waiver_amount
+  label: Waiver Amount
+  help: Amount requested to waive in a penal interest case. Needs a Case Type.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: field
+  doctype: Case
+  fieldname: movements
+  label: Movements
+  help: The history of owner and role changes. Filled in by the system.
+  status: draft
+  source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02

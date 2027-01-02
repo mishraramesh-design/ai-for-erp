@@ -50,23 +50,23 @@ def test_unknown_gets_topic_list_not_a_guess():
 
 
 def test_refused_message_is_explained():
-    r = eng.ask("why", {"doctype": "Case", "message": "Resolution Notes is mandatory"})
-    assert r["id"] == "E-NORESOLUTION" and r["via"] == "message"
+    r = eng.ask("why", {"doctype": "Case", "message": "custom_case_type is required when custom_waiver_amount is provided"})
+    assert r["id"] == "E-WAIVERTYPE" and r["via"] == "message"
 
 
 def test_role_narrows_next_step():
-    acts = onto.next_actions("Case", "Resolved", ["Depot User"])
-    assert acts == []
-    assert [a["label"] for a in onto.next_actions("Case", "Resolved", ["Depot Manager"])] == ["Close the case"]
+    assert onto.next_actions("Case", "Resolved", ["Department Head"]) == []
+    assert [a["label"] for a in onto.next_actions("Case", "Resolved", ["HR Reviewer"])] == ["Close the case"]
+    assert [a["label"] for a in onto.next_actions("Case", "Escalated", ["Department Head"])] == ["Resolve the escalated case (Department Head)"]
 
 
 def test_api_and_sense():
     c = TestClient(appmod.app)
     assert c.get("/health").json()["kb_errors"] == 0
-    r = c.post("/ask", json={"text": "asign kaise", "context": {"doctype": "Case", "roles": ["Depot Manager"]}}).json()
+    r = c.post("/ask", json={"text": "sumbit kaise kare", "context": {"doctype": "Case", "roles": ["HR Reviewer"]}}).json()
     assert r["band"] == "answer"
-    s = c.post("/sense", json={"context": {"doctype": "Case", "state": "Open", "roles": ["Depot Manager"]}}).json()
-    assert s["hint"]["next"][0]["label"] == "Assign the case"
+    s = c.post("/sense", json={"context": {"doctype": "Case", "state": "Draft", "roles": ["HR Reviewer"]}}).json()
+    assert s["hint"]["next"][0]["label"] == "Submit the case"
     assert c.get("/widget.js").status_code == 200
 
 
@@ -79,9 +79,9 @@ def test_slm_off_by_default(monkeypatch):
 def test_slm_failure_falls_back(monkeypatch):
     from helpkit import slm
     monkeypatch.setenv("HELPKIT_SLM_URL", "http://127.0.0.1:9")
-    assert slm.rewrite("how asign", timeout=1) == "how asign"
+    assert slm.rewrite("how submit", timeout=1) == "how submit"
     c = TestClient(appmod.app)
-    assert c.post("/ask", json={"text": "how to asign case", "context": {"doctype": "Case"}}).json()["band"] == "answer"
+    assert c.post("/ask", json={"text": "how to submit case", "context": {"doctype": "Case"}}).json()["band"] == "answer"
 
 
 def test_no_external_urls_in_shipped_files():
