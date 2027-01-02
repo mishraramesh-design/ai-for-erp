@@ -1,7 +1,7 @@
 """Pure functions: typed operation -> the exact ERPNext document payloads. No network, no LLM."""
 from __future__ import annotations
 
-from .spec import DOC_EVENTS, slugify
+from .spec import DOC_EVENTS, api_method_name, slugify
 from .validators import PROPERTY_TYPES, _norm_check_value
 
 
@@ -73,6 +73,9 @@ def server_script_payload(op) -> dict:
     if op.event == "permission_query":   # row-level rule: the script sets `conditions` (an SQL fragment)
         return {"doctype": "Server Script", "name": script_name(op.doctype, op.name), "script_type": "Permission Query",
                 "reference_doctype": op.doctype, "script": op.script, "disabled": 0}
+    if op.event == "api":   # a method the form can call: /api/method/<api_method>; the script sets frappe.response['message']
+        return {"doctype": "Server Script", "name": script_name(op.doctype, op.name), "script_type": "API",
+                "api_method": api_method_name(op.name), "allow_guest": 0, "script": op.script, "disabled": 0}
     return {"doctype": "Server Script", "name": script_name(op.doctype, op.name), "script_type": "DocType Event",
             "reference_doctype": op.doctype, "doctype_event": DOC_EVENTS[op.event], "script": op.script,
             "disabled": 0}

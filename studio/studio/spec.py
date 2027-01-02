@@ -35,8 +35,13 @@ DOC_EVENTS = {
 }
 EventName = Literal[
     "before_insert", "before_validate", "before_save", "after_insert", "after_save", "before_submit",
-    "after_submit", "before_cancel", "after_cancel", "before_delete", "after_delete", "permission_query",
+    "after_submit", "before_cancel", "after_cancel", "before_delete", "after_delete", "permission_query", "api",
 ]
+
+
+def api_method_name(name: str) -> str:
+    """Path segment of an API-type Server Script: /api/method/<this>. Lower-case letters, digits and underscores only."""
+    return re.sub(r"[^a-z0-9_]+", "_", name.strip().lower()).strip("_") or "studio_method"
 
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 
@@ -423,6 +428,8 @@ def risk_of(ops: list) -> str:
     m = max((RISK[o.op] for o in ops), default=0)
     if any(o.op == "add_server_validation" and o.event == "permission_query" for o in ops):
         m = max(m, 2)  # a permission query decides which rows people can see: a person approves
+    if any(o.op == "add_server_validation" and o.event == "api" for o in ops):
+        m = max(m, 2)  # an API method can return data to every signed-in user: a person approves
     if any(o.op == "set_setting" and o.doctype in ("System Settings", "Website Settings") for o in ops):
         m = max(m, 2)  # sign-in and site-wide rules can lock people out: a person approves
     if len(ops) > 15:
@@ -446,6 +453,8 @@ def describe(op) -> str:
         return f"Set {op.property} = {op.value} on {target}"
     if t == "add_client_script":
         return f'Add client script "{op.name}" to the {op.doctype} form'
+    if t == "add_server_validation" and op.event == "api":
+        return f'Add API method "{api_method_name(op.name)}" (called from the {op.doctype} form)'
     if t == "add_server_validation":
         return f'Add server script "{op.name}" on {op.doctype} ({op.event.replace("_", " ")})'
     if t == "set_setting":

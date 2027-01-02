@@ -403,3 +403,13 @@ def test_context_includes_doctypes_linked_from_named_doctype():
     ctx = build_context("limit the value of every Purchase Order", {}, Snapshot(FakeErp(), ttl=0))
     fields = ctx.split("DOCTYPE FIELDS")[1].split("CUSTOM DOCTYPES")[0]
     assert "Purchase Order" in fields and "Supplier" in fields and "supplier_name" in fields
+
+
+def test_api_event_builds_an_api_server_script_and_needs_a_person():
+    from studio.compiler import server_script_payload
+    from studio.spec import OpAdapter, risk_of
+    op = OpAdapter.validate_python({"op": "add_server_validation", "doctype": "Fund Requisition", "event": "api", "name": "Fund Requisition Balance",
+                                    "script": "frappe.response['message'] = 1"})
+    p = server_script_payload(op)
+    assert p["script_type"] == "API" and p["api_method"] == "fund_requisition_balance" and p["allow_guest"] == 0
+    assert risk_of([op]) == "high"
