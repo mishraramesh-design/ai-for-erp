@@ -368,6 +368,7 @@ class WebFormField(_Op):
     read_only: bool = False
     options: str = ""
     default: str = ""
+    description: str = ""   # help text shown under the field on the web form (a web form does not read the DocType's own description)
 
 
 class CreateWebForm(_Op):

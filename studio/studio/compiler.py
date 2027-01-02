@@ -279,7 +279,8 @@ def web_form_fieldtype(ft: str) -> str:
 
 def web_form_payload(op) -> dict:
     fields = [{"fieldname": f.fieldname, "fieldtype": web_form_fieldtype(f.fieldtype), "label": f.label or f.fieldname.replace("_", " ").title(),
-               "reqd": 1 if f.reqd else 0, "read_only": 1 if f.read_only else 0, "options": f.options, "default": f.default}
+               "reqd": 1 if f.reqd else 0, "read_only": 1 if f.read_only else 0, "options": f.options, "default": f.default,
+               "description": f.description}
               for f in op.fields]
     cols = {f.fieldname: f for f in op.fields}
     return {"doctype": "Web Form", "name": web_form_name(op.title), "title": op.title, "route": op.route, "doc_type": op.doctype,

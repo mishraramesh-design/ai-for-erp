@@ -413,3 +413,11 @@ def test_api_event_builds_an_api_server_script_and_needs_a_person():
     p = server_script_payload(op)
     assert p["script_type"] == "API" and p["api_method"] == "fund_requisition_balance" and p["allow_guest"] == 0
     assert risk_of([op]) == "high"
+
+
+def test_web_form_field_description_reaches_the_web_form():
+    from studio.compiler import web_form_payload
+    from studio.spec import OpAdapter
+    op = OpAdapter.validate_python({"op": "create_web_form", "title": "Notes Form", "route": "notes-form", "doctype": "Supplier",
+                                    "fields": [{"fieldname": "supplier_name", "fieldtype": "Data", "description": "Example: Alpha Potter Pvt Ltd"}]})
+    assert web_form_payload(op)["web_form_fields"][0]["description"] == "Example: Alpha Potter Pvt Ltd"
