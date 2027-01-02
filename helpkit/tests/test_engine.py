@@ -110,3 +110,19 @@ def test_guide_other_role_and_later_state():
     assert "Department Head" in r["steps"][-1]
     r = eng.ask("what should i do", {"doctype": "Case", "state": "Closed", "roles": ["HR Reviewer"]})
     assert "Nothing more" in r["steps"][-1]
+
+
+def test_checklist_per_state_and_role():
+    c = TestClient(appmod.app)
+    s = c.post("/sense", json={"context": {"doctype": "Case", "state": "Draft", "roles": ["HR Reviewer"]}}).json()
+    labels = [i["label"] for i in s["checklist"]]
+    assert labels[0] == "Fill Title" and any("Submit" in l for l in labels)
+    s = c.post("/sense", json={"context": {"doctype": "Case", "state": "Escalated", "roles": ["HR Reviewer"]}}).json()
+    assert s["checklist"][0]["waiting_for"] == "Department Head"
+
+
+def test_refusal_names_the_field_to_mark():
+    c = TestClient(appmod.app)
+    s = c.post("/sense", json={"context": {"doctype": "Case", "state": "Draft", "roles": ["HR Reviewer"],
+              "message": "custom_related_urc (Customer) is required for Waiver of Penal Interest cases"}}).json()
+    assert s["error"]["fields"] == ["custom_related_urc"]
