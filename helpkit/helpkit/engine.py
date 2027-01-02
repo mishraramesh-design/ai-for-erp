@@ -156,8 +156,41 @@ class Engine:
             b += 0.10
         return b
 
+    _DOWHAT = re.compile(r"(what (am i|should i|do i|to do|now|next|can i)|supposed to|now what|what next|next step|kya karna|kya karu|aage kya|ab kya|kaise shuru|where (do|to) (i )?start|how (do|to) (i )?start|help me (here|with this))", re.I)
+
+    def guide(self, ctx):
+        """Plain 'what do I do on this screen' answer from the screen, the status and the role."""
+        dt = ctx.get("doctype")
+        if not dt or not self.o.of("screen", dt):
+            return None
+        st = ctx.get("state") or next((n["state"] for n in self.o.of("state", dt) if n.get("initial")), "")
+        roles = ctx.get("roles") or []
+        meaning = next((n.get("meaning", "") for n in self.o.of("state", dt) if n["state"] == st), "")
+        steps = []
+        req = [n.get("label", n["fieldname"]) for n in self.o.of("field", dt) if n.get("required")]
+        if ctx.get("is_new"):
+            if req:
+                steps.append("Fill the required fields: " + ", ".join(req) + ".")
+            steps.append("Fill the other fields that apply, then press Save.")
+        acts = self.o.next_actions(dt, st, roles)
+        if acts:
+            steps.append("After saving, use Actions to: " + "; ".join(a["label"] for a in acts) + ".")
+        else:
+            others = self.o.next_actions(dt, st, [])
+            if others:
+                steps.append("Nothing for your role to press here. Next step belongs to: " + "; ".join(sorted({r for a in others for r in a.get("roles", [])})) + ".")
+            else:
+                steps.append("Nothing more to do on this case.")
+        say = f"This {dt} is {st or 'new'}." + (f" {meaning}" if meaning else "")
+        return {"band": "answer", "confidence": 1.0, "id": "GUIDE", "title": "What to do on this screen", "kind": "guide",
+                "say": say, "steps": steps, "rule": "", "example": "", "source": "Case workflow", "status": "draft", "via": "guide"}
+
     def ask(self, text, ctx=None):
         ctx = ctx or {}
+        if self._DOWHAT.search(text):
+            g = self.guide(ctx)
+            if g:
+                return g
         # 1) an error message the user just saw beats everything
         msg = ctx.get("message") or ""
         if msg and (not text.strip() or self._asks_about_message(text)):
