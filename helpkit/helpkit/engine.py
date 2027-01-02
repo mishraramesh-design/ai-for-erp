@@ -241,5 +241,5 @@ class Engine:
             parts.append(f"Who: {e.who}.")
         out = {"band": "answer", "confidence": round(min(conf, 1.0), 2), "id": e.id, "title": e.title, "kind": e.kind,
                "say": " ".join(parts), "steps": e.steps, "rule": e.rule, "example": e.example,
-               "source": e.source, "status": e.status, "via": via}
+               "source": e.source, "status": e.status, "via": via, "fields": e.fields}
         return out

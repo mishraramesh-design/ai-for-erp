@@ -75,8 +75,9 @@ async def sense(req: Request):
         acts = onto.next_actions(dt, st, ctx.get("roles"))
         if acts:
             hint = {"state": st, "next": [{"label": a["label"], "roles": a.get("roles", [])} for a in acts]}
+    items = onto.checklist(dt, st, ctx.get("roles")) if dt and st else []
     err = eng.match_error(ctx["message"]) if ctx.get("message") else None
-    return {"hint": hint, "error": eng.answer(err, 0.95, ctx, via="message") if err else None}
+    return {"hint": hint, "state": st, "checklist": items, "error": eng.answer(err, 0.95, ctx, via="message") if err else None}
 
 
 @app.get("/kb/coverage")

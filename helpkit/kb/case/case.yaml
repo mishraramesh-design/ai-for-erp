@@ -458,3 +458,78 @@
   help: The history of owner and role changes. Filled in by the system.
   status: draft
   source: Case screen, Case Approval workflow and Case scripts, read from dev site 2027-01-02
+- type: checklist
+  doctype: Case
+  state: Draft
+  items:
+  - label: Fill Title
+    field: title
+    done: filled
+  - label: Fill Reporter
+    field: reporter
+    done: filled
+  - label: Choose Case Type, Category and Priority (if they apply)
+    field: custom_case_type
+    done: optional
+  - label: Press Save
+    done: saved
+  - label: Actions, then Submit the case
+    action: Submit
+    roles:
+    - HR Reviewer
+    done: moves
+  status: draft
+  source: Case workflow Case Approval, read from dev site 2027-01-02
+- type: checklist
+  doctype: Case
+  state: Submitted
+  items:
+  - label: Actions, then Take Up
+    action: Take Up
+    roles:
+    - HR Reviewer
+    done: moves
+  status: draft
+  source: Case workflow Case Approval, read from dev site 2027-01-02
+- type: checklist
+  doctype: Case
+  state: Under Review
+  items:
+  - label: Check Current Owner and Assigned Role
+    field: current_owner
+    done: optional
+  - label: Actions, then Resolve, or Escalate if the Department Head must decide
+    action: Resolve
+    roles:
+    - HR Reviewer
+    done: moves
+  status: draft
+  source: Case workflow Case Approval, read from dev site 2027-01-02
+- type: checklist
+  doctype: Case
+  state: Escalated
+  items:
+  - label: 'Department Head: Actions, then Resolve'
+    action: Resolve
+    roles:
+    - Department Head
+    done: moves
+  status: draft
+  source: Case workflow Case Approval, read from dev site 2027-01-02
+- type: checklist
+  doctype: Case
+  state: Resolved
+  items:
+  - label: Actions, then Close
+    action: Close
+    roles:
+    - HR Reviewer
+    done: moves
+  status: draft
+  source: Case workflow Case Approval, read from dev site 2027-01-02
+- type: checklist
+  doctype: Case
+  state: Closed
+  items: []
+  status: draft
+  source: Case workflow Case Approval, read from dev site 2027-01-02

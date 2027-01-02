@@ -8,7 +8,7 @@ import re
 import yaml
 from dataclasses import dataclass, field
 
-TYPES = {"screen", "field", "state", "action", "rule", "error", "task", "term", "faq"}
+TYPES = {"screen", "field", "state", "action", "rule", "error", "task", "term", "faq", "checklist"}
 STATUSES = ("draft", "reviewed", "approved")
 MIN_PHRASES = 3  # an authored entry must come with at least this many example phrases
 
@@ -69,6 +69,18 @@ class Ontology:
     def of(self, kind, doctype=None):
         return [n for n in self.nodes if n.get("type") == kind and (doctype is None or n.get("doctype") == doctype)]
 
+    def checklist(self, doctype, state, roles=()):
+        for n in self.of("checklist", doctype):
+            if n["state"] == state:
+                items = []
+                for it in n.get("items", []):
+                    it = dict(it)
+                    if it.get("roles") and roles and not set(it["roles"]) & set(roles):
+                        it["waiting_for"] = ", ".join(it["roles"])
+                    items.append(it)
+                return items
+        return []
+
     def next_actions(self, doctype, state, roles=()):
         acts = [a for a in self.of("action", doctype) if a.get("from") == state]
         if roles:
@@ -127,6 +139,13 @@ class Ontology:
             elif t in ("faq", "term"):
                 e = Entry(id=n["id"], kind=t, title=n["title"], summary=n.get("answer", ""), example=n.get("example", ""),
                           phrases=n.get("phrases", []) + n.get("aliases", []), **common)
+            if t == "checklist":
+                for it in n.get("items", []):
+                    if it.get("done") not in ("filled", "saved", "moves", "optional"):
+                        self.errors.append(f"checklist {n.get('state')}: bad done {it.get('done')!r}")
+                    if it.get("field") and not any(f.get("fieldname") == it["field"] and f.get("doctype") == n["doctype"] for f in self.of("field")):
+                        self.errors.append(f"checklist {n.get('state')}: unknown field {it['field']}")
+                continue
             if e is None:
                 continue
             e.variants = n.get("variants", [])
