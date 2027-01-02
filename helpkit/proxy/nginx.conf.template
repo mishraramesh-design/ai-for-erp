@@ -1,0 +1,26 @@
+# helpkit-proxy: sits in front of the ERP web server, adds the help button to desk pages,
+# and serves the helper from the same address so the browser needs no extra permission.
+# Variables filled by the nginx image at start: UPSTREAM (ERP frontend host:port), HELPKIT (helpkit host:port).
+server {
+    listen 8080;
+    client_max_body_size 50m;
+    proxy_read_timeout 300s;
+
+    location /helpkit/ {
+        proxy_pass http://${HELPKIT}/;
+        proxy_set_header Host $host;
+    }
+
+    location / {
+        proxy_pass http://${UPSTREAM};
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Accept-Encoding "";
+        sub_filter_once on;
+        sub_filter_types text/html;
+        sub_filter '</body>' '<script src="/helpkit/widget.js"></script></body>';
+    }
+}

@@ -1,0 +1,21 @@
+# Messy phrases and the entry each must reach (first answer, or within the options).
+- {q: "how to submit case", expect: "A:Case.Draft>Submitted"}
+- {q: "sumbit kaise kare", expect: "A:Case.Draft>Submitted"}
+- {q: "case lena hai kaise", expect: "A:Case.Submitted>Under Review"}
+- {q: "escelate kaise kare", expect: "A:Case.Under Review>Escalated"}
+- {q: "i want to send case to department head", expect: "A:Case.Under Review>Escalated"}
+- {q: "how to resolev escalated case", expect: "A:Case.Escalated>Resolved"}
+- {q: "kaise case band karu", expect: "A:Case.Resolved>Closed"}
+- {q: "wat is escalated", expect: "S:Case.Escalated"}
+- {q: "what is under review", expect: "S:Case.Under Review"}
+- {q: "naya case banao", expect: "T-NEWCASE"}
+- {q: "how to log new complaint", expect: "T-NEWCASE"}
+- {q: "where is my case", expect: "T-FOLLOW"}
+- {q: "status of my ticket", expect: "T-FOLLOW"}
+- {q: "no permission", expect: "E-PERM"}
+- {q: "why not permited", expect: "E-PERM"}
+- {q: "urc kya hai", expect: "F:Case.custom_related_urc"}
+- {q: "why depot required", expect: "R-WAIVER"}
+- {q: "who can create case", expect: "R-ROLE"}
+- {q: "cannot save waiver amount", expect: "E-WAIVERTYPE"}
+- {q: "case history kisne kiya", expect: "R-MOVE"}

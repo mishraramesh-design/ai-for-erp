@@ -32,6 +32,22 @@ jobs:
       - name: Dependency audit
         run: pip-audit -r studio/requirements.txt
         continue-on-error: true
+      - name: Helpkit tests
+        run: |
+          pip install -r helpkit/requirements-dev.txt
+          cd helpkit && python -m pytest -q
+      - name: Helpkit dependency audit
+        run: pip-audit -r helpkit/requirements.txt
+        continue-on-error: true
+      - name: Helpkit air-gap smoke test (no network at all)
+        run: |
+          docker build -f helpkit/Dockerfile -t helpkit-smoke .
+          docker run -d --name hk --network none helpkit-smoke
+          for i in $(seq 1 20); do
+            docker exec hk python -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://127.0.0.1:8200/health'));assert d['ok'] and d['kb_errors']==0 and not d['slm']" && ok=1 && break
+            sleep 1
+          done
+          test "$ok" = 1 || { docker logs hk; exit 1; }
 
   images:
     needs: test
@@ -44,6 +60,10 @@ jobs:
             file: studio/Dockerfile
           - name: erp
             file: erpnext/Dockerfile
+          - name: helpkit
+            file: helpkit/Dockerfile
+          - name: helpkit-proxy
+            file: helpkit/proxy/Dockerfile
     env:
       PUSH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     steps:
