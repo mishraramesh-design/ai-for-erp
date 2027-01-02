@@ -146,6 +146,10 @@ input[type="checkbox"]:disabled { background: var(--csd-readonly) !important; bo
 .desk-alert .next-action:hover, .desk-alert a:hover { color: var(--csd-saffron) !important; }
 .desk-alert.green { border-left-color: var(--csd-green); }
 .desk-alert.red { border-left-color: var(--csd-red); }
+/* workspace number cards: the card colour is set per card and yellow or orange numbers vanish on white, so numbers are navy */
+.number-widget-box .number { color: var(--csd-navy) !important; }
+/* keyboard skip link: orange on grey was too faint */
+.sr-only-focusable:focus, .sr-only-focusable:active { color: var(--csd-navy) !important; }
 .progress-bar { background-color: var(--csd-saffron); }
 
 /* ---- 10. lists, reports, grids ---- */
