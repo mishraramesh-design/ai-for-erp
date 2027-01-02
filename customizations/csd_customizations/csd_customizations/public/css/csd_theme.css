@@ -140,6 +140,12 @@ input[type="checkbox"]:disabled { background: var(--csd-readonly) !important; bo
 .alert-danger { border-left-color: var(--csd-red); background: #fdeceb; }
 .alert-success { border-left-color: var(--csd-green); background: #eaf6e8; }
 .desk-alert, .desk-alert.orange { background: var(--csd-navy); color: #fff; border-left: 4px solid var(--csd-saffron); border-radius: 8px; }
+/* toast text must be light on the navy toast: Frappe sets the message to the dark page text colour */
+.desk-alert .alert-message, .desk-alert .alert-message-container .alert-message, .desk-alert .alert-subtitle,
+.desk-alert .alert-message-container .alert-subtitle, .desk-alert .next-action, .desk-alert .close, .desk-alert a { color: #fff !important; }
+.desk-alert .next-action:hover, .desk-alert a:hover { color: var(--csd-saffron) !important; }
+.desk-alert.green { border-left-color: var(--csd-green); }
+.desk-alert.red { border-left-color: var(--csd-red); }
 .progress-bar { background-color: var(--csd-saffron); }
 
 /* ---- 10. lists, reports, grids ---- */
